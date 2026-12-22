@@ -111,6 +111,10 @@ em070_00_500 and cm202_* stay GU's.
   (126, 99, 70), close to GU's Dunes sand elements of cm202_002 (159, 127, 95)) through efl4u2gu's opt-in spec key
   intensity_skip (default unchanged: Tidal's and Monoblos' outputs are not touched). Their units are alpha-blended at 1x;
   4U draws them at 2x / 4x.
+- Night Dunes (2026-12-20, the user's screenshots on 6.1.0-pre.2): the dig-in cloud glowed white, the burst's was light
+  tan: their units carry intensity 2.0 (+0x20; GU's own dust 1.0). A dark tint was rejected; the user wants 4U's colours.
+  Her five dust files (em096_040 / 200 / 201, qe006_001 / 010) now take GU's stage palette per area
+  (efl4u2gu.dust_to_palette), which holds 4U's night soil (maps/4u/dunes_night). Shapes unchanged. Untested in game.
 - Grey chunks: hide_grey_models 'chunks' hides the grey chunk model units of qe006_010 (dig-in, entry 2) and em096_200
   (burst, entries 8 9 11 21 22), and by the same rule those of em096_102 (entry 1; 4U code posts 1031 / 1032),
   em096_201 (entry 3), qe000_000 (6 entries; code post 1012) and qe000_001 (5 entries; code post 1004). GU draws them

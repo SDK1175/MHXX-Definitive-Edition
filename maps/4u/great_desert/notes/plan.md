@@ -287,3 +287,8 @@ not played):
   error filtered in memory, `module/build.py` builds (data files 945,232 of 1,572,864 B).
 - lang/zh_CN.toml / zh_TW.toml: `[maps] great_desert` and `questMessage.124` = 大沙漠 (ours, G: 4G 大砂漠 with GU's
   沙漠), by hand.
+
+## Dust colours (2026-12-20, not played)
+The hunter's sand was black (user, falling off the ship): m33d.arc kept the Fortress' dust palette pec_m26d (1a3121 ...,
+C). It now holds 4U's m06 soil per area (maps/4u/dunes_night/notes/dunes-night.md, Dust colours); area 1's red is 5 %
+under 4U's (clamped at 255).

@@ -532,6 +532,7 @@
   "effect area colour: Dunes soil median (211, 165, 117, 255) (11 areas)",
   "effects: their own sand at 1x ('em094_006', 'em094_007', 'em094_008', 'em094_010', 'em094_011')",
   "effects: 15 records on the ground [4, 6, 7, 10, 11, 500, 501, 513, 515, 516, 517, 518, 519, 520, 521] (world posts, module/seltas_fx.c), 0 records end with their event range, one-shots (slot mode 0) freed from the follow tail's end mode 1: [0, 1, 3, 14, 1004, 1006, 1009, 1010, 1017, 1022]",
+  "4U dust on the stage palette: em094_006, em094_007, em094_008, em094_010, em094_011, qe006_001, qe006_005, qe006_006, qe006_009",
   "effects bank 0: GU's common effects in 10 motions; their own 4U sand left out for GU's dust in {'41': [4]}",
   "effects bank 1: GU's common effects in 2 motions; their own 4U sand left out for GU's dust in {}",
   "effects bank 2: GU's common effects in 6 motions; their own 4U sand left out for GU's dust in {'21c': [4], '21d': [4]}",

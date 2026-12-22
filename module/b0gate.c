@@ -22,7 +22,7 @@ enum { R0, R1, R2, R3, R4, R5, R12, LR };
 static const struct b0port *const s_ports[] = {
     &em005_01_b0port, &em066_01_b0port, &em068_01_b0port, &em068_03_b0port, &em069_01_b0port, &em070_01_b0port,
     &em089_b0port, &em090_00_b0port, &em090_01_b0port,
-    &em032_02_b0port,
+    &em032_02_b0port, &em093_00_b0port,
 };
 static const struct b0post *const s_posts[] = { &em013_06_b0post };
 

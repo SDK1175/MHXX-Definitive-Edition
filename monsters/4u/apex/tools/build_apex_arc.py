@@ -347,8 +347,6 @@ def bank4(sp, par, own_path, p4a, ents, pel, notes):
     conv = {'TEX': {}, 'EAN': {}, 'MRL': {}, 'MOD': {}}
     E.resources(S, need, conv, log, {}, new)
     assert not [l for l in log if 'MISSING' in l or 'NOT converted' in l], log
-    res = [(p, E.T[k], conv[k][p]) for k in ('TEX', 'EAN', 'MRL', 'MOD') for p in sorted(conv[k])]
-    res = [e for e in res if e[:2] not in have] + [(p, E.T['EFL'], d) for p, d in sorted(new.items())]
     lists = E.pel_lists([d for p, t, d in ents if (p, t) == (pel, E.T['PEL'])][0])
     n1, body1 = lists[1]
     gu1, i = set(), 0
@@ -358,6 +356,13 @@ def bank4(sp, par, own_path, p4a, ents, pel, notes):
     assert not gu1 & set(ids), ('PEL u list-1 ids collide with GU\'s', sorted(gu1 & set(ids)))
     pel_out = b'PEL\0' + struct.pack('<I', 15) + struct.pack('<I', lists[0][0]) + lists[0][1] + \
         struct.pack('<I', n1 + len(pel_recs)) + body1 + b''.join(pel_recs) + struct.pack('<I', lists[2][0]) + lists[2][1]
+    if sp['parent'] == 'em007_00':      # Diablos: his burrow dust in each area's colour, as GU Diablos' (11393 is on the night Dunes)
+        files = {(p, E.T['EFL']): d for p, d in new.items()} | {(pel, E.T['PEL']): pel_out}
+        notes.append('4U dust on the stage palette: %s' % ', '.join(E.dust_to_palette(files, S)))
+        pel_out = files.pop((pel, E.T['PEL']))
+        new = {p: d for (p, _), d in files.items()}
+    res = [(p, E.T[k], conv[k][p]) for k in ('TEX', 'EAN', 'MRL', 'MOD') for p in sorted(conv[k])]
+    res = [e for e in res if e[:2] not in have] + [(p, E.T['EFL'], d) for p, d in sorted(new.items())]
     psl_log = []
     psl = E.build_psl(ldata, set(ids), psl_log)
     assert not psl_log, psl_log

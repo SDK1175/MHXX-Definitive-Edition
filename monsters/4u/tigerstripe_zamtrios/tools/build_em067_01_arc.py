@@ -354,6 +354,9 @@ def effects(gu_pel_u, notes):
                 soil=dunes_soil(notes), list2=ball_fx_list2(efl4u2gu.pel_lists(gu_pel_u)[2]), extra2=BLAST_FX)
     log = []
     out = efl4u2gu.effect_set(spec, log)
+    # 4U's night soil on the night Dunes (Shrouded Nerscylla's 11370; the user, 2026-12-20), unchanged elsewhere
+    notes.append('4U dust on the night Dunes\' palette: %s' % ', '.join(
+        efl4u2gu.dust_to_palette(out, efl4u2gu.sources(SRC_4U, []), keep=True)))
     for p in set(BALL_FX.values()):
         assert (p, efl4u2gu.T['EFL']) in out, 'ball effect not shipped: ' + p
     notes.append('PEL list 2: GU ball effects -> %s' % sorted(set(BALL_FX.values())))

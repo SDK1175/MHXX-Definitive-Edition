@@ -219,3 +219,7 @@ numbers 2 and 3 are swapped on the alias.
 Its study stays with the port that made it: `monsters/4u/gogmazios/notes/stage.md` (and the "Arena"
 sections of `monsters/4u/gogmazios/notes/port-checklist.md`). Its gimmicks (doors, cannons, Dragonator, cart, Demolisher)
 are core code: `monsters/4u/gogmazios/module/stage*.c`, `module/stage_alias.c`.
+
+## Dust colours (2026-12-20, not played)
+The stage arc kept the dust palette of the Fortress (C). It now holds 4U's soil colour per area
+(maps/4u/dunes_night/notes/dunes-night.md, Dust colours; the user's wish). GU's palette has three entries; the fourth area got its own (efl4u2gu.soil_palette).

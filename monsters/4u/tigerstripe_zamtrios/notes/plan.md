@@ -121,3 +121,12 @@ Arrival: Capcom's GU kinds already carry 4U em092's arrival (kind 5 s186 -> s102
 build_em067_01_arc.py arrival_check, C). 1/69, 1/77 (think group 16): BUILT in the core (Nachtrag 9,
 1.1.13, not played: module/frenzy.c frenzy_think, 4U's 0x94b848 with his class's able test at GU's think choice
 0x82a9c). OPEN: 2/32 (4U's leave script g1 s140).
+
+## Ground set of his motion effects (2026-12-20, not played)
+User, 6.1.0-pre.2: orange slime at his front paws as he walks. Steps 507 / 508 (qe006_020) drew their plain, wet and lava
+sets at once (C: record mask -1, no request set). Tidal Najarala's PSL hook (em068_01_fx.c em068_01_psl_c) now gives his
+records 4U's set for the ground under him; on sand no posted record is left without an element (C, data).
+
+## Dust on the night Dunes (2026-12-20, not played)
+As Shrouded Nerscylla's intruder there his own 4U dust takes 4U's night soil per area (efl4u2gu.dust_to_palette keep=True;
+module/efx.c efx_soil_c); every other map keeps the old colours. em092_010 (soil and grey mixed) is not converted.

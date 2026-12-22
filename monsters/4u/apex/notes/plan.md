@@ -247,3 +247,10 @@ the same species beside an Apex still looks and acts as GU's (own paths).
 - OPEN: Apex Deviljho's stage-3 arrival from area 4 into 3 runs 4U's route walk `06 03 00` (handler 0x9411a8:
   setTarget kind 8, then per route step the group-2 script the step names, C); GU has no such op (no-op 0x8470c), so
   it stays a no-op there until an op-06 emulation is built.
+
+## Ground set of Apex Diablos' motion effects (2026-12-20, not played)
+His bank-4 records (qe006_003 / 007; em099_007, em119_000 / 002: plain and wet sets) drew their plain, wet and lava sets at once (C: record mask -1, no request set). Tidal Najarala's
+PSL hook (em068_01_fx.c ground_set_only) now gives them 4U's set for the ground under the monster; on plain and wet
+ground none is left without an element (C, data).
+His own 4U dust (those five files) takes the stage palette per area (efl4u2gu.dust_to_palette), so 11393 on the night
+Dunes draws it in 4U's night colours (2026-12-20, not played).

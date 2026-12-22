@@ -469,6 +469,11 @@ def effects(rom, notes):
     mef_path = 'effect\\mef\\em\\%s_0' % EM4
     assert ('effect\\mef\\em\\%s_1' % EM4, T['MEF']) not in S, 'a MEF _1 appeared: convert it'
     mef = efl4u2gu.mef_records(S[(mef_path, T['MEF'])])
+    # the 4U condition bits (MEF byte 0) that module/em093_slots.c s_b0 gives the core PSL gate (module/b0gate.c)
+    src = open(os.path.join(ROOT, 'monsters/4u/great_jaggi/module/em093_slots.c'), encoding='utf-8').read()
+    rows = re.findall(r'\{(\d+), (\d+)\}', re.search(r's_b0\[\] = \{(.*?)\};', src, re.S).group(1))
+    assert [(int(i), int(b)) for i, b in rows] == [(r['id'], r['b0']) for r in mef if r['b0']], \
+        'module/em093_slots.c s_b0 differs from his MEF'
     grps = sorted({r['grp'] for r in mef})
     groups = {15: 'effect\\efl\\em\\em015\\em015_%03d'}
     for g in grps:
@@ -490,6 +495,9 @@ def effects(rom, notes):
     out[(pel, efl4u2gu.T['PEL'])], ids = DA.pel_slot_end(out[(pel, efl4u2gu.T['PEL'])],
                                                          {r['id'] for r in mef if r['slot'] == 1})
     notes.append('PEL list 1: end mode 1 on the %d records of MEF slot mode 1: %s' % (len(ids), ' '.join(map(str, ids))))
+    # his 4U dust takes 4U's soil of each area on the Sunken Hollow (the user, 2026-12-20), unchanged elsewhere
+    notes.append('4U dust on the 4U maps\' palettes: %s' % ', '.join(
+        efl4u2gu.dust_to_palette(out, efl4u2gu.sources(SRC, []), keep=True)))
     fields = {17: (pel, efl4u2gu.T['PEL'])}
     fields.update({18 + b: (psl % b, efl4u2gu.T['PSL']) for b in BANKS})
     return [(p, t, d) for (p, t), d in out.items()], fields

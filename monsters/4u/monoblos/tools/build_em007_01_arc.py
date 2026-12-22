@@ -829,7 +829,12 @@ def main():
                 n, struct.unpack_from('<I', gfile(30), 8)[0]))
     assert gman[22] == -1, 'GU em007_00 has a bank-4 PSL now'
     files, fields = effects(gfile(17), gfile(18), notes)
-    ents += files
+    # his 4U dust in 4U's night soil on the night Dunes (1058 / 10785; the user, 2026-12-20), unchanged elsewhere (user rule)
+    import efl4u2gu
+    files = {(p, t): d for p, t, d in files}
+    notes.append('4U dust on the night Dunes\' palette: %s' % ', '.join(
+        efl4u2gu.dust_to_palette(files, efl4u2gu.sources(SRC_4U, []), keep=True)))
+    ents += [(p, t, d) for (p, t), d in files.items()]
     # the frenzy aura (module/frenzy.c): the MEF's aura / start records (1013..1015, 1016, 1018, 1019, 1026) as PEL u list-2 records + 3000 after GU's; its
     # EFL em101_014 and the files it names are shipped by effects() already (the start burst's qe013 files added), in his conversion (Dunes soil): kept
     ents, aura_notes = frenzy_arc.add_aura('em007_01', 101, SRC_4U, ents)

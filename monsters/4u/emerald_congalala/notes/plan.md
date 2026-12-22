@@ -68,6 +68,8 @@ Furious Rajang (em 112) dropped from 11261's intruders (no GU twin), the rest sc
   user to compare with GU's Congalala in the same light before anything is changed (a look change).
   How found: scratch emalpha.py (albedo / alpha sheets), emspec.py (normal / specular files), vtxcmp.py (vertex
   data vs GU), portmesh.py / hull.py / grp.py (mesh groups and where they sit).
+- Red eyes on the calm monster (user, 2026-12-20): the frenzy eye + veins of group 50 (C, the texel it samples is the red
+  eye). They were hidden in parts state 0 alone; now in all 27, as tools/frenzy_arc.py. Seen in game by the user: gone.
 
 ## History
 - 0.0.1 (2026-12-05): IDs only (issue #75).

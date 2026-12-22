@@ -493,6 +493,7 @@
   "Shrouded Nerscylla, reachability on 4U stage 18 / GU stage 5: every 4U action reached but 1/31 (BUILT (core): 4U g16 s0, first frenzy start (frenzy.c frenzy_think + ACT_START, s_em027_first)), 1/40 (BUILT (core): 4U g16 s0, later frenzy start (the same, s_em027_later)); GU-only reached: [(3, 12), (6, 0), (6, 2)]",
   "effect area colour: Dunes soil median (211, 165, 117, 255) (11 areas)",
   "effects: 5 records on her ground [50, 500, 501, 503, 504] (world posts, module/em070_01_fx.c), 3 records end with their event range",
+  "4U dust on the stage palette: em096_040, em096_200, em096_201, qe006_001, qe006_010",
   "effects bank 0: GU's common effects in 11 motions; GU's forest debris not taken (slot, id): [(6, 151)]",
   "effects bank 0 slot 6: out [(4, 50)], GU Diablos' []",
   "effects bank 0 slot 8: out [(4, 50)], GU Diablos' []",

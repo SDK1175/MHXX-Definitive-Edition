@@ -18,6 +18,7 @@
 #include "alloc.h"
 #include "port.h"
 #include "em093.h"
+#include "b0gate.h"
 
 #define atFrameB      FN(int (*)(void *, float), 0xb0a6c)     /* [0x94a50c] (Dah'ren em092.h / Dalamadur em090.h, C) */
 #define EN_AREA_B     0x1054   /* 4U W+0x14c (Dah'ren em092.h, C) */
@@ -72,6 +73,23 @@ uint32_t gj_stage4u(void *self)
     }
     return 0;
 }
+
+/* his leaves (MEF em015_0, qe006_050 / 053) are pairs, one per leaf colour, by 4U's ground bits (0x3934b8, C): stages 1
+ * and 13 -> bit 30, 2 -> bit 31, 17 -> none. Ungated, both colours play at once (module/b0gate.c).
+ * tools/build_em093_arc.py asserts s_b0 against the MEF. */
+static const struct b0rec s_b0[] = { {100, 30}, {101, 31}, {102, 30}, {103, 31}, {104, 30}, {105, 31} };
+static uint32_t ground_bits(const void *self)
+{
+    switch (gj_stage4u((void *)self)) {
+    case 1:
+    case 13: return 1u << 30;
+    case 2: return 1u << 31;
+    }
+    return 0;
+}
+const struct b0port em093_00_b0port = {
+    GREAT_JAGGI_EM_ID, "gjport", s_b0, sizeof s_b0 / sizeof s_b0[0], 0, 0, ground_bits,
+};
 
 /* GU's target-slot step 0xc4ba8 (= 4U 0x93aab4 / 0x92d0d4's work, Dah'ren em092_area.c, C): slot 0 worked out from its
  * kind (own point kind 5 sub 8: area_patrol records of field 44, Dah'ren build_em092_arc.py patrol_file, C) */

@@ -580,6 +580,7 @@
   "  PEL effect\\pel\\em\\em093_00u: 45 records x 2 lists; PSL x3 from LMT event group 2",
   "MEF slot mode 2 (repeat interval, NOT mapped: the PEL tail end mode stays; Phase 3 checks whether a code post must repeat them): (id, interval) [(1013, 40.0), (1014, 20.0), (1015, 30.0), (1018, 55.0)]",
   "PEL list 1: end mode 1 on the 0 records of MEF slot mode 1: ",
+  "4U dust on the 4U maps' palettes: qe006_001, qe006_003, qe006_004, qe006_007, qe006_020",
   "em015 sound: 63 waves (63 used by the bank), bank 7 groups / 181 entries, request 248 entries (20 common-bank entries from GU Great Maccao, 0 converted), sound call 19319 B",
   "XFS: 7 states, visible at spawn [0, 2, 4, 100], hidden [1, 3, 50]",
   "data: 16 attacks, 9 hitsize groups, bodydata 18 / cambodydata 14 records (4U em015)",

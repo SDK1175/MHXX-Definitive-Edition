@@ -701,3 +701,7 @@ by their arguments; height limits from the AMAP02_WMAP records in mem.bin; fly-i
 em009 2`. GU: callers of 0x95abc and of 0xb4e58 in the main asm, the kind bytes of the area_act_tbl record (+0x14 +
 kind), the op table 0x837ac, the callers of 0xb3d5c with their key argument (127 = script walk points; the engine's
 own keys are 60..115), a scan of GU's table for every `01 xx 05 08 n` by stage and area case.
+
+## Dust colours (2026-12-20, not played)
+The stage arc kept the dust palette of the Primal Forest (C). It now holds 4U's soil colour per area
+(maps/4u/dunes_night/notes/dunes-night.md, Dust colours; the user's wish).

@@ -503,3 +503,7 @@ bits 7 / 8. Open, in GU nowhere (no twin):
   body albedo at GU's 1024 with GU Tetsucabra's detail on its 4U colours; Tetsucabra Z helm XFS from Tetsucabra X and
   4U's alpha test on its gear; its Chinese texts (lang/zh_*.toml). Still open from the user's test 2: the rock in its
   mouth and its run with the rock (a test or 4U footage tells).
+
+## Dust on the Sunken Hollow (2026-12-20, not played)
+The own 4U dust takes 4U's soil of each area there (maps/4u/dunes_night/notes/dunes-night.md, Dust colours) and
+stays as it was on every other map.

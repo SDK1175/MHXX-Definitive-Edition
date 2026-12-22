@@ -55,7 +55,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(MON)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import paths                                         # noqa: E402
 sys.path.insert(0, paths.GU_PY)
-import alloc, arcpack, sbc, sdl, snd_area, snd_bgm, xfs   # noqa: E402
+import alloc, arcpack, efl4u2gu, sbc, sdl, snd_area, snd_bgm, xfs   # noqa: E402
 import stage4u2gu as s4                              # noqa: E402
 import items_heavens_mount                           # noqa: E402
 
@@ -468,6 +468,12 @@ def build_stage_arc(streams, rep):
         objs = [(n, hex(c)) for i, n, c, tr in sdl.objects(ns)]
         rows.append((gp, p4, 'mId %d' % mid, [m[0] for m in ms], [c[0] for c in cs], objs))
     ents = [(p, t, streams if t == T_STQR else d) for p, t, d in ents]
+    # the ground dust's colours: 4U's soil per area (the host map's palette is another ground's)
+    soils = {a: s4.soil_4u('m05a%02dd' % a) for a in range(N4)}
+    # on the vines: GU's own dust of the Ancestral Steppe's area 2 (the user's wish)
+    steppe = next(d for p, t, d in arcpack.read(gu_file('arc/stage/m11d/m11d.arc'))[1] if t == efl4u2gu.T_PEC)
+    vines = {a: steppe[12 + 8 * 2:12 + 8 * 3] for a in range(N4)}
+    ents = [(p, t, efl4u2gu.soil_palette(d, soils, vines) if t == efl4u2gu.T_PEC else d) for p, t, d in ents]
     out, ndrop = ordered(ents, drop, models_textures(models), models, cols + tail)
     rep['stage_arc'] = dict(kobj=rows, dropped_gu_kobj=[p for p, d in gu_k], dropped_gu_models=sorted(drop),
                             dropped_gu_textures=ndrop)

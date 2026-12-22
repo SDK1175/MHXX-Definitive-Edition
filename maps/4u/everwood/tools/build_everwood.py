@@ -59,7 +59,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import paths                                         # noqa: E402
 sys.path.insert(0, paths.GU_PY)
-import arcpack, sbc, sdl, sis, snd_area, snd_bgm     # noqa: E402
+import arcpack, efl4u2gu, sbc, sdl, sis, snd_area, snd_bgm   # noqa: E402
 import stage4u2gu as s4                              # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'maps', '4u', 'heavens_mount', 'tools'))
 import build_heavens_mount as hm                     # noqa: E402  (generic stage-alias helpers)
@@ -360,6 +360,9 @@ def build_stage_arc(streams, rep):
                      [m[0] for m in ms], [(n, hex(c)) for i, n, c, tr in sdl.objects(ns)]))
     assert not rep.get('unresolved_resources'), rep['unresolved_resources']
     ents = [(p, t, streams if t == T_STQR else d) for p, t, d in ents]
+    # the ground dust's colours: 4U's soil of each piece (the host map's palette is another ground's)
+    soils = {k: s4.soil_4u(piece_name(k)) for k in range(NA)}
+    ents = [(p, t, efl4u2gu.soil_palette(d, soils) if t == efl4u2gu.T_PEC else d) for p, t, d in ents]
     out, ndrop = hm.ordered(ents, drop, hm.models_textures(models), models, tail)
     rep['stage_arc'] = dict(kobj=rows, dropped_gu_kobj=[p for p, d in gu_k], dropped_gu_models=sorted(drop),
                             dropped_gu_textures=ndrop)

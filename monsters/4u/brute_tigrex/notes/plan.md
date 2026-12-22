@@ -169,3 +169,8 @@ em012 added to tools/flyin4u.py EM_CLASS (uEm011) and tools/spots4u.py ACTS ({(1
 em011_cmd as Tigrex, C): his 4U fly-in / leap points and sleep / eating spots are in his data file now (analysis D: he
 had none on any of his 5 maps). Routing with his class constants (tools/routes4u.py resolve; Primal Forest: g0 s21 of
 his em-reduced scripts, routes_native).
+
+## Dust on the night Dunes (2026-12-20, not played)
+As Black Diablos's intruder there his own 4U dust takes 4U's night soil per area (efl4u2gu.dust_to_palette keep=True;
+module/efx.c efx_soil_c); every other map keeps the old colours. The black smoke units of em012_000 / 002 stay
+black there (level 0).

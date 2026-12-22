@@ -142,6 +142,7 @@ HOOKS = [
     ('stage_wholerec', 0x61B608),  # cUIOEnlargeMap setup: whole-map record -> scale 60000 / 40000 (4U m19) (stage.c)
     ('stage_wholeicon', 0x61BE10),  # whole-map icon point 0x61bde8: a [stage] wholemap_nodes area's node (MID_EXIT,
                                     # stage_alias.c; past the function's first 0x20 bytes)
+    ('stage_nearmap', 0x61D7B0),    # cUIOQuestMap's update: the HUD map starts on the area map in the Everwood (stage_alias.c)
     ('stage_name_list', 0x614840), ('stage_name_quest', 0x6149C8),  # stage-name index stores: the alias's name
     ('stage_name_board', 0x613410),                                 # for its quests (stage_alias.c)
     ('quest_unlocked', 0x3B2194),   # in 0x3b2174(_, id), before its check call: 1 for our quests (MID_EXIT)
@@ -946,6 +947,7 @@ if 'CHEST_BOARD_OFF' not in os.environ.get('GOG_DEFINES', '').split():
 HOOKS += [('result_new', 0x3839E4)]   # uUIResult's constructor's vptr store: a vtable copy whose update skips
 # a Hunting Horn's melodies on the quest HUD (melody_hud.c)
 HOOKS += [('hud_new', 0x6656D4)]      # uUIHud's in-place constructor's vptr store: a vtable copy whose setup adds GU's list
+HOOKS += [('efx_soil', 0x321584)]     # the stage dust palette's getter 0x3214f0, once per posted effect (efx.c)
 HOOKS += [('hud_hide', 0x6667DC)]     # uUIHud's hide of its slots one by one (quest end): the list's slot too
 if 'NET_GEAR_LOG' in os.environ.get('GOG_DEFINES', '').split():   # diagnostic: gear packets in a lobby (itembox.c)
     HOOKS += [('net_gear_send', 0x227D68)]

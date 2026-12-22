@@ -511,6 +511,7 @@
   "Tigerstripe Zamtrios, reachability on 4U stage 18 / GU stage 5: every 4U action reached but 1/69 (BUILT (core): 4U g16 s0, first frenzy start (frenzy.c frenzy_think + ACT_START, s_em022_first)), 1/77 (BUILT (core): 4U g16 s0, later frenzy start (the same, s_em022_later)), 2/32 (OPEN: 4U leave script g1 s140 (facing test `1d 00 00 07` -> 2/29 else 2/32), from 4U g0 s10 / g1 s141, which GU replaced by its area engine (`94 00 00 95 00 00`, his kinds 180..)); GU-only reached: [(1, 66), (1, 67)]",
   "arrival: 4U g20 s0 = GU's kinds 5 (s186 -> s102) and 17 (s187 = 13/9) + GU's g20 s0 (asserted)",
   "effect area colour: Dunes soil median (211, 165, 117, 255) (areas 1..11: [[214, 165, 132, 255], [236, 151, 85, 255], [217, 154, 104, 255], [207, 155, 113, 255], [185, 143, 110, 255], [204, 150, 102, 255], [226, 186, 139, 255], [211, 168, 117, 255], [211, 168, 117, 255], [207, 171, 134, 255], [232, 181, 140, 255]])",
+  "4U dust on the night Dunes' palette: em092_005, em092_006, em092_008, em092_017, em092_021, em092_022, em092_023, em092_024, em092_025, em092_029, qe006_000, qe006_001, qe006_005, qe006_006, qe006_020",
   "PEL list 2: GU ball effects -> ['effect\\\\efl\\\\em\\\\em092\\\\em092_012', 'effect\\\\efl\\\\em\\\\em092\\\\em092_013']",
   "effects: 63 entries (tools/efl4u2gu.py effect_set)",
   "  MODEL effect\\base\\cm\\cm000\\cm000_000: 1 materials",

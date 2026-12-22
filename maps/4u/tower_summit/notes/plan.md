@@ -85,3 +85,7 @@ next map port does not have to search again.
 - 4U's breakable markers on the area-1 map are not drawn.
 - The Rath's 4U HP rows differ per slot (43 / 33 / 40); GU's hub 7 record gives all three 28 (logged deviation).
 - GU's clear-award counter reads the ID's star (6) for 106NN hub 7 quests (the pool's OPEN point, as Dah'ren's).
+
+## Dust colours (2026-12-20, not played)
+The stage arc kept the dust palette of the Sanctuary (C). It now holds 4U's soil colour per area
+(maps/4u/dunes_night/notes/dunes-night.md, Dust colours; the user's wish).

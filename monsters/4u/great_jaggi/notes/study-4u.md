@@ -35,8 +35,17 @@ the maintainer trusts footage).
 ## Pack and the howl (C unless marked)
 - 4U pack kind 6 (0x6834b4) for em 15 / 56 / 57; descriptor 0xf3de90 names leader em 15. GU kept the pack system;
   GU's Jaggi pack kind 3 names leader ID 0x35 (S: Capcom's dropped Great Jaggi ID).
-- His own class calls no pack function; the Jaggi call them (slots 39 / 40). How the howl (1/40) brings Jaggi in is
-  OPEN (S: a state the pack frame callback 0x6864b4 reads).
+- His own class calls no pack function; the Jaggi call them (slots 39 / 40). The howl 1/40 brings none: the call
+  is 1/10 -> 1/12 (slot 47 0x71ba6c, its only spawner calls 0x71bc10 / 0x71bc60 -> 0x68251c).
+- The call creates nothing (C, 2026-12-20): 0x68251c wakes waiting records (byte a == 3, 0x68dd20) of the quest's own
+  small set in HIS area, at most 2 Jaggi + 2 Jaggia; no waiting record there = the howl brings nobody. GU 0x5ebb4 /
+  0x6a4d8 / 0x6b0d8 are the same code. Both run under unicorn on the real quest files, same result per area:
+    235 (m00208): area 3 two Jaggi, 4 and 8 one of each, 9 two Jaggia     10136 (m10110): area 3 two Jaggi
+    745 (m00713): 1 and 5 one of each, 3 one Jaggia, 4 one Jaggi          10452 (m10415): 4 one of each, 9 one Jaggia
+    236, 351, 845, 10137 (he is an intruder): none in any area. His first area 6 on the Steppe has none either.
+- A called Jaggi's entrance: 4U slot 54 (0x8658cc / 0x868cac) has a point per stage and area in code; GU slot 137 ->
+  0xb577c reads the map's point_pos records (flags 0x78000, group 24), which maps 11 and 5 have in every area of the
+  list. GU's point differs from 4U's on Steppe area 9 (4U -1736, 110, 1954; GU 4397, -261, -3489). Untested in game.
 - OPEN for the user: em_id 0x35 (GU's own pack would accept him) or our 0x5d (needs a hook at GU 0x62e24 / the
   descriptor). 0x5d is allocated; nothing in code depends on it yet.
 

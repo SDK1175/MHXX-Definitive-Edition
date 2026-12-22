@@ -458,6 +458,7 @@
   "dt_tune: GU em032_00 + 50 bytes of 4U em011 -> em012 differences ['0x38', '0x39', '0x5a', '0x5b', '0x60', '0x61', '0x8e', '0x8f', '0x92', '0x93', '0x94', '0x9c', '0x9d', '0x9e', '0xa5', '0xa7', '0xb0', '0xb1', '0xb2', '0xba', '0xbc', '0xbd', '0xc4', '0xc5', '0xc6', '0xce', '0xd0', '0xde', '0xdf', '0xe2', '0xe3', '0xe4']; GU's retunes of 4U Tigrex kept (25 bytes)",
   "dt_tune: OPEN, 3 bytes where GU retuned 4U Tigrex AND em011 / em012 differ (GU's kept): ['0x19e', '0x19f', '0x1a0']",
   "dt_base: GU em032_00 + 0 bytes of 4U em011 -> em012 differences []; GU's retunes of 4U Tigrex kept (15 bytes)",
+  "4U dust on the night Dunes' palette: em012_000, em012_002",
   "  PSL bank 2 anim 11 (0x20b): GU's entry + em012_1 slots [(2003, 3)] (4U frames {2003: 92})",
   "  PSL bank 2 anim 12 (0x20c): GU's entry + em012_1 slots [(2001, 2), (2002, 3)] (4U frames {2001: 37, 2002: 120})",
   "  PSL bank 2 anim 31 (0x21f): new entry + em012_1 slots [(2003, 0)] (4U frames {2003: 92})",

@@ -48,7 +48,10 @@ folder copy). Not played.
 His 4U model is converted with Monoblos' converter (`MB.model`), the arc entries renamed em102 -> em101 (paths and
 MRL bytes), outputs em007_01 -> em007_05. Mesh groups asserted equal to Monoblos' PART_STATES groups. All other arc
 files are Monoblos' (his file IDs, through Monoblos' core data file): 496 kept, 22 dropped (his model), own IDs
-0x110c0..0x110c8. Effects and sand: Monoblos' (untouched, user rule). No new effect.
+0x110c0..0x110c8. Effects and sand: Monoblos', except (2026-12-20, untested in game)
+their colour: in his arc's copies every 4U dust file takes the stage palette per area (efl4u2gu.dust_to_palette), and his
+Everwood chain's palette holds 4U's m13 soil (maps/4u/everwood). em101_018 mixes soil and fixed colours: baked with
+EVERWOOD_SOIL. em101_013 / 014 / 023..025 have fixed 4U colours and stay. Monoblos' own arc is unchanged (user rule).
 
 ## 3. AI and code (C)
 

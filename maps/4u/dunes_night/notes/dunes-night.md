@@ -188,3 +188,17 @@ The user saw Stygian Zinogre on Heaven's Mount lie down right at the entrance of
 - Not found (left to GU): Gore Magala's eat spot on Heaven's Mount (no stage-5 eat case in 4U), Blue Kut-Ku's on
   stage 1 (eats where it stands, S). Not read: whether the actions run between walk and lie-down turn (G), how near
   counts as arrived (G).
+
+## Dust colours (2026-12-20, not played)
+GU's ground dust (common cm202, Diablos' burrow sand) is coloured per area by the stage palette effect\pec\pec_m05d (C,
+tools/efl4u2gu.py T_PEC). The map kept the day Dunes' orange; build_stage_arc now writes 4U's area_color_soil of m18 per
+area (stage4u2gu.soil_4u, C), at 4U's own brightness, 1.22 x the soil (median of 4U's dry dust units,
+grey x intensity 2; 0.71, what Capcom gave GU's day Dunes, was too dark for the tester). GU's lerp factor 0.5 can't reach
+that: entries with alpha 0xFE are lerped 0.9 of the way (module/efx.c efx_soil_c, hook 0x321584). It reaches every monster here. Ports
+whose own 4U dust also follows it: Shrouded Nerscylla, Desert Seltas + Queen, Apex Diablos. Monoblos',
+Tigerstripe's and Brute Tigrex' follows it on the 4U maps only and keeps its baked soil everywhere else (dust_to_palette keep=True); so do Stygian
+Zinogre's, Great Jaggi's and Berserk Tetsucabra's.
+The hunter's and Palicoes' ground dust (cm001) too: GU draws it in lerp mode 0, the monsters' in 3. Not: Tigerstripe's
+em092_010 (soil and grey in one effect, the palette is per record), and GU effects GU itself posts without the palette:
+some records of cm001_002 / 004 (Prowler), cm001_005, cm202_006 (C), Cephadrome's em017_00_000..002 and Seregios'
+em077_00_000 / 005 (neither has a quest here).

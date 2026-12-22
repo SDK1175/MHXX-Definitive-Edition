@@ -297,7 +297,9 @@ def skeleton_check(gu_mod, our_mod, notes):
 
 
 def parts_xfs(gu_xfs, groups, notes):
-    """GU em021_00's parts states for our model's groups; HIDDEN_GROUPS hidden in base state 0"""
+    """GU em021_00's parts states for our model's groups; HIDDEN_GROUPS hidden in every state, as tools/frenzy_arc.py does
+    for GU's monsters: hidden in state 0 alone, his red frenzy eyes showed on the calm monster (user, 2026-12-20).
+    module/frenzy.c shows them while he is frenzied"""
     r, states = emdata4u.parse_xfs_states(gu_xfs)
     data, nobj = emdata4u.xfs_states(states)
     assert data == gu_xfs[r:], 'XFS round trip differs: emdata4u.xfs_states no longer matches GU files'
@@ -307,11 +309,11 @@ def parts_xfs(gu_xfs, groups, notes):
     assert not set(HIDDEN_GROUPS) & named, 'GU names a hidden group now'
     kept = [[(g, v) for g, v in st if g in groups] for st in states]
     assert (0, 1) in kept[0], 'state 0 is not a base state'
-    kept[0] += [(g, 0) for g in HIDDEN_GROUPS if g in groups]
+    kept = [st + [(g, 0) for g in HIDDEN_GROUPS if g in groups] for st in kept]
     data, nobj = emdata4u.xfs_states(kept)
     head = bytearray(gu_xfs[:r])
     struct.pack_into('<I', head, 8, nobj)
-    notes.append('parts states: %d (GU em021_00\'s), groups dropped (not in em018): %s, hidden in base state 0: %s' % (
+    notes.append('parts states: %d (GU em021_00\'s), groups dropped (not in em018): %s, hidden in every state: %s' % (
         len(kept), sorted(named - set(groups)), [g for g in HIDDEN_GROUPS if g in groups]))
     return bytes(head) + data
 

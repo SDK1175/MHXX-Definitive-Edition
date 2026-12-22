@@ -125,3 +125,51 @@ int efx_alive(void *eff)
 {
     return eff && (FIELD(uint32_t, eff, 0xc) & 7) - 1 < 2;
 }
+
+/* ---- hook efx_soil 0x321584 (C): an effect that takes the stage's dust palette reads its entry once, when it starts
+ * (0x43ff4 -> 0x3214f0: r2 = the effect + 0x220, r3 = the palette) and draws its units at a lerp factor of 0.5 towards it
+ * (PEL record +0x68), too little for MH4U's brighter dust. The maps that hold MH4U's soil colours mark their entries with
+ * alpha 0xFE (tools/efl4u2gu.py soil_palette; GU's have 0xFF or 0xCD): factor 0.9. Lerp modes 3 (monsters, the units
+ * keep their alpha) and 0 (the hunter's and Palicoes' cm001 dust: alpha too, but theirs is 0xFF already).
+ * On a vine floor a map may give another colour (Heaven's Mount, the user's wish): the entry PEC_VINE further on, the
+ * index GU reads right after the hook; without the 0xFE mark it is drawn at GU's factor. Vines = bit 3 of the ground word with none of the other kinds' bits
+ * (GU's rule 0x41d30) in the record +0x1060 under the effect's owner; the owner as 0x43ff4 gets it (effect + 0x310), so
+ * for that class only (vtable 0x17317dc).
+ * In water (bits 2 and 4, the same rule) GU's shallow splash cm002_012 takes the ground palette too and came out brown at
+ * 0.9 (user, 2026-12-20, Heaven's Mount). MH4U multiplies effects in water by area_color_water, white in all areas of
+ * Heaven's Mount and near white on most maps (C), so on these maps they take the splash's own water grey (its units'
+ * 157, 172, 173) in mode 3 instead, its faint units keep their alpha. */
+#define PEC_VINE 16u           /* tools/efl4u2gu.py */
+#define WATER_GREY 0xffadac9du /* RGBA bytes */
+
+static uint32_t ground(const uint8_t *eff)
+{
+    void *unit = FIELD(void *, eff, 0x310 - 0x220);
+    if (FIELD(uint32_t, eff, -0x220) != MAIN(0x17317dc) || !unit) return 0;
+    typedef uint8_t *(*owner_t)(void *);
+    const uint8_t *en = FIELD(owner_t *, unit, 0)[1](unit);
+    return en ? FIELD(uint32_t, en, 0x1060 + 8) & (0x800000 | 0x1040 | 0x800 | 8 | 6) : 0;
+}
+
+int efx_soil_c(uint32_t *regs)
+{
+    uint8_t *eff = (uint8_t *)regs[2], *pec = (uint8_t *)regs[3];
+    uint32_t area = FIELD(uint16_t, eff, 0xa6), n = FIELD(uint32_t, pec, 0x68);
+    if (area < n && FIELD(uint8_t **, pec, 0x74)[area][8 + 3] == 0xFE && (ground(eff) & 6)) {
+        static uint32_t entry[3] = { 0, 0, WATER_GREY }, *entries[1];
+        static uint32_t water[0x78 / 4];        /* as much of an rPec as the getter reads: count, entries */
+        entries[0] = entry;
+        FIELD(uint32_t, water, 0x68) = 1;
+        FIELD(void *, water, 0x74) = entries;
+        regs[3] = (uint32_t)water;
+        FIELD(uint16_t, eff, 0xa6) = 0;
+        FIELD(uint8_t, eff, 0xb1) = 3;
+        FIELD(float, eff, 0xa8) = 0.9f;
+        return 0;
+    }
+    if (area + PEC_VINE < n && ground(eff) == 8) FIELD(uint16_t, eff, 0xa6) = (uint16_t)(area += PEC_VINE);
+    if (area < n && FIELD(uint8_t **, pec, 0x74)[area][8 + 3] == 0xFE &&
+        (FIELD(uint8_t, eff, 0xb1) == 3 || FIELD(uint8_t, eff, 0xb1) == 0))
+        FIELD(float, eff, 0xa8) = 0.9f;
+    return 0;
+}

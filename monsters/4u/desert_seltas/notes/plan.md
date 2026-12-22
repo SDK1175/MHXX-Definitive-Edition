@@ -530,3 +530,8 @@ seltas_alert, seltas_snd, seltas_dsq_act (hooks 0xF9C8B4 0xBCB9C 0x4E34AC 0x2F1C
 | 0.1.20 | HP rows of 11374 / 11373 (issue #49) |
 | 0.1.21 | 11373 spawn type 3, rounds 0, quest type 5 (issue #53) |
 | 0.1.28 | Nachtrag 5: Steppe 4 -> 2 / 7 / 8 / 9 walks own point 2 first (AR4W pre-points by the entry's own condition, tools/leave4u.py pre_points k / m); routing through tools/routes4u.routing_scripts (class constants, `35` ELSE) |
+
+## Dust in the area's colour (2026-12-20, not played)
+Both arcs' 4U dust (the soil-multiplied units; manifest note "4U dust on the stage palette") takes GU's stage palette per
+area as GU's own dust (efl4u2gu.dust_to_palette), for 4U's night colours on the night Dunes (11374). On GU's other maps it
+takes that map's GU dust colour instead of the one baked Dunes brown.

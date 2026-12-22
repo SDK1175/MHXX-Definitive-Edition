@@ -85,3 +85,14 @@ C): GU walks his 4U links 1 -> 5 -> 6 -> 7 (reported, S). The same hops in the p
 Rathalos em004, Stygian Zinogre em049) and in the frenzy / Apex arcs (`tools/routes_hm.py`) are 4U's links as they are
 too since 2026-12-06 (before: walked over other areas; Gore Magala over the pass-through area 3).
 
+## Dust colours (2026-12-20, not played)
+The stage arc kept the dust palette of the Ruined Pinnacle (C). It now holds 4U's soil colour per area
+(maps/4u/dunes_night/notes/dunes-night.md, Dust colours; the user's wish).
+
+Vine floors (area 2, 2026-12-20): MH4U shows no dust there (user, seen in game); where its code drops it was not found.
+The user's wish instead: GU's dust of the Ancestral Steppe's area 2, its palette entry as it is, at GU's lerp factor
+(tools/efl4u2gu.py soil_palette vines, module/efx.c). Untested in game.
+
+Water (2026-12-20, user: splashes brown in clear water): GU's shallow splash cm002_012 takes the dust palette, so the
+stronger soil colour reached it. 4U's area_color_water is white in all areas here (C); in water the effects now take GU's
+water grey, on every map with 4U's dust colours (module/efx.c efx_soil_c). Untested in game.

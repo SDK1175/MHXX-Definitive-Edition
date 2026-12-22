@@ -90,7 +90,7 @@ MODELS = (('em049', 'em057_01', 0), ('em049_tail', 'em057_01_tail', 1))    # 4U 
 # 4U has none), so the roles follow GU. Lights keep 4U's 1 / 2 (GU has one light, type 2 = 4U's light_01 m02); head 4
 # has no GU counterpart.
 MTYPE = {'XfB_N__E_m03_body': 0, 'XfBAN__IW_0__m00_effect_': 3}
-HULL_VALPHA = ('XfBAN__IW_0__m00_effect_',)   # 4U per-vertex alpha (N.w 0 / 127) kept as GU vertex alpha (model())
+HULL_VFADE = ('XfBAN__IW_0__m00_effect_',)   # 4U per-vertex alpha (N.w 0 / 127) as stripes (mod4u2gu vfade)
 # 4U's lights ('XfB__m01_light_02', 'XfB__m02_light_01': BSAddAlpha, DSZTest, RSMeshBias12, IAFilter2, no
 # CBMaterialStd = an unlit additive filter) are Capcom's GU light preset in GU's own Zinogre ('XfB__m02_light':
 # BSAddAlpha, FAlbedoMapConstant, FConstantOutputLite, IASwing2HighPrecision on vertex format 0x14d40022 = ours, C).
@@ -343,10 +343,9 @@ def model(S, rom, src_name, dst_name, gu_tex, notes):
     hull over the charged spikes, 'XfBAN__IW_0__m00_effect_' (dark red texture, noise in its alpha, emission 1,
     diffuse 0), which went through the lit additive 'add' until issue #8 (pale ghost hull, the reporter: the flaming
     dracoenergy is missing). Its 4U vertex alpha (N.w: the panes fade toward their tips) has no GU counterpart on a
-    monster mesh (only GU's effect models blend by vertex alpha, through the EflEmu functions): DEVIATION, hard tips,
-    until 2026-12-14: now 4U's tip fade as GU vertex alpha (HULL_VALPHA: format 0xCBF6C01A, the vertex-colour format
-    Capcom's own Brachydios em063 / em071_05 and its weapons carry, mod4u2gu vcolour_alpha; the fade in game: S,
-    needs the in-game look).
+    monster mesh (only GU's effect models blend by vertex alpha, through the EflEmu functions; 1.0.16's vertex-colour mesh
+    did not fade in the game, user's screenshot 2026-12-20: a hard red comb): the hull is cut into stripes, each with its
+    own copy of the material at the stripe's alpha (HULL_VFADE, mod4u2gu vfade).
     Every 4U material animation is converted (constants = the 4U material's own for the variables its tracks drive),
     with 4U's autoplay flag (bit 1, as tools/stage4u2gu.py): only the hull's UV scroll has it; 4U picks the others
     from code (names unknown hashes: notes/phase1-assets.md).
@@ -356,7 +355,9 @@ def model(S, rom, src_name, dst_name, gu_tex, notes):
     m4, r4 = modlib.parse(d4), mrl.read(d4m)
     anims4 = mrl_anim.material_anims(d4m)[1]
     out, tex_paths, tex_index, mats = [], [], {}, []
-    for mname in m4['material_names']:
+    vfade = [n for n in HULL_VFADE if n in m4['material_names']]             # the severed tail has no hull
+    for gname, mname, fade in mod4u2gu.split_names(m4['material_names'], (), vfade):
+        fade = 1.0 if fade is None else fade
         mm = [x for x in r4['mats'] if x['name'] == mrl_build.name_hash(mname)]
         assert len(mm) == 1, (src_name, mname)
         mm = mm[0]
@@ -390,18 +391,18 @@ def model(S, rom, src_name, dst_name, gu_tex, notes):
         if ents4:
             std_off = [v for n, t, v in mm['params'] if t == 1 and n == 'CBMaterialStd'][0]
             anim_vars = mrl_anim.animated_targets(ents4)
-            consts.update({k: v for k, v in mrl_anim.static_constants(mm['block'][std_off:], 1.0).items()
+            consts.update({k: v for k, v in mrl_anim.static_constants(mm['block'][std_off:], fade).items()
                            if k in anim_vars})
-            ge = mrl_anim.gu_entries(ents4, mrl_build.cb_words(rom, key))
+            ge = mrl_anim.gu_entries(ents4, mrl_build.cb_words(rom, key), alpha=fade)
             for g, e in zip(ge, ents4):
                 g['flags'] |= e['flags'] & mrl_anim.FLAG_AUTOPLAY
             extra['anim'] = mrl_anim.build(ge)
         own_states = [s for s in states if s.startswith('RS')]
         if key == 'blend':
             std_off = [v for n, t, v in mm['params'] if t == 1 and n == 'CBMaterialStd'][0]
-            consts.update(mrl_anim.static_constants(mm['block'][std_off:], 1.0))
+            consts.update(mrl_anim.static_constants(mm['block'][std_off:], fade))
             if ents4:
-                consts.update(mrl_anim.solid_constants(ents4[0]))
+                consts.update(mrl_anim.solid_constants(ents4[0], fade))
             # the hull is 4U DSZTest (no depth write: a see-through shell); the template writes depth
             own_states += [s for s in states if s.startswith('DS')]
         cst = [v for n, t, v in mm['params'] if t == 1 and n == 'CBMaterialConstant']
@@ -410,12 +411,11 @@ def model(S, rom, src_name, dst_name, gu_tex, notes):
             # Capcom's mapping (mrl_anim.CONSTANT_MAP); the template's 1.0 left the marks a sixth dimmer (issue #8)
             fo = mrl.cb_layout(0x20, 'CBMaterialConstant')['fMaterialConstantBase'][0]
             consts[('$Globals', 'fConstantColor')] = struct.unpack_from('<4f', mm['block'], cst[0] + 4 * fo)
-        mats.append((mname, key, slots, own_states, consts, extra))
+        mats.append((gname, key, slots, own_states, consts, extra))
         notes.append('%s material %s: template %s, type %d, %s, 4U specular mask type %d%s' % (
-            dst_name, mname, key, extra['mtype'], sorted(p.split('\\')[-1] for p in gp.values()), spec_type,
+            dst_name, gname, key, extra['mtype'], sorted(p.split('\\')[-1] for p in gp.values()), spec_type,
             ', %d 4U animations' % len(ents4) if ents4 else ''))
-    # the hull's 4U tip fade (N.w) as GU vertex alpha (2026-12-14, mod4u2gu vcolour_alpha); the tail has no hull
-    mod_bytes = mod4u2gu.convert(d4, vcolour_alpha=tuple(n for n in HULL_VALPHA if n in m4['material_names']))
+    mod_bytes = mod4u2gu.convert(d4, vfade=vfade)
     mrl_bytes = mrl_build.build(rom, mats, tex_paths)
     assert [m[0] for m in mats] == modlib.parse(mod_bytes)['material_names'], 'MOD / MRL material lists differ'
     out += [(P + 'mod\\' + dst_name, T['MRL'], mrl_bytes), (P + 'mod\\' + dst_name, T['MOD'], mod_bytes)]
@@ -454,7 +454,7 @@ def motion_bank(S, gu_banks, b, notes):
 def arena_soil(notes):
     """RGBA area colour for the effects: the 4U Arena's (stage 11, m11a01: four of Stygian's 4U quests) area_color_soil
     (same 455-byte SDL layout as the Battlequarters' m19a03d-col whose soil efl4u2gu documents, colour at +0xd0). GU
-    has no area tint: one colour is baked in."""
+    has no area tint: one colour is baked in (Heaven's Mount has its own: dust_to_palette in effects())."""
     m19 = os.path.join(ROOT, 'dump/4u/m19_unpacked/m19a03/stage/m19d/m19a03d/sdl/m19a03d-col.4c0db839')
     ref = open(m19, 'rb').read()
     n, _ = ctr.main_ncch(efl4u2gu.ROM_4U)
@@ -520,13 +520,17 @@ def pel_ids(body):
 # added as world records GU_DUST_BASE + id with GU's mask and stage tint bytes (+0x70 1, mode 3, table 7) and 4U's
 # scale. em057_01_efx.c k_gjoint (column gu) posts them on those stages and names GU's white set 0x100 on 14 (GU's sets
 # by element ground word: 0x22 plain ... 0x100 white; how GU picks one for its -1 records is not found, G). 4U's records
-# stay for Heaven's Mount (4U m05 geometry). A DEVIATION (GU's look on GU's maps). Not changed: his own em048 / em049
-# soil dust (14, 9 10 15 16 20 25, 18, 3000 3001 3008) and qe006_005 13 / 19 (no ground flag): still the Arena soil.
+# stay for Heaven's Mount (4U m05 geometry). A DEVIATION (GU's look on GU's maps). His own em048 / em049
+# soil dust (14, 9 10 15 16 20 25, 18, 3000 3001 3008, slam hit 3203 / 3253) and qe006_005 13 / 19 keep the Arena soil,
+# but on the Frozen Seaway (user 2026-12-20: brown sand on ice at his tail attacks) em057_01_efx.c k_ice posts GU
+# Zinogre's records of the same motions from GU's own PEL c instead. Three of those files also hold his bolts: their
+# elements take GU's white ground bit too (BOLT_MASKS: 4U's word -> + 0x100), so set 0x100 draws the bolts alone.
 GU_DUST_BASE = 4000
 GU_DUST = {0: 6, 4: 6, 3: 5, 1: 0, 2: 0, 11: 0, 12: 0, 23: 2, 24: 2}     # our id -> GU em057_00c list-1 record
 GU_DUST_EFL = {6: 'effect\\cm\\cm202_021', 5: 'effect\\cm\\cm202_020', 0: 'effect\\cm\\cm202_001',
                2: 'effect\\cm\\cm202_002'}
 GU_PEL_C = 'effect\\pel\\em\\em057_00c'
+BOLT_MASKS = {'em048\\em048_021': (0x7e, 5), 'em049\\em049_007': (0x76, 5), 'em049\\em049_018': (0x7e, 5)}   # word, elements
 
 
 def gjoint_gu_rows():
@@ -577,6 +581,16 @@ def gu_dust_records(pel, mef, gu_pel_c, notes):
     notes.append('effects: %d GU dust records %s (GU em057_00c %s), posted on stages 14 / 12 / 9 (em057_01_efx.c)' % (
         len(GU_DUST), [GU_DUST_BASE + i for i in sorted(GU_DUST)], sorted(set(GU_DUST.values()))))
     return res
+
+
+def bolt_ground_bit(d, word, count):
+    """an EFL with GU's white ground bit 0x100 added to the elements of ground word `word` (BOLT_MASKS)"""
+    d = bytearray(d)
+    at = [(e[0] >> 8) + 0x30 + 4 for e in efl4u2gu.efl_parse(bytes(d))['ents'] if e[0] >> 8]
+    at = [o for o in at if struct.unpack_from('<I', d, o)[0] == word]
+    assert len(at) == count, ('bolt elements', len(at), count)
+    for o in set(at): struct.pack_into('<I', d, o, word | 0x100)
+    return bytes(d)
 
 
 def gu_dust_first(ents, notes):
@@ -639,6 +653,9 @@ def effects(S, gu_pel_u, gu_pel_c, code, notes):
                 intensity=True, intensity_skip=INTENSITY_1X)  # issue #86: 4U's Intensity (INTENSITY_1X)
     log = []
     out = efl4u2gu.effect_set(spec, log)
+    for f, (word, count) in BOLT_MASKS.items():
+        k = ('effect\\efl\\em\\' + f, efl4u2gu.T['EFL'])
+        out[k] = bolt_ground_bit(out[k], word, count)
     out[(PEL_U, efl4u2gu.T['PEL'])] = gu_dust_records(out[(PEL_U, efl4u2gu.T['PEL'])], shared + own, gu_pel_c, notes)
     lists = efl4u2gu.pel_lists(out[(PEL_U, efl4u2gu.T['PEL'])])
     ours = [r['id'] for _, r in extra2]
@@ -652,6 +669,9 @@ def effects(S, gu_pel_u, gu_pel_c, code, notes):
                                                               'follows' if r['follow'] else 'world post (no target)'
                                                               if r['world'] else 'placed once', src)
               for (p, r), src in zip(extra2, [x[-1] for x in SHELL_FX])]
+    # his 4U dust takes 4U's soil of each area on the Heaven's Mount (the user, 2026-12-20), unchanged elsewhere
+    notes.append('4U dust on the 4U maps\' palettes: %s' % ', '.join(
+        efl4u2gu.dust_to_palette(out, efl4u2gu.sources(SRC_4U, []), keep=True)))
     return [(p, t, d) for (p, t), d in out.items()]
 
 

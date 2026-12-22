@@ -685,6 +685,8 @@ def effects(e, S, gu_pel_u, gu_pel_c, gu_psls, soil, notes):
             out[k] = efl4u2gu.hide_grey_models(out[k], S[k], hid, {model})
             notes += ['  own rock model %s in %s: %s' % (model, name, h) for h in hid]
     out[(e.pel_u, efl4u2gu.T['PEL'])] = pel_ground_records(e, out[(e.pel_u, efl4u2gu.T['PEL'])], S, notes)
+    # their dust in each area's colour as GU's own dust (the user, 2026-12-20: the night Dunes' dust in 4U's colours)
+    notes.append('4U dust on the stage palette: %s' % ', '.join(efl4u2gu.dust_to_palette(out, efl4u2gu.sources(e.src4u, []))))
     her_u, gu_c = pel_names(out[(e.pel_u, efl4u2gu.T['PEL'])], 1), {}
     for li in (1, 2):
         gu_c.update(pel_names(gu_pel_c, li))

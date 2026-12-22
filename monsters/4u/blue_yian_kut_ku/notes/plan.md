@@ -236,3 +236,8 @@ so the hub copies now carry its one-hunter box (one Map, 4U's counts). Torch has
   accept it.
 - The additions 10450 / 11255 and his G gear: acceptance pending review. Also open: reward row A of 11255 (constructed
   vs GU's rem_130080), the Hardclaw substitute, the board place of 11255.
+
+## Ground set of his motion effects (2026-12-20, not played)
+Record 3000 (qe006_000; 3001 / 3002 em008_000: plain and wet sets) drew their plain, wet and lava sets at once (C: record mask -1, no request set). Tidal Najarala's
+PSL hook (em068_01_fx.c ground_set_only) now gives them 4U's set for the ground under the monster; on plain and wet
+ground none is left without an element (C, data).

@@ -133,8 +133,18 @@ static void *efx_point(void *self, uint32_t list, uint32_t id, const float *pos,
     return eff;
 }
 
+#define GU_DUST_BASE 4000u                      /* build_em057_01_arc.py GU_DUST_BASE */
+#define SET_PLAIN    3u                         /* sz_ground_flags(0) */
+#define SET_SNOW     0x100u                     /* GU's white elements of cm202 (Tidal em068_01_fx.c) */
+#define STAGE_SEAWAY 14u
+
 void *sz_efx_world(void *self, uint32_t id, const float *pos, const float *rot, uint32_t ground)
 {
+    if ((id == 3203u || id == 3253u) && FIELD(uint8_t, self, EN_STAGE) == STAGE_SEAWAY) {
+        /* the slam hit em049_003 on ice: GU's cm202_020 (k_ice) for its Arena-brown soil, then its bolts alone */
+        efx_point(self, 1, GU_DUST_BASE + 3u, pos, rot, ground == SET_PLAIN ? SET_SNOW : ground);
+        ground = SET_SNOW;
+    }
     return efx_point(self, 2, id, pos, rot, ground);
 }
 
@@ -417,10 +427,6 @@ void em057_01_ground_fx_frame(void *self)
  * its own -1 records is not found, G). 4U draws the plain set there too (C) in the stage's soil colour, which the arc
  * can bake only once (the Arena's). Heaven's Mount (24 = 4U m05 geometry) keeps 4U's records. A DEVIATION (GU's look).
  * Local only: every machine posts its own copy's effects. */
-#define GU_DUST_BASE 4000u                      /* build_em057_01_arc.py GU_DUST_BASE */
-#define SET_PLAIN    3u                         /* sz_ground_flags(0) */
-#define SET_SNOW     0x100u                     /* GU's white elements of cm202 (Tidal em068_01_fx.c) */
-#define STAGE_SEAWAY 14u
 #define STAGE_HOLLOW 12u
 #define STAGE_ARENA  9u
 
@@ -452,6 +458,40 @@ static void *gjoint_post(void *self, uint32_t list, uint32_t row, uint32_t groun
         s_gjoint[i].row = row;
         break;
     }
+    return eff;
+}
+
+/* His own soil dust on the Frozen Seaway (user 2026-12-20: "am Boden im Eisgebiet bei Angriff mit dem Schwanz Sand"): the
+ * arc bakes the Arena soil into it, so there GU Zinogre's record of the same motion plays from GU's own PEL c (in his arc
+ * unchanged), GU's white set with its snow and ice chunks. C, PSL bank 2: 14 and GU's 230 both at frame 82 of motion 30,
+ * 3000 / 3001 (one of them, b0) and 290 at 113 of 39, 3008 at 0 and 5 at 4 of 24, 18 / 19 at 8 / 9 and 5 at 5 of 9 and
+ * 13; 15 / 16 and 30 / 31 on the same joints 42 / 52; 13 and 5 at frame 3 of bank 3 motion 28. 9 / 20 (tail spins 15, 18, 37, 38) are GU's
+ * 201 / 202, mirrored alike, a rush of air without ground dust: their second halves 10 / 25 take cm202_020 (5), a
+ * DEVIATION, for the ice the user asked for. bolts = the file holds his bolts too: it still plays, with set 0x100, which
+ * draws those alone (build_em057_01_arc.py BOLT_MASKS). */
+#define PEL_C_OBJ    0x1358                     /* the monster's PEL c and its PEL-tied sounds (0x700c4) */
+#define PEL_C_SE_OBJ 0x1364
+#define NO_DUST      0xffffu
+static const struct {
+    uint16_t id, gu, bolts;
+} k_ice[] = {
+    {9, 201, 0}, {10, 5, 0}, {13, 5, 0}, {14, 230, 0}, {15, 30, 0}, {16, 31, 0}, {18, NO_DUST, 1}, {19, 5, 0},
+    {20, 202, 0}, {25, 5, 0}, {3000, 290, 1}, {3001, 290, 1}, {3008, 5, 1},
+};
+
+/* GU PEL c list `list` record `id` on the monster, as GU's PSL post 0x70028 does for kind 3 */
+static void *gu_common_post(void *self, uint32_t list, uint32_t id, uint32_t ground)
+{
+    typedef void *(*attach_t)(void *);
+    uint32_t buf[REQ_SIZE / 4 + 4];
+    void *req = (void *)(((uint32_t)buf + 15u) & ~15u), *eff;
+    efx_req_ctor(req);
+    FIELD(void *, req, REQ_TARGET) = ((attach_t)((*(uint32_t **)self)[VT_ATTACH / 4]))(self);
+    FIELD(uint32_t, req, REQ_FLAGS) |= 2u;
+    FIELD(uint32_t, req, REQ_FIELDS) |= 0x80000u;
+    FIELD(uint32_t, req, REQ_GROUND) = ground;
+    eff = unitEfxPost(self, FIELD(void *, self, PEL_C_OBJ), list, id, req, FIELD(void *, self, PEL_C_SE_OBJ));
+    efx_req_dtor(req);
     return eff;
 }
 
@@ -491,6 +531,20 @@ int em057_01_psl_c(uint32_t *regs)
     void *mgr = COLL_MGR;
     if (mgr) groundRay(mgr, from, to, FIELD(uint8_t, self, EN_AREA), &hit, out, 64);
     uint32_t kind = sz_effect_c094e8(self, hit ? out[2] : 0, 0x391e3c);
+    for (uint32_t i = 0; FIELD(uint8_t, self, EN_STAGE) == STAGE_SEAWAY && i < sizeof k_ice / sizeof k_ice[0]; i++) {
+        uint32_t ground = sz_ground_flags(kind);
+        void *eff = 0;
+        if (k_ice[i].id != id) continue;
+        if (ground == SET_PLAIN) ground = SET_SNOW;
+        if (k_ice[i].gu != NO_DUST) eff = gu_common_post(self, regs[R1], k_ice[i].gu, ground);
+        if (k_ice[i].bolts) {
+            FIELD(uint32_t, req, REQ_FIELDS) |= 0x80000u;
+            FIELD(uint32_t, req, REQ_GROUND) = SET_SNOW;
+            return 0;
+        }
+        regs[R0] = (uint32_t)eff;
+        return 1;
+    }
     for (uint32_t row = 0; row < sizeof k_gjoint / sizeof k_gjoint[0]; row++) {
         if (k_gjoint[row].id != id) continue;
         regs[R0] = (uint32_t)gjoint_post(self, regs[R1], row, sz_ground_flags(kind));

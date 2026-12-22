@@ -133,6 +133,25 @@ int em070_01_psl(uint32_t *regs);        /* monsters/4u/shrouded_nerscylla/modul
 int seltas_psl(uint32_t *regs);          /* monsters/4u/desert_seltas/module/seltas_fx.c, the same */
 int berserk_psl(uint32_t *regs);         /* monsters/4u/berserk_tetsucabra/module/berserk_fx.c, the same */
 
+/* These ports take the ground set alone (user 2026-12-20: "orange slime" at Tigerstripe's paws as he walks): their 4U step and dust files (qe006_*, em008_000, em099_007,
+ * em119_*) hold a plain, a wet and mostly a lava set, and all drew at once (C: record mask -1, no request set); 4U draws the one of the ground under the monster. The floor
+ * words (group word 1, which the ray returns) of their maps are 4U's but for small areas (C, tools/sbc.py on GU maps 5, 11, 12 and 13 against 4U's 17, 1, 15 and 3). Great Jaggi's leaves
+ * (qe006_050 / 053, ground word 0x20 only) so show on grass alone, as 4U. Records without ground sets (element word -1) are not changed. */
+static int ground_set_only(const void *self)
+{
+    if (!self) return 0;
+    switch (FIELD(uint16_t, self, EN_ID)) {
+    case TIGERSTRIPE_ZAMTRIOS_EM_ID:
+    case GREAT_JAGGI_EM_ID:
+    case BLACK_GRAVIOS_EM_ID:
+    case BLUE_YIAN_KUT_KU_EM_ID:
+    case APEX_DIABLOS_EM_ID:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 int em068_01_psl_c(uint32_t *regs)
 {
     static uint32_t s_n;
@@ -141,12 +160,13 @@ int em068_01_psl_c(uint32_t *regs)
     const uint8_t *data = (const uint8_t *)regs[R2];
     uint32_t slot = regs[R3], id;
     if (em070_01_psl(regs) || seltas_psl(regs) || berserk_psl(regs)) return 0;
-    if (!IS_HER(self) || !req || !data || slot >= 32) return 0;
+    if ((!IS_HER(self) && !ground_set_only(self)) || !req || !data || slot >= 32) return 0;
     rec = FIELD(uint8_t *, self, EN_RECORD);
     if (!rec) return 0;
     id = FIELD(uint16_t, data, 4 + 2 * slot);
     FIELD(uint32_t, req, REQ_FIELDS) |= BIT_GROUND;
     FIELD(uint32_t, req, REQ_GROUND) = ground_flags(self, rec);
+    if (!IS_HER(self)) return 0;        /* the record ids below are hers */
     for (uint32_t i = 0; i < N_GROUND; i++) {
         float p[4], size, s, c, r;
         if (k_ground[i].id != id) continue;

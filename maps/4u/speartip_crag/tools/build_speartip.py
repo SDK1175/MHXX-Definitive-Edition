@@ -45,7 +45,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(MON)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import paths                                         # noqa: E402
 sys.path.insert(0, paths.GU_PY)
-import arcpack, sbc, sdl, snd_area, snd_bgm          # noqa: E402
+import arcpack, efl4u2gu, sbc, sdl, snd_area, snd_bgm   # noqa: E402
 import stage4u2gu as s4                              # noqa: E402
 
 U4 = os.path.join(ROOT, 'dump', '4u', 'm08_unpacked')      # 4U loc/data/m08*.arc unpacked (done here when missing)
@@ -257,6 +257,9 @@ def build_stage_arc(streams, rep):
         new[gp] = (sd, models)
         rows.append((gp, p4, 'mId %d' % k, [m[0] for m in models]))
     ents = [(p, t, streams if t == T_STQR else d) for p, t, d in ents]
+    # the ground dust's colours: 4U's soil per area (the host map's palette is another ground's)
+    soils = {a: s4.soil_4u('m08a%02dd' % a) for a in AREAS}
+    ents = [(p, t, efl4u2gu.soil_palette(d, soils) if t == efl4u2gu.T_PEC else d) for p, t, d in ents]
     models = [m for sd, ms in new.values() for m in ms]
     tail = [(gp, T_SDL, sd) for gp, (sd, ms) in new.items()]
     ents = [e for e in ents if not (e[1] == T_SDL and e[0] in new)]

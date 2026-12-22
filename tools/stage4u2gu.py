@@ -740,6 +740,14 @@ def u4_find(path, typ):
     return open(_U4IDX[(path, '%08x' % typ)], 'rb').read()
 
 
+def soil_4u(area4):
+    """RGB bytes of the 4U area's area_color_soil (its -col scheduler): the colour 4U multiplies into ground dust"""
+    import sdl
+    s = sdl.parse(u4_find('stage\\%sd\\%s\\sdl\\%s-col' % (area4[:3], area4, area4), T_SDL))
+    v = [sdl.values(s, e) for e in s['ents'] if 'area_color_soil' in e['name']]
+    return bytes(round(255 * x) for x in v[0][0][:3])
+
+
 def convert_prop(path4, solid_alpha=False):
     """one static 4U model -> (GU MOD, GU MRL, [4U texture paths], material report rows); solid_alpha: the
     alpha-tested materials' vertex alpha -> 255 (alpha_tested_4u)."""
@@ -1739,7 +1747,7 @@ def hide_koware(d):
 
 
 def build_stage_arc(report):
-    import sdl
+    import efl4u2gu, sdl
     ver, ents = arcpack.read(open(os.path.join(GUX, 'arc', 'stage', 'm26d', 'm26d.arc'), 'rb').read())
     byp = {(p, t): d for p, t, d in ents}
     rows = []
@@ -1812,6 +1820,8 @@ def build_stage_arc(report):
                 d = hide_koware(d); rows.append((p, 'hidden (models -50000, Draw 0, mAtRadius 0)'))
             if t == T_STQR:
                 d, what = bgm_stqr(d); rows.append((p, what))
+            if t == efl4u2gu.T_PEC:             # the ground dust's colours: 4U's soil per area (the Fortress' is black)
+                d = efl4u2gu.soil_palette(d, {v[0]: soil_4u('m19a%02dd' % a4) for a4, v in SIS_AREA.items()})
             out.append((p, t, d))
         if doors and t == T_SDL and p == 'stage\\m26d\\m26a02d\\sdl\\m26a02d-k02':
             for gpath, new, models in doors:    # models (TEX -> MRL -> MOD) before the scheduler that names them

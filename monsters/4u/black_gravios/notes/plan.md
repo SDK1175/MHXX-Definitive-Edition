@@ -376,3 +376,8 @@ g20 body with its `88`s (stages 3 -> 13, 15 -> 12; call s54 kept, tools/ai4u.py 
 Reach assert; 1/38, 1/41 only from think group 16, which GU never starts: BUILT in the core (Nachtrag 9, 1.0.15,
 not played): module/frenzy.c frenzy_think asks 4U's 0x94b848 at GU's think choice 0x82a9c, the next pick becomes the
 frenzy start (1, ACT_START) = g16 s0's actions.
+
+## Ground set of his motion effects (2026-12-20, not played)
+Records 6 and 7 (qe006_001 / 000) drew their plain, wet and lava sets at once (C: record mask -1, no request set). Tidal Najarala's
+PSL hook (em068_01_fx.c ground_set_only) now gives them 4U's set for the ground under the monster; on plain and wet
+ground none is left without an element (C, data).

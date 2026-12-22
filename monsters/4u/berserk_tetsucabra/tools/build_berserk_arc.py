@@ -1021,6 +1021,9 @@ def effects(e, S, gu_pel_u, gu_pel_c, gu_psls, soil, notes):
     for b in e.c['banks']:
         left = {i: v for (kind, i), v in psl_ids(out[(e.psl % b, efl4u2gu.T['PSL'])]).items() if kind == 4 and i in ground}
         notes.append('effects bank %d: 4U ground-flag records left in its motions: %s' % (b, left))
+    # its 4U dust takes 4U's soil of each area on the Sunken Hollow (the user, 2026-12-20), unchanged elsewhere
+    notes.append('4U dust on the 4U maps\' palettes: %s' % ', '.join(
+        efl4u2gu.dust_to_palette(out, S4, keep=True)))
     notes.append('effects: %d entries (tools/efl4u2gu.py effect_set)' % len(out))
     notes += ['  ' + l for l in log if not l.startswith('EFL ')]
     return [(p, t, d) for (p, t), d in out.items()]

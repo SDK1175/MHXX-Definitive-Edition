@@ -363,10 +363,10 @@ testable alone (a smithy check or one quest).
   and should start in the first frame of its resting animation, or it shows all the time. Look at the texture and the
   animation list of every BA material. Among the earlier ports only Stygian's 'XfBAN__IW_0__m00_effect_' is one (shipped
   additive through 'add' until issue #8, 2026-11-19: now 'blend' with its 4U constants, its 4U DSZTest and its autoplay
-  UV scroll). A 4U per-vertex alpha (N.w) on such a mesh: GU monster models can carry vertex colour too (format
-  0xCBF6C01A on Capcom's Brachydios em063_00 / _05 and em071_05, alpha 0..255, C), so mod4u2gu.convert(vcolour_alpha=
-  (material names,)) writes that mesh in this format with the 4U alpha (Stygian's hull since 1.0.16, 2026-12-14;
-  that GU's blend shader uses it: S, not seen in game yet). Until then the panes had hard tips.
+  UV scroll). A 4U per-vertex alpha (N.w) on such a mesh: GU's vertex-colour format
+  0xCBF6C01A does not fade it (seen in game 2026-12-20: Stygian's hull stayed hard panes, a red comb). mod4u2gu.convert(
+  vfade=(material names,)) cuts the mesh into stripes of constant alpha, each with its own copy of the material
+  (split_names; fTransparency = the stripe's alpha), as valpha does per triangle for Gogmazios' tar.
 - **Constant-colour multipliers.** A 4U material's static CBMaterialConstant fMaterialConstantBase (Stygian's lights:
   1.2) goes to $Globals.fConstantColor (Capcom's mapping, mrl_anim.CONSTANT_MAP), not only its animated tracks: the
   template's 1.0 drew Stygian's body marks a sixth dimmer (issue #8).
@@ -411,9 +411,8 @@ testable alone (a smithy check or one quest).
   the def. Appended at the arc's end, those kinds had no effect, hit data or offset, with no error and a valid shell handle: log
   the effect handle of every kind, not of the first.
 - **Effect models (Tidal Najarala).** Vertex RGB 127 = 1.0, so a colourless solid mesh filled white draws at 2x, a flat white
-  block (tools/efl4u2gu.py solid_fill; the shipped sets keep white, their grey chunks are hidden; solid_fills sets it per
-  model, as for the Demolisher's shot). Where GU has Capcom's conversion of a sibling of the 4U model, take its material
-  (solid_templates).
+  block (tools/efl4u2gu.py solid_fill, 127 by default since 2026-12-20; solid_fills sets it per model). Where GU has
+  Capcom's conversion of a sibling of the 4U model, take its material (solid_templates).
 - **A post through the monster plays at the monster (Gogmazios' stage effects, Stygian Zinogre).** GU's 0x6ff74 makes the
   monster's model the target, and an attach-tail record (transform modes 0-2) is parented to it: his position and scale,
   whatever point the request names. An effect at a world point needs the world tail (efl4u2gu world, PEL_TAIL_WORLD) and
@@ -976,3 +975,8 @@ Notes: monsters/4u/tigerstripe_zamtrios/notes/ (plan, phase1-variant-map, missin
   before MRL and MOD: with the textures after them he was drawn plain white (0.2.3).
 - **Pass float results on.** A GU getter returning in s0 followed by a setter reading s0 (0xbf6e8 -> 0xbf7bc) must be
   typed float / (self, float) in C: void typedefs leave s0 to chance (tools/fncheck.py MISSING finds them).
+- **4U dust is grey x the area's soil colour** (2026-12-20): don't bake one soil. efl4u2gu.dust_to_palette() hands those
+  effects to GU's stage palette (rPec, per area, as GU's own dust) and soil_palette() writes a 4U map's soils into it, at 4U's
+  brightness of 1.22 x soil (module/efx.c efx_soil_c raises GU's lerp factor for those maps). 4U's
+  unit Intensity is GU's +0x20: baking it into the colour too draws the dust twice as bright. Call it after the PEL is
+  final (a later record tail switches the palette off again).

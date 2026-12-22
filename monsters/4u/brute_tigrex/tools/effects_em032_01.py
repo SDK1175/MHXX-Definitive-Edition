@@ -202,6 +202,9 @@ def effects(gfile, gman_path, notes):
                 mef_rotation=True)
     log = []
     out = efl4u2gu.effect_set(spec, log)
+    # 4U's night soil on the night Dunes (Black Diablos' 11378; the user, 2026-12-20), unchanged elsewhere
+    notes.append('4U dust on the night Dunes\' palette: %s' % ', '.join(
+        efl4u2gu.dust_to_palette(out, efl4u2gu.sources(SRC_4U, []), keep=True)))
     mine = efl4u2gu.pel_lists(out.pop((PEL_U, T_PEL)))
     assert mine[2] == gu_lists[2] and mine[1][0] == len(MEF_IDS), 'his PEL records'
     l1 = records(*gu_lists[1]) + records(*mine[1])

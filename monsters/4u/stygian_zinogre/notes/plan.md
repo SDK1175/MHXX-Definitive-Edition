@@ -286,6 +286,9 @@ C = read in code / data, S = strong, G = guess.
   021 and the 33 files they name are moved before PEL u in the arc (S: a record finds what the arc has loaded).
   Heaven's Mount (24, 4U m05 geometry) keeps 4U's dust. DEVIATION (GU's look on GU's maps). Log: "szport: em057_01 GU
   dust ..." (12 lines). A kind-3 guard in em057_01_psl_c leaves GU PEL c posts alone (his PSLs hold kind 4 only, C).
+- 2026-12-20 (user: brown sand on the ice at his tail attacks): on the Frozen Seaway his own soil dust below gives way to
+  GU Zinogre's records of the same motions (em057_01_efx.c k_ice, the slam hits 3203 / 3253 in sz_efx_world), his bolts
+  in the same files stay (BOLT_MASKS). Other maps unchanged. Untested in game.
 - Not changed: his own em048 / em049 soil dust (14, 9 10 15 16 20 25, 18, 3000 3001 3008: still the Arena soil on every
   map; 18 = em048_021 and 3008 = em049_007 now with 4U's Intensity, see above), qe006_005 13 / 19 (no ground flag), his lightning and bolt records, models and materials.
 - Open (study-stygian-86): which move E1 is, E2 (4U shows the upward-sweep bolt only charged, C), A1 / A2 logs, G1 hull
@@ -301,6 +304,9 @@ C = read in code / data, S = strong, G = guess.
   and weapon arcs rebuilt byte-identical (the option is off by default). That GU's blend shader multiplies the vertex
   alpha: S (Capcom's weapons with FAlbedoMapColorOnly can only get their alpha from it). If the tips stay hard in
   game: fallback the IA state IASkinTBC2wt (em080_04 mat 2), then effect models per spike (prep-stygian-86-rest.md).
+  2026-12-20 (user's screenshot of 6.1.0-pre.2): they stayed hard, the hull was a red comb. Now cut into 7 stripes of
+  constant alpha (mod4u2gu vfade; 13 materials). A CPU render of the shipped mesh against 4U's per-pixel alpha: mean
+  colour error 5.6 -> 0.5 of 255. Untested in game.
 - G2 body sheen: ON HOLD until a GU day screenshot is compared (the five materials stay as they are; the tint values
   in the prep are estimates, not 4U data).
 - A2 janky exit 9 -> 3: module/area4u.c STRAIGHT_LEGS, gated to his em id: a route leg whose step he sees by 4U's own
@@ -360,3 +366,7 @@ C = read in code / data, S = strong, G = guess.
   route patrol where word 7 has a route, `41 00 14` -> g1 s62, weakened `35` own point + `06 n 00` (module/route4u.c,
   tools/route4u.py WALKS) then 1/14, else g1 s61 (his random walk). 2/1 and 0/255 are reached now (GAP_4U shorter).
 - Core part 34 (module/patrol4u.c) also runs GU's patrol in any area without a 4U route, for every monster.
+
+## Dust on the Heaven's Mount (2026-12-20, not played)
+The own 4U dust takes 4U's soil of each area there (maps/4u/dunes_night/notes/dunes-night.md, Dust colours) and
+stays as it was on every other map.

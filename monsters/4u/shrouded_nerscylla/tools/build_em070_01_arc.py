@@ -466,6 +466,8 @@ KEEP_4U = {(4, 33): {504}}
 #   (2) Her 4U fall dust qe006_001 (500 / 501) still had the x2 bake that made the dig-in dust white before 0.1.10. It is left only where GU's motion has no common effect of its own: 501 in
 #   0x304, one of her bank-3 reaction motions (the others play GU's common dust). Now 1x as well, the brown of the dig-in and burst dust.
 DUST_1X = ('qe006_010', 'em096_200', 'qe006_001')
+# 2026-12-20 (the user: every sand and dust effect in 4U's exact colour; her quests are on the night Dunes): 4U multiplies the area's night soil in per area, so one baked colour can't be right. Her dust
+#   takes GU's stage palette like GU's own dust (efl4u2gu.dust_to_palette), and maps/4u/dunes_night's palette holds 4U's night soil.
 DIABLOS_POSTS = {}
 GU_DROP = {(4, 33): {(3, 250)}, (4, 34): {(3, 250)}, (0, 61): {(3, 30), (3, 31)}, (0, 62): {(3, 30), (3, 31)},
            (0, 6): {(4, 50)}, (0, 8): {(4, 50)}}
@@ -697,6 +699,9 @@ def effects(S, gu_pel_u, gu_pel_c, gu_psls, notes):
     log = []
     out = efl4u2gu.effect_set(spec, log)
     out[(PEL_U, efl4u2gu.T['PEL'])] = pel_ground_records(out[(PEL_U, efl4u2gu.T['PEL'])], S, notes)
+    # her own and 4U's common dig dust (core arcs); the common rock effects keep hide_grey_models' layout
+    dust = {k: d for k, d in efl4u2gu.sources(SRC_4U, []).items() if k in S or k[0].split('\\')[-1] in DUST_1X}
+    notes.append('4U dust on the stage palette: %s' % ', '.join(efl4u2gu.dust_to_palette(out, dust)))
     her_u, gu_c = pel_names(out[(PEL_U, efl4u2gu.T['PEL'])], 1), {}
     for li in (1, 2):
         gu_c.update(pel_names(gu_pel_c, li))

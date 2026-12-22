@@ -75,7 +75,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(PKG)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import paths                                         # noqa: E402
 sys.path.insert(0, paths.GU_PY)
-import arcpack, sbc, sdl, sis, snd_bgm, snd_area, snd4u2gu   # noqa: E402
+import arcpack, efl4u2gu, sbc, sdl, sis, snd_bgm, snd_area, snd4u2gu   # noqa: E402
 import stage4u2gu as s4                              # noqa: E402
 for _d in ('heavens_mount', 'sunken_hollow', 'dunes_night'):
     sys.path.insert(0, os.path.join(ROOT, 'maps', '4u', _d, 'tools'))
@@ -334,6 +334,9 @@ def build_stage_arc(streams, rep):
     sd, models, cols = convert_ship(rep)
     tail = [(SHIP_GU, T_SDL, sd)]
     ents = [(p, t, streams if t == T_STQR else d) for p, t, d in ents]
+    # the ground dust's colours: 4U's soil per area (GU's palette is the Fortress': black sand, the user 2026-12-20)
+    soils = {a: s4.soil_4u('%sa%02dd' % (S4, a)) for a in range(N4)}
+    ents = [(p, t, efl4u2gu.soil_palette(d, soils) if t == efl4u2gu.T_PEC else d) for p, t, d in ents]
     out, ndrop = hm.ordered(ents, drop, hm.models_textures(models), models, cols + tail)
     rep['stage_arc'] = dict(dropped_gu_kobj=[p for p, d in gu_k], dropped_gu_models=sorted(drop),
                             dropped_gu_textures=ndrop)

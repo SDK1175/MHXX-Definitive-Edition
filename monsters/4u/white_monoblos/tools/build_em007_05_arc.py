@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.join(MB_DIR, 'tools'))
 import paths
 sys.path.insert(0, paths.GU_PY)
 from romfs import RomFS
-import alloc, arcpack, mod as modlib, portdata, tex
+import alloc, arcpack, efl4u2gu, mod as modlib, portdata, tex
 import build_em007_01_arc as MB                     # Monoblos' converter (model, cmdtbl, dttune)
 
 NAME = 'white_monoblos'
@@ -55,6 +55,8 @@ OUT_JSON = os.path.join(HERE, 'em007_05_manifest.json')
 T = MB.T
 P1 = MB.P                                           # Monoblos' own paths 'enemy\\em007\\em007_01\\'
 P = 'enemy\\em007\\em007_05\\'                      # ours
+EVERWOOD_SOIL = (137, 117, 116)     # 4U's soil colour of his hunting areas (pieces 4 / 11 / 12), per-channel median: the one
+                                    # effect (em101_018) that can't follow the area
 OWN_ORDER = [0, 1, 33, 37, 46, 47, 48, 49, 50]      # IDs are given in this order (append only)
 DT_DIR = os.path.join(ROOT, 'dump/converted/em102')            # build.py step dt
 DT_MB = os.path.join(ROOT, 'dump/converted/em101')             # Monoblos' dt step (4U em099 on GU's ranges)
@@ -328,6 +330,14 @@ def main():
             notes.append('kept %s although replaced: named by %s' % (p, [kp for kp, _, kd in kept
                                                                          if p.encode('ascii') in kd][:4]))
         drop -= nm
+    # his 4U dust in 4U's soil colour per area (the user, 2026-12-20): through the palette of his Everwood chain
+    # (maps/4u/everwood_wmonoblos) instead of Monoblos' baked day Dunes soil. In his arc's copies only: Monoblos keeps
+    # his (user rule). The two never share a quest, so one path with two contents is safe
+    files = {(p, t): d for p, t, d in kept}
+    assert len(files) == len(kept)
+    dust = efl4u2gu.dust_to_palette(files, efl4u2gu.sources(MB.SRC_4U, []), EVERWOOD_SOIL)
+    kept = [(p, t, files[(p, t)]) for p, t, _ in kept]
+    notes.append('4U dust on the stage palette: %s' % ', '.join(dust))
     ents += kept
     notes.append('shared from Monoblos\' em007_01.arc: %d files kept, %d dropped (replaced or his model)' % (
         len(kept), len(drop)))

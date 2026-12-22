@@ -447,7 +447,7 @@
   "nose animation: GU em021_00's (= 4U em017's) with 4U em018's rest colour (0.476, 0.577, 0.577) in 2 keys (was (0.597, 0.5, 0.449))",
   "material XfB_N__E_m01_nose: GU em021_00 mat 3 (its states, constants, animation)",
   "skeleton: 32 bones equal to GU em021_00's; largest bind position difference 0.0 (bone 161)",
-  "parts states: 27 (GU em021_00's), groups dropped (not in em018): [], hidden in base state 0: [50, 51]",
+  "parts states: 27 (GU em021_00's), groups dropped (not in em018): [], hidden in every state: [50, 51]",
   "dt_tune: GU em021_00 + 83 bytes of 4U em017 -> em018 differences ['0x38', '0x39', '0x50', '0x5a', '0x64', '0x8c', '0x8d', '0x8f', '0x96', '0x97', '0x98', '0x99', '0xa0', '0xa1', '0xa2', '0xa3', '0xad', '0xae', '0xaf', '0xb0', '0xb4', '0xb5', '0xb6', '0xb7', '0xb8', '0xb9', '0xba', '0xdc', '0xdd', '0xdf', '0xe1', '0xe6', '0xe7', '0xe9', '0xeb', '0xf0', '0xf1', '0xf3', '0xf5', '0xfd', '0xfe', '0xff', '0x104', '0x107', '0x108', '0x1bc', '0x1bd', '0x1c0']; GU's retunes of 4U Congalala kept (10 bytes), scaled where both meet: 0x50: GU 150 x 140 / 130 -> 162; 0x5a: GU 150 x 140 / 130 -> 162; 0x1c0: GU 1.12 x 1.25 / 1.2 -> 1.1666666269302368",
   "dt_tune: etd word 24 at 0x37e = [150, 0, 25, 30, 20, 25, 17, 20, 15, 20, 15, 20] (4 values its own, 6 scaled from GU's retune)",
   "carves: 4U em018 High / G tables in hagi s2 / s4 (tools/hagi_em021_01.py)",

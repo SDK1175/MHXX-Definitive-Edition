@@ -442,6 +442,7 @@
   "apex aura: MEF 1030 -> PEL u list 2 record 4030, em119_100 element -1, joint -1, every 18 f, scale 1.00, offset [0, 0, 0]",
   "apex aura: MODEL effect\\base\\cm\\cm000\\cm000_000: 1 materials",
   "apex aura: MODEL effect\\base\\qe\\qe001\\qe001_000: 2 materials",
+  "4U dust on the stage palette: em099_007, qe006_003, qe006_007, em119_000, em119_002",
   "motions bank 4: 4U enemy\\em119\\mot\\em119_4 (slots [20, 21, 24, 25, 26, 30, 31, 33, 34, 36, 37]) in field 8, its PSL in field 22; MEF [5, 500, 501, 512, 513, 4000, 4001, 4002, 4003, 4004, 4005] -> PEL u list 1 (5 EFLs, 3 resources converted)",
   "Apex Diablos arrival, reachability on 4U stage 17 / GU stage 5: every 4U action reached but none; GU-only reached: [(1, 2), (1, 3), (1, 5), (1, 9), (1, 37), (2, 2), (2, 3), (2, 24), (2, 25), (2, 26), (3, 2), (6, 0), (6, 18), (6, 20), (6, 42)]",
   "Apex Diablos arrival, reachability on 4U stage 18 / GU stage 248: every 4U action reached but none; GU-only reached: [(1, 2), (1, 3), (1, 5), (1, 9), (1, 37), (2, 2), (2, 3), (2, 24), (2, 25), (2, 26), (3, 2), (6, 0), (6, 18), (6, 20), (6, 42)]",

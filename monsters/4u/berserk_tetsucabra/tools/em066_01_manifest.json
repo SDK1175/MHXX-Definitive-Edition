@@ -527,6 +527,7 @@
   "effects bank 2: 4U ground-flag records left in its motions: {}",
   "effects bank 3: 4U ground-flag records left in its motions: {}",
   "effects bank 4: 4U ground-flag records left in its motions: {13: [1], 15: [2], 30: [23], 35: [28], 40: [28], 36: [29], 41: [29], 37: [31]}",
+  "4U dust on the 4U maps' palettes: em091_004, em091_007, em091_008, em091_009, em091_012, em091_014, em091_015, em091_018, em091_022, em091_023, em091_024, qe006_001, qe006_003, qe006_005, qe006_006, qe006_020",
   "effects: 73 entries (tools/efl4u2gu.py effect_set)",
   "  MODEL effect\\base\\cm\\cm000\\cm000_000: 1 materials",
   "  MODEL effect\\base\\em\\em091\\ef_em091: 3 materials",

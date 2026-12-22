@@ -314,6 +314,94 @@ def area_multiply(word, rgba):
     return struct.unpack('<I', c.astype(np.uint32).astype(np.uint8).tobytes())[0]
 
 
+# GU colours its ground dust per area too: a PEL record with +0x70 = 1, +0x73 = 1, +0x64 = 7 takes the entry [area] of the
+# stage's palette (rPec, loaded per stage 0x65b0 -> 0x41538; entry = the hunter's area 0x43880 / the target's 0x42f00)
+# and lerps every unit halfway to it (+0x71 = 3, 0x444b8; Model units too: cParticleGeneratorModel's DTI parent is
+# cParticleGenerator, its +0x180 the unit's colour, C). All of GU's common dust (cm202) and Diablos' burrow sand do.
+# GU's dust mixes light (159, 127, 95) and dark (45, 35, 30) units; with the palette of soil_palette their mean draws at
+# 4U's colour: area_color_soil x 1.22, 4U's dry dust units' median grey x intensity (2.0; 69 units of qe006 and em096, C).
+# At GU's lerp factor 0.5 the palette would have to pass 255 for that: the entries' alpha PEC_SOIL, which no GU palette has
+# and GU doesn't draw, tells module/efx.c efx_soil_c to lerp DUST_LERP of the way (user, 2026-12-20: too dark at 0.71).
+T_PEC = 0x6FCC7AD4
+DUST_MEAN, DUST_LEVEL = (102, 81, 62), 1.22
+PEC_SOIL, DUST_LERP = 0xFE, 0.9         # = module/efx.c
+PEC_VINE = 16                           # = module/efx.c
+
+
+def soil_palette(pec, soils, vines=None):
+    """GU stage palette (rPec) with the entries of soils {GU area: 4U area_color_soil RGB bytes} recoloured (a
+    channel past 255 clamps); an area past its end (the Battlequarters' fourth) gets an entry of its own. vines {GU
+    area: 8-byte entry}: the dust on vine floors, taken over as it is into entries PEC_VINE + area (efx_soil_c)"""
+    assert pec[:4] == b'PEC\0' and len(pec) == 12 + 8 * struct.unpack_from('<I', pec, 8)[0], 'rPec layout'
+    assert max(soils) < PEC_VINE, 'an area number reaches the vine entries'
+    vines = {PEC_VINE + a: e for a, e in (vines or {}).items()}
+    out = bytearray(pec)
+    out += (b'\xff' * 4 + bytes(4)) * (max([*soils, *vines]) + 1 - struct.unpack_from('<I', pec, 8)[0])
+    struct.pack_into('<I', out, 8, (len(out) - 12) // 8)
+    for a, soil in soils.items():
+        out[12 + 8 * a:16 + 8 * a] = bytes(min(255, round((DUST_LEVEL * s - (1 - DUST_LERP) * m) / DUST_LERP))
+                                           for s, m in zip(soil, DUST_MEAN)) + bytes((PEC_SOIL,))
+    for i, e in vines.items():
+        out[12 + 8 * i:20 + 8 * i] = e
+    return bytes(out)
+
+
+def dust_to_palette(files, src, mixed_soil=None, keep=False):
+    """files {(path, type): data} of a port: its 4U effects whose units 4U multiplies by the soil colour take GU's stage
+    palette instead of a baked soil, as GU's own dust. src: 4U's (path, type) -> bytes (sources()). An effect that also
+    holds units of a fixed colour can't (the palette is per record): its soil units are baked with mixed_soil.
+    keep: the files keep their baked look (lerp factor 0) except on the maps whose palette holds 4U's soil (efx_soil_c);
+    a black unit (Brute Tigrex' dark smoke) stays black there with level 0.
+    Changes files in place, returns the names changed."""
+    done, pal = [], []
+    for (p, t), d in list(files.items()):
+        if t != T['EFL'] or (p, t) not in src: continue
+        raw, black = (convert_efl(src[(p, t)], None, bytes((v, v, v, 255))) for v in (255, 0))
+        ents, mine = efl_parse(raw)['ents'], efl_parse(d)['ents']       # hide_grey_models moves units, it keeps their order
+        assert len(ents) == len(mine), ('converted effect layout', p)
+        out, soil, dark, fixed = bytearray(d), [], [], False
+        for e, m in zip(ents, mine):
+            if not (e[0] >> 8 and e[1] >> 8 and m[1] >> 8): continue
+            o = (e[1] >> 8) + 0x30
+            if raw[o + 0x48:o + 0x4b] == black[o + 0x48:o + 0x4b]:
+                if keep and not any(raw[o + 0x48:o + 0x4b]): dark.append((m[1] >> 8) + 0x30)
+                else: fixed = True
+            # lava's units stay as converted
+            elif struct.unpack_from('<I', raw, (e[0] >> 8) + 0x34)[0] != 8:
+                soil.append((o, (m[1] >> 8) + 0x30))
+        if not soil or keep and fixed: continue
+        assert not fixed or mixed_soil, ('soil and fixed colours in one effect', p)
+        for o, to in soil:
+            if keep:            # the same colour x level, the level the palette's (below) or as near as 255 allows
+                k = min(255 / max(out[to + 0x48:to + 0x4b] + out[to + 0x4c:to + 0x4f]),
+                        255 * DUST_LEVEL / max(raw[o + 0x48:o + 0x4b]))
+                for c in (to + 0x48, to + 0x4c): out[c:c + 3] = bytes(round(v * k) for v in out[c:c + 3])
+                struct.pack_into('<f', out, to + 0x20, struct.unpack_from('<f', out, to + 0x20)[0] / k)
+                continue
+            rgb = bytes(round(DUST_LEVEL * s) for s in mixed_soil) if fixed else bytes(DUST_MEAN)
+            level = struct.unpack_from('<f', raw, o + 0x20)[0] * max(raw[o + 0x48:o + 0x4b]) / 255 / DUST_LEVEL
+            for c in (to + 0x48, to + 0x4c): out[c:c + 3] = rgb
+            struct.pack_into('<f', out, to + 0x20, level)
+        for to in dark: struct.pack_into('<f', out, to + 0x20, 0.0)
+        files[(p, t)] = bytes(out)
+        done.append(p.split('\\')[-1])
+        if not fixed: pal.append(p.encode('ascii'))
+    for (p, t), d in list(files.items()):
+        if t != T['PEL']: continue
+        out, i = bytearray(d), 8
+        for n, recs in pel_lists(d):
+            i += 4
+            for _ in range(n):
+                st = i + 1 + d[i] + 2
+                if d[i + 1:i + 1 + d[i]] in pal:
+                    struct.pack_into('<HH', out, st + 0x64, 7, 0)
+                    struct.pack_into('<f', out, st + 0x68, 0.0 if keep else 0.5)
+                    out[st + 0x70], out[st + 0x71], out[st + 0x73] = 1, 3, 1
+                i = st + 160
+        files[(p, t)] = bytes(out)
+    return done
+
+
 def intensity_word(word, n, hue=False):
     """a colour word (bytes R, G, B, A) at 4U's Intensity n: RGB x 2^n, clamped, alpha kept (UNIT_INTENSITY: PICA RGB scale, the alpha has none).
     hue: RGB x min(2^n, 255 / brightest channel) instead, so no channel clamps and the colour keeps 4U's hue (opt-in, intensity='hue'). The plain clamp turns a
@@ -554,12 +642,12 @@ EFX_GU, EFX_GU_STRIDE = 0x207D603B, 24      # GU effect format (S: 12k GU effect
                                             # f16 uv, u8 RGBA (sample normals decode to unit length, e.g. (0,0,-1))
 
 
-def convert_effect_mod(d, white_mats=(), solid_fill=(255, 255, 255, 255), blend_fill=(0, 0, 0, 255), keep=None):
+def convert_effect_mod(d, white_mats=(), solid_fill=(127, 127, 127, 255), blend_fill=(0, 0, 0, 255), keep=None):
     """boneless 4U effect MOD (0xE6) -> GU MOD (0xD4), every mesh in GU's effect vertex format 0x207D603B
     (4U vertex colour kept; the colourless 0x82917009 meshes get (0, 0, 0, 255), or solid_fill when their material
-    index is in white_mats; uv v -> 1 - v as mod4u2gu). solid_fill: a set can ask for (127, 127, 127, 255), vertex
-    RGB 127 = 1.0 in both games (stage4u2gu VCOL_FLOOR), where white draws at 2x (Tidal Najarala's scale, test
-    2026-11-06: a flat white block); the default stays white so that the shipped sets do not change. blend_fill: the
+    index is in white_mats; uv v -> 1 - v as mod4u2gu). solid_fill: vertex
+    RGB 127 = 1.0 in both games (stage4u2gu VCOL_FLOOR), white draws at 2x (Tidal Najarala's scale, test
+    2026-11-06: a flat white block). blend_fill: the
     colour of the other colourless meshes, for a model whose own Capcom conversion fills them otherwise (Purple
     Gypceros' ef_em009: GU em009_00_001 = its groups 2 / 3, group 3 at (109, 109, 109, 255), C); default black.
     keep: 4U mesh indices to convert (None = all); with it the bounding sphere / box are those of the kept meshes
@@ -646,7 +734,7 @@ def convert_effect_mod(d, white_mats=(), solid_fill=(255, 255, 255, 255), blend_
     return hdr + groups + mats + b''.join(meshes) + b''.join(envs) + bytes(vb) + ib + b'\0' * 4
 
 
-def convert_model(path, mod4, mrl4, solid_fill=(255, 255, 255, 255), solid_template=None, blend_fill=(0, 0, 0, 255),
+def convert_model(path, mod4, mrl4, solid_fill=(127, 127, 127, 255), solid_template=None, blend_fill=(0, 0, 0, 255),
                   keep=None, tex_map=None):
     """effect MOD + MRL -> GU. Materials: GU effect template (efx_solid + the 4U CBMaterialStd constants for 4U
     BSSolid materials, else efx_blend), 4U blend/depth/raster states, 4U textures. solid_template: a template key
@@ -656,7 +744,7 @@ def convert_model(path, mod4, mrl4, solid_fill=(255, 255, 255, 255), solid_templ
     import mrl_anim
     r4 = mrl.read(mrl4)
     by_hash = {mm['name']: mm for mm in r4['mats']}
-    # colourless 4U meshes of an opaque material: white (efx_solid's FDiffuseVertexColor scales the lit diffuse by
+    # colourless 4U meshes of an opaque material: solid_fill (efx_solid's FDiffuseVertexColor scales the lit diffuse by
     # it; 4U has no vertex colour there), else (0, 0, 0, 255) as Capcom's blended effect conversions. 4U opaque
     # effect materials of em089's set: the tar coat qe000_004, the tar wrap qe000_000 (drawn by qe008_026 = PEL 7000
     # on a tarred hunter), qe000_001 (tar), one ef_em089 mesh.
@@ -685,6 +773,11 @@ def convert_model(path, mod4, mrl4, solid_fill=(255, 255, 255, 255), solid_templ
             std = [v for n, t, v in mm['params'] if t == 1 and n == 'CBMaterialStd'][0]
             consts = {k: v for k, v in mrl_anim.static_constants(mm['block'][std:]).items()
                       if k != ('$Globals', 'fSpecularColor')}
+            # 4U emission 0 (the shared rock chunks qe000_001) drew flat white in GU (screenshots
+            # 2026-12-20): of GU's 63 lit effect materials 56 carry 0.5, the template's value, 6 carry 1.0 and one 0
+            # (cm202_020_g)
+            if not any(consts.get(('$Globals', 'fEmissionColor'), (1,))[:3]):
+                consts.pop(('$Globals', 'fEmissionColor'))
             mats.append((name, 'efx_solid', slots, states, consts))
         else:
             # the 4U emission into efx_blend's FEmissionConstantEflEmu constant (fixed 1.0 in the template = the 4U
@@ -1100,7 +1193,7 @@ def hide_grey_models(d, d4, log=None, models=None, any_colour=False):
 # The Demolisher shot's ball (m19a03_010 entry 6, the only model unit drawing qe000_000 in em089's set; qe008_025 /
 # 026 name that path for their EAN): 4U's opaque lit material on colourless meshes, white-filled it drew at 2x as a
 # flat white disc (recording 2026-11-18; Tidal Najarala's scale the same, notes/porting-guide.md "Effect models").
-# Vertex RGB 127 = 1.0 = 4U's colourless mesh. The rest of em089's set keeps the shipped white fill.
+# Vertex RGB 127 = 1.0 = 4U's colourless mesh.
 SOLID_FILLS = {'effect\\base\\qe\\qe000\\qe000_000': (127, 127, 127, 255)}
 
 
@@ -1130,7 +1223,7 @@ def resources(S, need, conv, log, spec, efls=None):
             elif t == T['MOD']:
                 mrl4 = S.get((p, T['MRL']))
                 try:
-                    fill = spec.get('solid_fills', {}).get(p, spec.get('solid_fill', (255, 255, 255, 255)))
+                    fill = spec.get('solid_fills', {}).get(p, spec.get('solid_fill', (127, 127, 127, 255)))
                     gmod, gmrl, mtex = convert_model(p, S[(p, t)], mrl4, fill, spec.get('solid_templates', {}).get(p),
                                                      spec.get('blend_fills', {}).get(p, (0, 0, 0, 255)))
                 except (Exception, SystemExit) as e:

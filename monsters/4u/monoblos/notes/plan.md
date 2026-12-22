@@ -363,3 +363,10 @@ area he came from: 1: 1 10 / 3 30 / 10 60; 3: 1 30 / 3 10 / 10 60; 10: 1 60 / 3 
 Arrival: 4U em101's g20 s0 surfaces with 6/1 6/2 (ours 6/209 6/210); GU's kind 5 ran Diablos' 6/45 7/15. Now his
 section AATO kind 5 = 4U's arrival (C). Reach assert per port (tools/ai4u.py check_reach). OPEN (GU never starts
 them): 4U's think group 16 (0x946074) and g0 s1 area 5 while weakened.
+
+## Dust on the night Dunes (2026-12-20, not played)
+His own 4U dust takes 4U's night soil per area on the night Dunes (1058 / 10785), through the palette
+(efl4u2gu.dust_to_palette keep=True: PEL lerp factor 0, raised by module/efx.c efx_soil_c on maps with 4U's soil). On
+every other map his colours are the old ones (at most 1/255 off by rounding; user rule: his sand stays). At night he is
+about 8 % brighter than 4U: a byte colour can't hold more of the day soil. em101_018 (soil + fixed colours) is not
+converted; no animation of his starts it.
