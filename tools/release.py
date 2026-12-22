@@ -697,8 +697,8 @@ def mod_json(rel):
 
 
 def package(out, pre, hd):
-    rf = os.path.join(hd, 'romfs')
-    if not os.path.isfile(os.path.join(rf, 'nativeNX', 'mhgu_de', 'hd_files.lst')):
+    hd_rf = os.path.join(hd, 'romfs')
+    if not os.path.isfile(os.path.join(hd_rf, 'nativeNX', 'mhgu_de', 'hd_files.lst')):
         sys.exit('--hd %s: no romfs/nativeNX/mhgu_de/hd_files.lst (tools/hdtex.py pack HD %s)' % (hd, hd))
     bad = check()
     if bad:
@@ -735,8 +735,8 @@ def package(out, pre, hd):
         zips = write_all_in_one(out, rel, [m for ms in by.values() for m in ms])
         updates = upd.result()
     icons = write_icons(os.path.join(out, ICONS % rel))
-    hd_members = [(HD_FOLDER + '/romfs/' + os.path.relpath(os.path.join(d, f), rf).replace(os.sep, '/'),
-                   os.path.join(d, f)) for d, _, fs in os.walk(rf) for f in fs]
+    hd_members = [(HD_FOLDER + '/romfs/' + os.path.relpath(os.path.join(d, f), hd_rf).replace(os.sep, '/'),
+                   os.path.join(d, f)) for d, _, fs in os.walk(hd_rf) for f in fs]
     write_zip(os.path.join(out, HD_ZIP % rel), hd_members)
     m = manifest(rel, pre, c, pk, out, icons, files, zips, updates, member_files(hd_members))
     with open(os.path.join(out, 'manifest.json'), 'w', encoding='utf-8') as f:
