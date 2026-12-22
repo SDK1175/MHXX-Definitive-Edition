@@ -6,7 +6,9 @@ kind = "monster"
 title = "Brute Tigrex"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (GU's Tigrex is one): the installer's subtitle in every language
-version = "0.1.10"      # 0.1.10 (2026-12-19, 6.1.0-pre.2): Chinese quest text with GU's own names, quest by 4U star;
+version = "0.1.11"      # 0.1.11 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); 4U's dust
+                        # colours (#103);
+                        # 0.1.10 (2026-12-19, 6.1.0-pre.2): Chinese quest text with GU's own names, quest by 4U star;
                          # 0.1.9 (2026-12-18): 4U event quest 10572 (m60113), the 4U quest batch;
                         # 0.1.8 (2026-12-17, a player's report, not played): his part breaks, tail cut and rage veins
                         # show: GU's Tigrex parts states 0xe25570, which slot 132 runs for variant 0 only, run for him
@@ -36,7 +38,7 @@ version = "0.1.10"      # 0.1.10 (2026-12-19, 6.1.0-pre.2): Chinese quest text w
                         # table: GU kept 4U's em-12 branches as variant-1 switches, C), GU Tigrex's model in its 4U
                         # colours with its 4U frenzy layer, its two 4U motion effect files, tuning, carves, breaks,
                         # items, Tigrex U / Z armor, the Accursed weapons, Notes and its eight 4U quests
-requires_core = "5.1.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["heavens_mount", "frenzy", "dunes_night"]   # 1077 runs on Heaven's Mount (allocations.toml
                         # stage_alias); the frenzied Tigrex of 1079 / 10681 is the frenzy package's (GU Tigrex's
                         # frenzy look); dunes_night: his stage-18 AI cases as Black Diablos' 11378 intruder

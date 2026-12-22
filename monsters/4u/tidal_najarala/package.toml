@@ -5,7 +5,9 @@ game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Snake Wyvern"     # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 0.2.17: her water jet also in the Apex numbers 7/68-75 (em068_01_jet.c), so Apex Tidal shoots it
 # 0.2.16 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "0.2.25"      # 0.2.25 (2026-12-18): 4U event quest 11298 (m60218), the 4U quest batch;
+version = "0.2.26"      # 0.2.26 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); armor keeps
+                        # 4U's alpha test: Najarala Z's sleeves (#102); effect debris no longer white (#103);
+                        # 0.2.25 (2026-12-18): 4U event quest 11298 (m60218), the 4U quest batch;
                         # 0.2.24 (2026-12-16, PR 89 Nachtrag 10, not played): she walks out of an area with 4U's
                         # walk (area kind 1 = 4U g1 s16's pass: s33, s41 = 2/45 2/46 2/5; section AATO), not GU's
                         # 2/2 / 2/4; 4U's exit points stay (AR4U)
@@ -61,7 +63,7 @@ version = "0.2.25"      # 0.2.25 (2026-12-18): 4U event quest 11298 (m60218), th
                         # are GU's; 0.1.1: her routes on GU's stage, her way to her sleep area, her eating data on the Frozen
                         # Seaway; 0.1.0: the first build, which the core's data pool refused in game, so she ran as a plain
                         # Najarala (notes/plan.md)
-requires_core = "5.1.0"    # oldest core module (exefs) that runs this version: her Frozen Seaway step 2 -> 3 needs
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version: her Frozen Seaway step 2 -> 3 needs
                            # 4U's own exit / entry points (module/area4u.c); before 2.0.0, the first with her hooks and
                            # the weapons' own sharpness (KIRX, module/gear.c)
 requires = ["frenzy"]      # packages it needs besides the core: 11368's frenzied intruders (em0NN_15 arcs)

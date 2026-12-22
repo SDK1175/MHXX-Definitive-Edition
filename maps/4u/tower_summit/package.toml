@@ -6,7 +6,8 @@ name = "tower_summit"
 kind = "map"
 title = "Tower Summit"
 game = "4u"                # the game it is ported from: "4u" or "3u"
-version = "0.2.0"          # bump on every published change of the map's files
+version = "0.2.1"          # bump on every published change of the map's files
+                           # 0.2.1 (2026-12-22, 6.1.0-pre.3): the stage palette holds 4U's soil colours (#103);
                            # 0.2.0 (2026-12-19, not played): its 4U battle theme bgm_stage_07 for monsters without
                            # a theme of their own (Oroshi Kirin's 11297 was silent: neither GU's Kirin nor the
                            # Sanctuary has one); needs core 6.1.0 (module/bgm.c map_theme on a themeless host)

@@ -5,7 +5,9 @@ title = "Monoblos"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 1.0.5 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "1.0.12"      # 1.0.12 (2026-12-16, PR 89 Nachtrag 10, not played): his g0 s1 = his 4U one (it was GU's
+version = "1.0.13"      # 1.0.13 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); armor keeps
+                        # 4U's alpha test (#102); 4U's dust and debris colours (#103);
+                        # 1.0.12 (2026-12-16, PR 89 Nachtrag 10, not played): his g0 s1 = his 4U one (it was GU's
                         # engine patrol alone): on the Dunes areas 1 2 3 4 10 his patrol, area 7 `41 00 14` ->
                         # 4U's in-area route 2 / 3 then 1/25, area 5 weakened -> route 1 to his sleep spot, `6b`,
                         # his sleep 1/7 and waking up 1/9 (ported, em007_01_mv_e.c); the route walks run in the core
@@ -78,7 +80,7 @@ version = "1.0.12"      # 1.0.12 (2026-12-16, PR 89 Nachtrag 10, not played): hi
                         # his 4U routes on the Dunes (hop table, next-area shares, stay timers); 0.1.0:
                         # stage 1 (notes/plan.md "Stages"): his model, own motions, dttune, name, icon, size, lease save
                         # and his three 4U quests; GU Diablos' AI and handlers (a deviation until stage 2)
-requires_core = "1.9.0"    # oldest core module (exefs) that runs this version: the save store (save = "lease")
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version: the save store (save = "lease")
 requires = ["dunes_night"]              # packages it needs besides the core (maps/<game>/<name>; later shared utilities)
 code = "em007_01"          # C prefix of its module code (hooks gated on GU variant 1)
 gu_class = "uEm007_00"     # GU's Diablos class runs it as variant 1 (module/build.py: registry DTI = donor's; built

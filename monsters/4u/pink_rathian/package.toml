@@ -5,7 +5,8 @@ title = "Pink Rathian"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 0.1.1 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "0.1.10"       # 0.1.10 (2026-12-18): 4U event quest 11288 (m60202), the 4U quest batch;
+version = "0.1.11"       # 0.1.11 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108);
+                         # 0.1.10 (2026-12-18): 4U event quest 11288 (m60202), the 4U quest batch;
                         # 0.1.9 (2026-12-16, PR 89 Nachtrag 11, not played): 4U's in-area route walks of her g1 s14
                         # (`06`, section RT4U, tools/route4u.py; needs core 5.1.0 part 30); 0.1.8 (2026-12-16, PR
                         # 89 Nachtrag 8, not played): 4U's patrol rounds (emd word 7, section
@@ -40,7 +41,7 @@ version = "0.1.10"       # 0.1.10 (2026-12-18): 4U event quest 11288 (m60202), t
                         # Heaven's Mount area files, core 3.4.0's stage cases on both her maps (2026-12-01, not played);
                         # her intruder entry in Tigerstripe Zamtrios' 11493, added by core 3.4.0 while installed
                         # (2026-12-02, not played)
-requires_core = "3.4.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["sunken_hollow", "heavens_mount", "frenzy", "dunes_night", "tower_summit"]   # 10552 / 10553 on the Sunken
                            # Hollow, 11395 on Heaven's
                            # Mount, whose Zinogre loads the frenzy package's em057_15.arc for its Heaven's Mount area

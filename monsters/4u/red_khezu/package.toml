@@ -4,7 +4,8 @@ kind = "monster"
 title = "Red Khezu"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
-version = "0.1.6"       # 0.1.6 (2026-12-18): 4U event quest 11172 (m60248), the 4U quest batch;
+version = "0.1.7"       # 0.1.7 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108);
+                        # 0.1.6 (2026-12-18): 4U event quest 11172 (m60248), the 4U quest batch;
                         # 0.1.5 (2026-12-16, PR 89 Nachtrag 8, not played): 4U's patrol rounds (emd word 7, section
                         # PT4U, tools/patrol4u.py; needs core 5.1.0 part 27);
                         # bump on every published change of this monster's files (data, assets or code); 0.1.4
@@ -29,7 +30,7 @@ version = "0.1.6"       # 0.1.6 (2026-12-18): 4U event quest 11172 (m60248), the
                         # Sunken Hollow's climb rule (sunken_hollow 0.4.4 climb_species = [3], core
                         # 3.3.0): Khezu's class keeps every climb there, his log starts anew when a quest is played
                         # again)
-requires_core = "3.3.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["sunken_hollow"]   # m10511 / m10823 are on the Sunken Hollow (maps/4u/sunken_hollow)
 code = "em003_01"          # C prefix of its module code (hooks gated on GU variant 1)
 gu_class = "uEm003_00"     # GU's Khezu class runs it as variant 1 (module/build.py: registry DTI = donor's)

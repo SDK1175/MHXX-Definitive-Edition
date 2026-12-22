@@ -5,7 +5,9 @@ title = "Black Gravios"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 1.0.7 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "1.0.15"      # 1.0.15 (2026-12-16, PR 89 Nachtrag 9, not played): 4U's group 16 (his frenzy start
+version = "1.0.16"      # 1.0.16 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); armor keeps
+                        # 4U's alpha test (#102); effect debris no longer white (#103);
+                        # 1.0.15 (2026-12-16, PR 89 Nachtrag 9, not played): 4U's group 16 (his frenzy start
                         # 1/38 / 1/41) started where 4U's think starts it (core 5.1.0 part 28, frenzy_think);
                         # GAP_4U texts say so;
                         # 1.0.14 (2026-12-16, PR 89 Nachtrag 8, not played): 4U's patrol rounds (emd word 7, section
@@ -66,7 +68,7 @@ version = "1.0.15"      # 1.0.15 (2026-12-16, PR 89 Nachtrag 9, not played): 4U'
                         # quests 1056 10782 10783 11451 (4U m00902 m10606 m10615 m10927; PR #12 review); 0.2.1:
                         # supply box: 4U's first delivery no longer in the start box (quest4u.supp_4u); 0.2.0:
                         # materials, carves, break rewards, Gravios U / Z armor, 6 weapon lines, G quest 11430
-requires_core = "1.9.0"    # oldest core module (exefs) that runs this version: its Hunter's Notes entry 128 (Notes past 127)
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version: its Hunter's Notes entry 128 (Notes past 127)
 requires = ["frenzy"]      # packages it needs besides the core (maps/<game>/<name>; later shared utilities)
 code = "em005_01"          # C prefix of its module code (hooks gated on GU variant 1)
 gu_class = "uEm004_00"     # GU's Basarios / Gravios class runs it as variant 1 (module/build.py: registry DTI = donor's;

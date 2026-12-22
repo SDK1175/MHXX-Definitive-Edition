@@ -3,8 +3,9 @@ kind = "utility"           # a shared package (shared/<game>/<name>): its data f
                            # entries) ship in core; its RomFS holds the ported Palico gear's models and weapon sounds
 title = "Palico"
 game = "4u"                # the game it is ported from: "4u" or "3u"
-version = "0.1.1"          # bump on every published change of its data files (0.1.1: issue #82's scrap families)
-requires_core = "5.0.0"
+version = "0.1.2"          # bump on every published change of its data files (0.1.1: issue #82's scrap families)
+                           # 0.1.2 (2026-12-22, 6.1.0-pre.3): 4U's mid-line forges are at their tree's level (#108);
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step)
 
 [titles]                   # per installer language: GU's own word (its Palico Ticket item names)
 en = "Palico"

@@ -5,7 +5,9 @@ title = "Black Diablos"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 0.2.9 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "0.2.15"       # 0.2.15 (2026-12-16, PR 89 Nachtrag 9, not played): 4U's group 16 (his frenzy start
+version = "0.2.16"       # 0.2.16 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); armor keeps
+                         # 4U's alpha test (#102);
+                         # 0.2.15 (2026-12-16, PR 89 Nachtrag 9, not played): 4U's group 16 (his frenzy start
                          # 1/20 / 1/23) started where 4U's think starts it (core 5.1.0 part 28, frenzy_think);
                          # BD_GAP_4U texts say so;
                          # 0.2.14 (2026-12-16, PR 89 Nachtrag 8, not played): 4U's patrol rounds (emd word 7, section
@@ -46,7 +48,7 @@ version = "0.2.15"       # 0.2.15 (2026-12-16, PR 89 Nachtrag 9, not played): 4U
                         # word 24, his dig end passes its height on (vertSet); 0.1.0: the port (model, his 4U AI
                         # table, 2/17, eating cost, carves, gear, 3 hub quests, Notes 134; core 3.2.0); 0.0.1: its
                         # allocations.toml IDs only (the draft PR)
-requires_core = "3.2.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["frenzy", "dunes_night"]      # packages it needs besides the core (maps/<game>/<name>; later shared utilities)
 code = "em007_02"          # C prefix of its module code (hooks gated on GU variant 2)
 gu_class = "uEm007_00"     # GU's Diablos class runs it as variant 2 (module/build.py: registry DTI = donor's)

@@ -9,7 +9,9 @@ main = "desert_seltas_queen"  # the entry the installer shows (name, icon; "with
                               # keeps him first (its order orders the appended quests)
 class = "Neopteron"        # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 0.1.24 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "0.1.31"      # 0.1.31 (2026-12-18): 4U event quest 11175 (m62204), the 4U quest batch;
+version = "0.1.32"      # 0.1.32 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); 4U's dust and
+                        # debris colours (#103);
+                        # 0.1.31 (2026-12-18): 4U event quest 11175 (m62204), the 4U quest batch;
                         # 0.1.30 (2026-12-16, PR 89 Nachtrag 8, not played): 4U's patrol rounds of Desert Seltas
                         # and the Queen (emd word 7, section PT4U, tools/patrol4u.py; needs core 5.1.0 part 27);
                         # bump on every published change of this package's files (data, assets or code); 0.1.29
@@ -110,7 +112,7 @@ version = "0.1.31"      # 0.1.31 (2026-12-18): 4U event quest 11175 (m62204), th
                         # Queen's 4U reactions (module seltas_react.c; GU ends them at once for a variant), HP log;
                         # 0.1.1: the Queen's 4U AI script g14 s0 in her table, her attackdata = GU's (notes/plan.md
                         # History); 0.1.0: the first build
-requires_core = "3.0.0"    # oldest core module (exefs) that runs this version: 3.0.0 plus their hooks, the guests of
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version: 3.0.0 plus their hooks, the guests of
                            # a quest (allocations.toml guest_in) and per-entry GU classes (package.toml gu_classes):
                            # the next core release (the maintainer sets its number, as for PR #23)
 requires = ["frenzy", "dunes_night"]      # packages it needs besides the core (maps/<game>/<name>): the Dunes and the Ancestral Steppe are

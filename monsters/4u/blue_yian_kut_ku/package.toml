@@ -5,7 +5,9 @@ title = "Blue Yian Kut-Ku"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Bird Wyvern"      # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 0.2.7 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "0.2.9"       # bump on every published change of this monster's files (data, assets or code); 0.2.9
+version = "0.2.10"      # bump on every published change of this monster's files (data, assets or code); 0.2.10
+                        # (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); armor keeps 4U's alpha
+                        # test (#102); effect debris no longer white (#103); 0.2.9
                         # (2026-12-14, not played): supply boxes as in 4U (quest4u.box_4u, m00707's), hub quests no
                         # longer take a GU box; 0.2.8
                         # (2026-12-06, area moves): its data file carries 4U's own exit / entry points of his area
@@ -31,7 +33,7 @@ version = "0.2.9"       # bump on every published change of this monster's files
                         # not have (the user, 2026-11-29); 0.1.0: the port (model with his own motions and effects,
                         # eating cost, carves, gear, village quest 737 with its gate, Notes 135; core 3.2.0); 0.0.1:
                         # its allocations.toml IDs only (the draft PR)
-requires_core = "3.2.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = []              # packages it needs besides the core (maps/<game>/<name>; later shared utilities)
 code = "em008_01"          # C prefix of its module code (hooks gated on GU variant 1)
 gu_class = "uEm008_00"     # GU's Yian Kut-Ku class runs it as variant 1 (module/build.py: registry DTI = donor's)

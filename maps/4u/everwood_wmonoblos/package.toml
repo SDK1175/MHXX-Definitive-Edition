@@ -9,7 +9,8 @@ kind = "map"
 unlisted = true            # no card in the installer's map list: its monsters' cards name it
 title = "Everwood (White Monoblos)"
 game = "4u"                # the game it is ported from: "4u" or "3u"
-version = "0.1.5"          # bump on every published change of the map's files
+version = "0.1.6"          # bump on every published change of the map's files
+                           # 0.1.6 (2026-12-22, 6.1.0-pre.3): the stage palette holds 4U's soil colours (#103);
                            # 0.1.5 (2026-12-18, community report): gathering substitutes the Abrasives -> Earth
                            #        Crystal / Quartz Ore / Novacrystal, Heavenly Crystal -> Novacrystal
                            #        (were Large Snowclod / Alchemy Whetstone: read as wrong drops)
@@ -30,7 +31,7 @@ version = "0.1.5"          # bump on every published change of the map's files
                            # linked along it, gathering set m13d_X with GU items, 4U models, set schedulers, lights,
                            # area sounds and streams, the battle theme; White Monoblos' area data for the chain
                            # ([routes] on GU Diablos' files, his 4U em102 data); no in-quest map pictures yet
-requires_core = "5.1.0"    # the core it is built and checked on (module/core.toml)
+requires_core = "6.1.0"    # 6.1.0: 4U's soil colours (module/efx.c efx_soil); the core it is built and checked on (module/core.toml)
 gu_stage = 24              # the GU stage it is an alias of (the Ruined Pinnacle, 10 areas: 5 used)
 folder = 37                # its own RomFS stage folder m37 (allocations.toml stage_folder pool; 28..36 are taken)
 stage_4u = 13              # 4U stage m13: its quest-board name per language is 4U's mapName[13]

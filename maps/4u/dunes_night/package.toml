@@ -5,7 +5,8 @@ name = "dunes_night"
 kind = "map"
 title = "Dunes (Night)"
 game = "4u"                # the game it is ported from: "4u" or "3u"
-version = "0.2.9"          # bump on every published change of the map's files
+version = "0.2.10"         # bump on every published change of the map's files
+                           # 0.2.10 (2026-12-22, 6.1.0-pre.3): the stage palette holds 4U's soil colours (#103);
                            # 0.2.9 (2026-12-17, not played): the tours' Paw Pass Tickets are in the start box, as in
                            # every GU tour (tools/quest4u.py supp_4u: 4U's type-4 "minute 2" table goes to the box
                            # at the start; was a GU delivery group / type 5 arriving at minute 2)
@@ -41,7 +42,7 @@ version = "0.2.9"          # bump on every published change of the map's files
                            # removed), GU's heat shimmer off; the night quests' monsters move on 4U's stage-18 area
                            # moves ([stage] links / ai_stage, [routes], [port_routes], [behaviour]: routes_dunes_night.py)
                            # 0.1.0 (2026-12-07): first build: map, area maps, its two Harvest Tours (test build)
-requires_core = "5.1.0"    # 5.1.0: 4U's area moves / spots (module/area4u.c, spots4u.c); map packages (2.0.0), tours (2.2.0), its own data file / board name (3.2.0); built and
+requires_core = "6.1.0"    # 6.1.0: 4U's soil colours (module/efx.c efx_soil); 5.1.0: 4U's area moves / spots (module/area4u.c, spots4u.c); map packages (2.0.0), tours (2.2.0), its own data file / board name (3.2.0); built and
                            # checked on the 4.0.2 core
 gu_stage = 5               # the GU stage it is an alias of (the Dunes)
 folder = 32                # its own RomFS stage folder: m32

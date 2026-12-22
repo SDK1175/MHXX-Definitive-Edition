@@ -5,7 +5,8 @@ name = "sunken_hollow"
 kind = "map"
 title = "Sunken Hollow"
 game = "4u"                # the game it is ported from: "4u" or "3u"
-version = "0.4.16"         # bump on every published change of the map's files
+version = "0.4.17"         # bump on every published change of the map's files
+                           # 0.4.17 (2026-12-22, 6.1.0-pre.3): the stage palette holds 4U's soil colours (#103);
                            # 0.4.16 (2026-12-17, not played): the tours' Paw Pass Tickets are in the start box, as in
                            # every GU tour (tools/quest4u.py supp_4u: 4U's type-4 "minute 2" table goes to the box
                            # at the start; was a GU delivery group / type 5 arriving at minute 2)
@@ -88,7 +89,7 @@ version = "0.4.16"         # bump on every published change of the map's files
                            # 0.4.0 (2026-11-11): a map package on core 3.0.0 (PR #35's map rework): stage alias, map UI,
                            # routes and its three Harvest Tours (tools/tour4u.py); the other quests are not in it (#14)
                            # 0.3.1 and before: a [[stage]] entry with 48 quests in the core (the 1.9.0 test builds)
-requires_core = "5.1.0"    # 5.1.0: 4U's area moves (module/area4u.c); 4.0.2: [port_routes] own = true (Apex Tigrex em032_03's own route copies), the
+requires_core = "6.1.0"    # 6.1.0: 4U's soil colours (module/efx.c efx_soil); 5.1.0: 4U's area moves (module/area4u.c); 4.0.2: [port_routes] own = true (Apex Tigrex em032_03's own route copies), the
                            # new route hashes of 0.4.5 and walk_exit (no exit: take off in place). Before: map packages (2.0.0), tours (2.2.0), plus this map's
                            # routes, ceiling, area links, Khezu
                            # sound and its own data file (module/port.c, module/stage_alias.c): first shipped in 3.2.0.

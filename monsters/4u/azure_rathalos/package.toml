@@ -5,7 +5,8 @@ title = "Azure Rathalos"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 0.1.1 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "0.1.10"      # 0.1.10 (2026-12-19, 6.1.0-pre.2): Chinese quest text with GU's own names;
+version = "0.1.11"      # 0.1.11 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108);
+                        # 0.1.10 (2026-12-19, 6.1.0-pre.2): Chinese quest text with GU's own names;
                         # 0.1.9 (2026-12-18): 4U event quest 10568 (m60101), the 4U quest batch;
                         # 0.1.8 (2026-12-16, PR 89 Nachtrag 11, not played): 4U's in-area route walks of his g1 s14
                         # (`06`, section RT4U, tools/route4u.py; needs core 5.1.0 part 30); 0.1.7 (2026-12-16, PR
@@ -43,7 +44,7 @@ version = "0.1.10"      # 0.1.10 (2026-12-19, 6.1.0-pre.2): Chinese quest text w
                         # files, core 3.4.0's stage cases there (2026-12-01, not played); his places in other
                         # packages' quests (core 3.4.0: 10776 swapped in, 11430's intruder added while installed;
                         # 2026-12-02, not played)
-requires_core = "3.4.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["heavens_mount", "frenzy", "tower_summit"]   # 10796 / 10797 / 11396 on Heaven's Mount; frenzy: the
                            # frenzied GU partners
                            # (11398's Brachydios, 10798's Rathalos, 11397's Tetsucabra / Rajang intruders) and the

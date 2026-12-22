@@ -5,7 +5,9 @@ name = "battlequarters"
 kind = "map"
 title = "Battlequarters"
 game = "4u"                # the game it is ported from: "4u" or "3u"
-version = "1.1.3"          # bump on every published change of this map's files. 1.1.3 (2026-12-18, issue
+version = "1.1.4"          # bump on every published change of this map's files
+                           # 1.1.4 (2026-12-22, 6.1.0-pre.3): the stage palette holds 4U's soil colours (#103);
+                           # 1.1.3 (2026-12-18, issue
                            # 95): the other maps' issue 7 light rules (stage4u2gu alias(): 4U vertex colour floor,
                            # 4U's hemisphere light as GU's AmbientLight, linear fog): area 3's dark corner drew its
                            # shadows lighter than the floor, in the Fortress arena's cyan ambient; the arena's
@@ -22,7 +24,7 @@ version = "1.1.3"          # bump on every published change of this map's files.
                            # 1.0.1: supply rockets land on
                            # its floors (map_com landing points, issue #47); the arena bank has the Demolisher's
                            # sounds again (tools/snd_area.py restore_requests, issue #6)
-requires_core = "2.0.0"    # oldest core that knows map packages (module/port.c port_installed: a monster whose
+requires_core = "6.1.0"    # 6.1.0: 4U's soil colours (module/efx.c efx_soil); oldest core that knows map packages (module/port.c port_installed: a monster whose
                            # map is missing counts as not installed)
 gu_stage = 26              # the GU stage it is an alias of (the Fortress): = allocations.toml
                            # stage_alias[0] of every monster requiring it (tools/alloc.py checks it)

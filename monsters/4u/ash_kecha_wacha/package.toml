@@ -4,7 +4,9 @@ kind = "monster"
 title = "Ash Kecha Wacha"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Fanged Beast"     # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
-version = "0.1.13"      # 0.1.13 (2026-12-18): 4U event quests 11167 / 11174 (m60238 / m62202), the 4U quest batch;
+version = "0.1.14"      # 0.1.14 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); effect debris
+                        # no longer white (#103);
+                        # 0.1.13 (2026-12-18): 4U event quests 11167 / 11174 (m60238 / m62202), the 4U quest batch;
                         # 0.1.12 (2026-12-17, a player's report, not played): the triple spit's launch sounds (202 /
                         # 205) on all three spits, not only the first (tools/effects_em065_01.py PTS_TIES); 0.1.11
                         # (2026-12-16, PR 89 Nachtrag 11, not played): 4U's in-area route walks of his g1
@@ -45,7 +47,7 @@ version = "0.1.13"      # 0.1.13 (2026-12-18): 4U event quests 11167 / 11174 (m6
                         # the Ancestral Steppe / Primal Forest, carves, items, gear, Notes and its four 4U quests
                         # (1071, 11143, 11144, 11145); its shots, sound 206 and frenzy rows are module work
                         # (notes/plan.md "Module work")
-requires_core = "5.1.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["frenzy"]      # 4U frenzies it in m01020 / m10817 / m10832 and m10804's intruders (Kecha Wacha, Rajang);
                            # Najarala in m10832: module/frenzy.c rows (notes/plan.md "Module work")
 code = "em065_01"          # C prefix of its module code (hooks gated on GU variant 1)

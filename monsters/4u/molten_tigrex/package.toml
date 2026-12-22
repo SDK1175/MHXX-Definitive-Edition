@@ -6,7 +6,10 @@ kind = "monster"
 title = "Molten Tigrex"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (GU's Tigrex is one): the installer's subtitle in every language
-version = "0.1.9"       # bump on every published change of this monster's files (data, assets or code); 0.1.9
+version = "0.1.10"      # bump on every published change of this monster's files (data, assets or code); 0.1.10
+                        # (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); his own dtbparts, the
+                        # head breaks at count 3 as its wound shows (#100); effect debris no longer white (#103);
+                        # 0.1.9
                         # (2026-12-19, 6.1.0-pre.2): Chinese quest text with GU's own names; 0.1.8
                         # (2026-12-18): 4U event quest 10579 (m60130), the 4U quest batch; 0.1.7
                         # (2026-12-17, issue #93): "The Sky Is Falling" (11153) on the hub G4 board (was G1, 4U's star
@@ -39,7 +42,7 @@ version = "0.1.9"       # bump on every published change of this monster's files
                         # em080_cmd on GU's Tigrex table), GU Tigrex's model in its 4U colours with its 4U glow
                         # layer, its 4U effects, tuning, carves, breaks, items, Excello / Excello Z armor, its
                         # weapons, Notes and its three 4U quests on Tower Summit (notes/plan.md lists what is open)
-requires_core = "5.1.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["tower_summit"]   # every quest of his runs on 4U's Tower Summit (allocations.toml quest_maps). His GS /
                         # SnS / Lance / LS / SA / GL weapons use the Grave model arcs Brute Tigrex's package ships (one
                         # package per file: tools/release.py; `requires` takes maps / shared packages only, tools/

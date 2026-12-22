@@ -4,7 +4,9 @@ kind = "monster"
 title = "Dah'ren Mohran"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Elder Dragon"     # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
-version = "0.2.23"      # bump on every published change of this monster's files (data, assets or code); 0.2.23
+version = "0.2.24"      # bump on every published change of this monster's files (data, assets or code); 0.2.24
+                        # (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); effect debris no
+                        # longer white (#103); 0.2.23
                         # (2026-12-18): 4U event quest 10350 (m60011), the 4U quest batch; 0.2.22
                         # (2026-12-17, Discord report, not played): his rocks take hunter hits (their hurt volume
                         # gets the rock's area as 4U's 0xbdc1f8; GU wrote 255 for non-hunter owners) and stay
@@ -111,7 +113,7 @@ version = "0.2.23"      # bump on every published change of this monster's files
                         # quests on the Great Desert (maps/4u/great_desert). Its own class em092 (AI driver, ship ram /
                         # tilt, gong, ship damage, repel flag, shells, mining points, siege hits) is module work
                         # (notes/plan.md "Module work"); until then GU's Lao-Shan Lung class runs the data
-requires_core = "5.1.0"    # the core it is built and checked on (module/core.toml)
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); the core it is built and checked on (module/core.toml)
 requires = ["great_desert"]   # every quest runs on 4U's Great Desert (allocations.toml stage_alias [26, 33])
 code = "em092"             # C prefix of its module code: em092_register_class(), g_em092_dti (its own class uEm092_00,
                            # a port of 4U uEm046: monsters/4u/dahren_mohran/module/, notes/plan.md "Module work")

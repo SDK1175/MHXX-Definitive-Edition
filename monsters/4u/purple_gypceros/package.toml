@@ -4,7 +4,8 @@ kind = "monster"
 title = "Purple Gypceros"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Bird Wyvern"      # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
-version = "0.1.7"       # 0.1.7 (2026-12-18): 4U event quest 11299 (m60219), the 4U quest batch; 4U's frenzy look
+version = "0.1.8"       # 0.1.8 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108);
+                        # 0.1.7 (2026-12-18): 4U event quest 11299 (m60219), the 4U quest batch; 4U's frenzy look
                         # (tint, frenzy eye, aura) for the 4U quests' m10825 (its rows: module/frenzy.c 0x109, same
                         # day); 0.1.6 (2026-12-16, PR 89 Nachtrag 8, not played): 4U's patrol rounds (emd word 7, section
                         # PT4U, tools/patrol4u.py; needs core 5.1.0 part 27);

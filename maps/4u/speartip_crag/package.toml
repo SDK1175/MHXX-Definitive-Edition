@@ -5,12 +5,14 @@ name = "speartip_crag"
 kind = "map"
 title = "Speartip Crag"
 game = "4u"                # the game it is ported from: "4u" or "3u"
-version = "1.0.3"          # bump on every published change of this map's files. 1.0.3: 4U's sun for the shadow and 4U's camera light on monsters (GU's EM02, camera-space: tools/stage4u2gu.py
+version = "1.0.4"          # bump on every published change of this map's files
+                           # 1.0.4 (2026-12-22, 6.1.0-pre.3): the stage palette holds 4U's soil colours (#103);
+                           # 1.0.3: 4U's sun for the shadow and 4U's camera light on monsters (GU's EM02, camera-space: tools/stage4u2gu.py
                            # sun_shadow / camera_light); 1.0.2:
                            # rebuilt on Arch: arcs recompressed, music re-encoded, same content;
                            # 1.0.1: supply rockets land on
                            # its floors (map_com landing points, issue #47)
-requires_core = "2.0.0"    # oldest core that knows map packages (module/port.c port_installed: a monster whose
+requires_core = "6.1.0"    # 6.1.0: 4U's soil colours (module/efx.c efx_soil); oldest core that knows map packages (module/port.c port_installed: a monster whose
                            # map is missing counts as not installed)
 gu_stage = 18              # the GU stage it is an alias of (the Sanctuary): = allocations.toml
                            # stage_alias[0] of every monster requiring it (tools/alloc.py checks it)

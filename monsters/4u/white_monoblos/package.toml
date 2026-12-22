@@ -4,7 +4,9 @@ kind = "monster"
 title = "White Monoblos"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Flying Wyvern"    # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
-version = "0.2.11"      # 0.2.11 (2026-12-16, PR 89 Nachtrag 14, not played): his g0 s1 = 4U's stage-13 body
+version = "0.2.12"      # 0.2.12 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); armor keeps
+                        # 4U's alpha test (#102); 4U's dust and debris colours (#103);
+                        # 0.2.11 (2026-12-16, PR 89 Nachtrag 14, not played): his g0 s1 = 4U's stage-13 body
                         # (8b / 8a = his sleep area 4 / eat area 3 from 4U's quest record, their walks GU's patrol,
                         # else `20 09` = his 4U idle round g0 s9): no more standing still at the quest start; on
                         # the Everwood he digs in where he stands to change area (his AR4U way WAY_DIG_START, was
@@ -52,7 +54,7 @@ version = "0.2.11"      # 0.2.11 (2026-12-16, PR 89 Nachtrag 14, not played): hi
                         # masks), his 4U tuning (HP 6000 -> 6279 on GU's balance, rage), carves, breaks, shiny drops, 3
                         # materials, the Monodevil armor, 9 weapons, Hunter's Notes, his one 4U quest 1076 (4U m01021,
                         # Everwood, maps/4u/everwood_wmonoblos); everything else is Monoblos' (his files and file IDs)
-requires_core = "5.1.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["everwood_wmonoblos"]   # 1076 runs on 4U m01021's Everwood chain (allocations.toml quest_maps). A
                            # package can only require maps / shared packages: what he takes from Monoblos (code, file IDs
                            # of monoblos.bin) and Desert Seltas (D.S.Queen Pectus+ for the Lance White Catastrophe) is

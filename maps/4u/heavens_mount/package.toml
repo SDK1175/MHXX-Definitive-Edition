@@ -5,7 +5,9 @@ name = "heavens_mount"
 kind = "map"
 title = "Heaven's Mount"
 game = "4u"                # the game it is ported from: "4u" or "3u"
-version = "1.3.3"          # bump on every published change of this map's files. 1.3.3 (2026-12-16, PR 89
+version = "1.3.4"          # bump on every published change of this map's files
+                           # 1.3.4 (2026-12-22, 6.1.0-pre.3): the stage palette holds 4U's soil colours (#103);
+                           # 1.3.3 (2026-12-16, PR 89
                            # Nachtrag 8, not played): 4U's patrol rounds of the GU monsters on it (emd word 7 of their
                            # 4U classes, section PT4U, tools/patrol4u.py; needs core 5.1.0 part 27). 1.3.2(2026-12-16, PR 89
                            # Nachtrag 5, not played): routing with each class's constants and em number
@@ -39,7 +41,7 @@ version = "1.3.3"          # bump on every published change of this map's files.
                            # its floors (map_com landing points, issue #47); 1.1.0: its Harvest Tours
                            # (core 2.2.0 lists them; an older core leaves the files unused); 1.0.1: the gathering
                            # lists in GU item IDs (1.0.0 copied 4U's IDs: wrong items; tools/items_heavens_mount.py)
-requires_core = "5.1.0"    # 5.1.0: 4U's area moves (module/area4u.c); 4.0.2: [stage] ceiling_areas = [] (no ceiling area instead of the host's) and the area
+requires_core = "6.1.0"    # 6.1.0: 4U's soil colours (module/efx.c efx_soil); 5.1.0: 4U's area moves (module/area4u.c); 4.0.2: [stage] ceiling_areas = [] (no ceiling area instead of the host's) and the area
                            # move log (module/stage_alias.c). Its routes and links are served since core 3.2.0
                            # (module/port.c route_c, stage_alias.c stage_direct_c); a 3.2.0..4.0.1 core keeps the
                            # Ruined Pinnacle's ceiling areas 3 / 4 / 5; a core before 3.2.0 ignores all three (as 1.2.0).

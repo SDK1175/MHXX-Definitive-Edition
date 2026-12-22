@@ -5,7 +5,10 @@ title = "Stygian Zinogre"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Fanged Beast"     # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
 # 1.0.11 (4.0.2): its aura records (tools/frenzy_arc.py aura) end mode +0x3a 0, issue #73
-version = "1.0.21"      # 1.0.21 (2026-12-16, PR 89 update, not played): his unalerted patrol g0 s2 is 4U em048's
+version = "1.0.22"      # 1.0.22 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); armor keeps
+                        # 4U's alpha test (#102); charge hull fades at its tips, ice on the Frozen Seaway, 4U's dust
+                        # and debris colours (#103);
+                        # 1.0.21 (2026-12-16, PR 89 update, not played): his unalerted patrol g0 s2 is 4U em048's
                         # for em 49 (tools/build_em057_01_arc.py g0s2_4u): where 4U's word 7 has no route (Heaven's
                         # Mount: all areas but 1 / 5 / 7) he walks 4U's g1 s61 random walk instead of standing still
                         # (user report); weakened route walks `06` via module/route4u.c (section RT4U);
@@ -65,7 +68,7 @@ version = "1.0.21"      # 1.0.21 (2026-12-16, PR 89 update, not played): his una
                         # 4U's fully random reward lists (flags 0x8003) as GU condition 2 (tools/quest4u.py rem_4u;
                         # was 1: their first item always drawn): 11429's rows A and B; 1.0.5:
                         # its Chinese text (lang/zh_TW.toml, zh_CN.toml; core 2.1.0)
-requires_core = "5.1.0"    # oldest core module (exefs) that runs this version: its Volcanic Hollow 7 -> 1 needs 4U's own exit / entry points (module/area4u.c); before 1.7.3 for its sound-variable / aura hooks (issue #8)
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version: its Volcanic Hollow 7 -> 1 needs 4U's own exit / entry points (module/area4u.c); before 1.7.3 for its sound-variable / aura hooks (issue #8)
 requires = ["heavens_mount", "frenzy"]  # packages it needs besides the core (maps/<game>/<name>; later shared utilities)
 code = "em057_01"          # C prefix of its module code (hooks gated on GU variant 1)
 gu_class = "uEm057_00"     # GU's Zinogre class runs it as variant 1 (module/build.py: registry DTI = donor's)

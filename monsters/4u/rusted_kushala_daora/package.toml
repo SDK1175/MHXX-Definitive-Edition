@@ -4,7 +4,8 @@ kind = "monster"
 title = "Rusted Kushala Daora"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Elder Dragon"     # its class, GU's name: the installer's subtitle in every language
-version = "0.1.12"      # 0.1.12 (2026-12-15, PR 89 Nachtrag 3, not played): AI: 4U's idle g0 s2 on Battlequarters /
+version = "0.1.13"      # 0.1.13 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108);
+                        # 0.1.12 (2026-12-15, PR 89 Nachtrag 3, not played): AI: 4U's idle g0 s2 on Battlequarters /
                         # Polar Field, 4U's g1 s54 (no GU-only 7/66; proof in notes/plan.md), reachability assert;
                         # flight checked = 4U's (no change); 0.1.11 (2026-12-14 night, not played): Polar Field only: his body and the severed tail
                         # are drawn with his own wing material (GU's setMaterial 0x890ae8 at run time, as Teostra's
@@ -53,7 +54,7 @@ version = "0.1.12"      # 0.1.12 (2026-12-15, PR 89 Nachtrag 3, not played): AI:
                         # its two 4U G quests (11148 Polar Field, 11149 Battlequarters); its 11 own actions, the
                         # rust-brown burst at the horn break and the G-quest horn restore are module work
                         # (notes/plan.md "Module work")
-requires_core = "5.1.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["battlequarters"]   # 11149 runs on 4U's Battlequarters (allocations.toml stage_alias)
 code = "em024_01"          # C prefix of its module code (hooks gated on GU variant 1)
 gu_class = "uEm024_00"     # GU's Kushala Daora class runs it as variant 1 (module/build.py: registry DTI = donor's)

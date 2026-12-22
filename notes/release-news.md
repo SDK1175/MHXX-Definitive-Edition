@@ -23,6 +23,7 @@ written for players; write the section before `release.py package`.
 - Oroshi Kirin's frost patch turns hunters into snowmen.
 - Tower Summit plays MH4U's battle theme for monsters without their own.
 - Berserk Tetsucabra in the Ring Hollow on hub G★3.
+- Ported weapons are upgrade trees with levels, like GU's own; weapons in older saves become levels of their tree.
 
 **Fixed**
 - The Battlequarters' keep behind the north ledge is back.
@@ -34,6 +35,17 @@ written for players; write the section before `release.py package`.
 - Oroshi Kirin's ice burst hits where it is drawn.
 - My Sets past 40 are kept.
 - GU's own Chinese names for Konchu, Cephalos, Aces and the Elder Hall.
+- The smithy's gold crown follows GU's rule on ported weapons.
+- The armor of eight ported monsters, Najarala Z's among them, has no more holes.
+- Dust and sand on the ported maps have MH4U's colours, and debris no longer glows white.
+- Ported monsters' steps raise only the ground they stand on.
+- Stygian Zinogre's charge fades at the tips, and his tail attacks on the Frozen Seaway throw ice.
+- Emerald Congalala's eyes are no longer red while he is calm.
+- Great Jaggi's head can be broken, for King's Frill.
+- Molten Tigrex's head breaks when its wound shows, and Tower Summit's theme plays in his quests.
+- Dalamadur's attacks no longer hurt his other half.
+- Dah'ren Mohran: the inhaled sand stops with his beam, and the HUD map shows the second area.
+- The Everwood's HUD map opens on the current area.
 
 ## v6.0.1
 **Fixed**

@@ -4,7 +4,8 @@ kind = "monster"
 title = "Plum D.Hermitaur"   # the name the game shows (4U's short form, its data file's NAME; release.py check)
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Carapaceon"       # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
-version = "0.1.7"       # 0.1.7 (2026-12-18): 4U event quest 11162 (m60228), the 4U quest batch;
+version = "0.1.8"       # 0.1.8 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108);
+                        # 0.1.7 (2026-12-18): 4U event quest 11162 (m60228), the 4U quest batch;
                         # 0.1.6 (2026-12-16, PR 89 Nachtrag 8, not played): 4U's patrol rounds (emd word 7, section
                         # PT4U, tools/patrol4u.py; needs core 5.1.0 part 27);
                         # 0.1.5(2026-12-16, PR 89 Nachtrag 6, not played): his walk-in keeps 4U's own points 0 2 7 9
@@ -24,7 +25,7 @@ version = "0.1.7"       # 0.1.7 (2026-12-18): 4U event quest 11162 (m60228), the
                         # the Dunes, carves, items, gear, Notes and its two 4U quests (11146, 11147); its slam record,
                         # eating cost, parts path, G shell kind, frenzy rows and aura in the module
                         # (module/em019_01.c, core frenzy.c; notes/plan.md "Module work")
-requires_core = "5.1.0"    # oldest core module (exefs) that runs this version
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); oldest core module (exefs) that runs this version
 requires = ["frenzy"]      # 4U frenzies m10820's intruders (Cephadrome, Daimyo Hermitaur, Rajang) and both bosses of
                            # m10829: module/frenzy.c rows (notes/plan.md "Module work")
 code = "em019_01"          # C prefix of its module code (hooks gated on GU variant 1)

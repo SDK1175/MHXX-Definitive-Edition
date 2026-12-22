@@ -4,7 +4,10 @@ kind = "monster"
 title = "Great Jaggi"
 game = "4u"                # the game it is ported from: "4u" or "3u"
 class = "Bird Wyvern"      # its class, GU's name (monsterName 253..267): the installer's subtitle in every language
-version = "0.4.8"          # 0.4.8 (2026-12-19, 6.1.0-pre.2): Steppe quests in High Rank, with High Rank rewards;
+version = "0.4.9"          # 0.4.9 (2026-12-22, 6.1.0-pre.3): weapon lines are trees with levels (#108); his own
+                           # dtbparts, the head breaks at 4U's count and gives King's Frill (#110); 4U's dust and
+                           # debris colours (#103);
+                           # 0.4.8 (2026-12-19, 6.1.0-pre.2): Steppe quests in High Rank, with High Rank rewards;
                            # 0.4.7 (2026-12-18, community report, not played): on the Steppe he walks his legs
                            # at the hole (3 / 8 / 9 -> 4, 4 -> 9) with 4U's step script g2 s4 (turn 2/11, walk
                            # 2/15 / run 2/22: no stage collision, W+0x978) instead of his kind 1, which ran him
@@ -36,7 +39,7 @@ version = "0.4.8"          # 0.4.8 (2026-12-19, 6.1.0-pre.2): Steppe quests in H
                            # GU's ops with his own area-move kinds (section AATO) and his 4U own points (field 44); his
                            # 4U battle theme (bgm 0x912). 0.1.0 (2026-12-14 night): IDs, package, data side on GU's
                            # Great Maccao class (notes/plan.md)
-requires_core = "5.1.0"    # the core it is built and checked on (module/core.toml)
+requires_core = "6.1.0"    # 6.1.0: the weapons' trees (module/gear.c tree_step); the core it is built and checked on (module/core.toml)
 requires = ["sunken_hollow"]   # 236 / 351 are on the Sunken Hollow (maps/4u/sunken_hollow, allocations.toml stage_alias)
 code = "em093"             # C prefix of his module code: em093_register_class(), g_em093_dti (his own class uEm093_00)
 

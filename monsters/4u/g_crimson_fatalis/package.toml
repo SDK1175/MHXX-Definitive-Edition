@@ -9,7 +9,8 @@ icon = ".github/icons/Crimson_Fatalis.png"   # the installer's icon (tools/ui_ic
                            # art of its own (its boards show '?'), so Jeremiah V10's fan icon from the Monster Hunter
                            # Fanon wiki (Crimson Fatalis FourthGen Icon), used with the credit its licence asks for
                            # (README Credits)
-version = "0.4.4"          # bump on every published change of this monster's files (data, assets or code); 0.4.4:
+version = "0.4.5"          # bump on every published change of this monster's files (data, assets or code); 0.4.5:
+                           # its weapons' level rows moved behind the other packages' trees (#108); 0.4.4:
                            # Chinese quest text with GU's own names; 0.4.3:
                            # its weapons and armor give Palico scraps (TBLA), 4U spots (SP4U); 0.4.2:
                            # its heat haze at full strength in the zone, half outside it (em013_06_zone.c); 0.4.1:
