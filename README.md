@@ -100,7 +100,13 @@ The [Discord server](https://discord.gg/9J4H4x8Fzc) is where the mod lives betwe
 
 ## Coming next
 
-Planned, in no particular order (and highly subject to change):
+First:
+- Fix all the existing bugs before touching anything from 3U
+Nothing from 3U will get ported until then.
+And while I do understand that some people want the mod to move faster, to get new monsters fasters,
+I think it's more important to advance slowly and to keep a certain quality control over the mod.
+
+Planned then, in no particular order (and highly subject to change):
 
 - Ruby Basarios
 - MH3U monsters
