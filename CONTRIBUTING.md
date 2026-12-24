@@ -332,11 +332,6 @@ Code here is maintained by hand: every line you add is a line someone maintains.
 - **Installer CI** (`.github/workflows/installer.yml`, every push and PR touching `installer/`): `cargo fmt --check`,
   the unit tests, the catalogs (`installer/tools/i18n.py --check`) and `installer/tests/cli_test.py`, on Linux and
   Windows.
-- **Human note** (`.github/workflows/human_note.yml`, when an issue or PR is opened and each time its description is
-  edited, no approval needed): `tools/human_note.py` looks for a Human note with text under it and comments once when
-  there is none. Issues and PRs from before the check, the maintainer's own and those of the logins exempted in the
-  workflow are left out.
-  `python3 tools/human_note.py FILE` checks a description you saved.
 
 ## MHGU Recomp limits
 

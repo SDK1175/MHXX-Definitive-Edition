@@ -76,5 +76,3 @@ Code here is maintained by hand: every line you add is a line someone maintains.
   or pre-fill it; leave it to that person.
 - Everything you write for a PR or an issue (description, analysis, test summary) goes under its own **AI notes**
   heading, and nowhere else.
-- `.github/workflows/human_note.yml` checks each PR and issue when it is opened and each time its description is
-  edited, and comments when the Human note is missing or empty.

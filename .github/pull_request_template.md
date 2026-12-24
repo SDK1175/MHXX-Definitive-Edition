@@ -1,6 +1,6 @@
 <!--
 Two parts, kept apart (CONTRIBUTING.md, Human note and AI notes):
-- Human note: required, written by you, never by an AI. A check comments on the PR when it is missing or empty.
+- Human note: required, written by you, never by an AI.
 - AI notes: everything an AI wrote for this PR, and nothing else. No AI text anywhere else. Delete the section if no
   AI was used.
 One topic per PR. Link the issue: "Closes #N".
