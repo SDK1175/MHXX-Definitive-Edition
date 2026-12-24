@@ -14,7 +14,7 @@ import concurrent.futures, glob, os, re, shutil, struct, subprocess, sys, tomlli
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import actions, alloc, frenzy4u, nso, paths, se4u, title, ui_icons
+import actions, alloc, frenzy4u, nso, paths, se4u, title, ui_icons, xx
 
 MONSTERS = alloc.monsters()        # registry order (allocations.toml): registry indexes, append order
 QUESTS_PER_ENTRY = alloc.QUESTS_PER_ENTRY   # port.h PORT_QUESTS
@@ -1801,6 +1801,9 @@ def main():
         ''.join('GEAR_HOOK(%s)\n' % l.split()[0] for l in open(_GEAR_HOOKS) if l.strip()))
 
     mods = [os.path.join(paths.monster(p), 'module') for p in alloc.packages()]   # once per package
+    xx.use_plt()                                       # MHXX build: GU's offsets in the C code -> MHXX's (xx.h)
+    open(os.path.join(OUT, 'xx.h'), 'w').write(xx.header(
+        sorted(glob.glob(os.path.join(HERE, '*.[ch]'))) + [f for d in mods for f in sorted(glob.glob(os.path.join(d, '*.[ch]')))]))
     incs = ['-I', OUT, '-I', HERE] + [a for d in mods for a in ('-I', d)]
     srcs = [os.path.join(HERE, f) for f in ('crt0.S', 'main.c', 'util.c', 'port.c', 'quest.c', 'items.c', 'gear.c',
                                             'notes.c', 'stage_alias.c', 'bgm.c', 'icons.c', 'save.c',
@@ -1809,7 +1812,7 @@ def main():
                                             'wystone_ui.c', 'wystone_ot.c', 'se4u.c', 'itembox.c', 'equipbox.c',
                                             'apex_tab.c', 'title.c', 'area4u.c', 'area_kinds.c', 'flyin4u.c',
                                             'spots4u.c', 'small_port.c', 'emc4u.c', 'patrol4u.c', 'route4u.c',
-                                            'resultskip.c', 'melody_hud.c')]
+                                            'resultskip.c', 'melody_hud.c', 'xx.c')]
     for d in mods:                                     # every registered monster's code, registry order
         srcs += sorted(glob.glob(os.path.join(d, '*.c')))
     srcs += [os.path.join(OUT, 'port_monsters.c'), os.path.join(OUT, 'tables.S')]

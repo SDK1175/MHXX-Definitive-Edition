@@ -14,6 +14,9 @@ with tempfile.TemporaryDirectory() as out:
     errs = build.alloc.check()
     if errs: sys.exit('allocations.toml:\n  ' + '\n  '.join(errs))
     open(os.path.join(out, 'alloc.h'), 'w').write(build.alloc.header())
+    mods = [os.path.join(build.paths.monster(p), 'module') for p in build.alloc.packages()]
+    srcs = sorted(glob.glob(os.path.join(build.HERE, '*.[ch]'))) + [f for d in mods for f in sorted(glob.glob(os.path.join(d, '*.[ch]')))]
+    open(os.path.join(out, 'xx.h'), 'w').write(build.xx.header(srcs))
     open(os.path.join(out, 'port_monsters.c'), 'w').write(build.monsters_c(stub=True))
     open(os.path.join(out, 'modsave_quests.h'), 'w').write(build.modsave_quests_h(stub=True))
     open(os.path.join(out, 'frenzy_data.h'), 'w').write(build.frenzy4u.header(stub=True))

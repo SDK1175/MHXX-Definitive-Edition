@@ -9,7 +9,9 @@
  * of our code runs. */
 extern uint32_t g_main_base;
 #define MAIN_BASE g_main_base
-#define MAIN(off) (MAIN_BASE + (uint32_t)(off))
+/* MHXX build: off is GU's main offset (as the notes name it); XX (out/xx.h, tools/xx.py) makes it MHXX's */
+#include "xx.h"
+#define MAIN(off) (MAIN_BASE + XX((uint32_t)(off)))
 #define FN(type, off) ((type)MAIN(off))
 #define FIELD(T, p, off) (*(T *)((uint8_t *)(p) + (off)))
 
