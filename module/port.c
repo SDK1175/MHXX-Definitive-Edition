@@ -220,10 +220,15 @@ int port_stage_installed(const struct port_stage *s)
     return s_state[k] == 1;
 }
 
+/* MHXX keeps loose quests in quest/questData/ (MHXX 0x155856f "quest\\questData\\questData_%07d"; GU: loc/quest/
+ * questData/), their text beside them as questData_%07d_<lang>.gmd (0x1546d6e): tools/mhxx_romfs.py puts the release's
+ * files there */
+#define QUESTDATA_DIR "quest/questData/"
+
 static int questdata_present(uint32_t id)
 {
     uint32_t type = 0;
-    char path[64], *p = put(path, "app:/nativeNX/loc/quest/questData/questData_");
+    char path[64], *p = put(path, "app:/nativeNX/" QUESTDATA_DIR "questData_");
     for (uint32_t d = 1000000; d; d /= 10) *p++ = (char)('0' + id / d % 10);
     put(p, ".ext");
     return !fs_entry_type(&type, path) && type == 1;
@@ -259,7 +264,7 @@ int port_quest_present(int m, int k)
     static uint8_t s_present[PORT_N][PORT_QUESTS];   /* 0 not checked, 1 yes, 2 no */
     if (s_present[m][k]) return s_present[m][k] == 1;
     uint32_t id = port_monsters[m].quests[k], type = 0;
-    char path[64], *p = put(path, "app:/nativeNX/loc/quest/questData/questData_");
+    char path[64], *p = put(path, "app:/nativeNX/" QUESTDATA_DIR "questData_");
     for (uint32_t d = 1000000; d; d /= 10) *p++ = (char)('0' + id / d % 10);
     put(p, ".ext");
     uint32_t r = fs_entry_type(&type, path);
