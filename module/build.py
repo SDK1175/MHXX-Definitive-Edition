@@ -14,7 +14,7 @@ import concurrent.futures, glob, os, re, shutil, struct, subprocess, sys, tomlli
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import actions, alloc, frenzy4u, nso, paths, se4u, title, ui_icons, xx
+import actions, alloc, frenzy4u, nso, paths, xx   # (MHXX: se4u, title, ui_icons not built: see main())
 
 MONSTERS = alloc.monsters()        # registry order (allocations.toml): registry indexes, append order
 QUESTS_PER_ENTRY = alloc.QUESTS_PER_ENTRY   # port.h PORT_QUESTS
@@ -58,6 +58,22 @@ MAIN_IMAGE_END = 0x2147000  # text + ro + data + bss
 # main_ref()), hook entries are pc-relative jumps into the entry window (hookwin_asm()), hook returns go through
 # rtld-relocated words. MODULE_BASE / MAIN_BASE stay for the gap and for the logs' symbols.txt.
 MAIN_GAP = MODULE_BASE - MAIN_BASE
+
+
+def mhxx_layout():
+    """MHXX build: main, its build id and the gap to subsdk1 from your own MHXX (dump/xx_main, tools/setup_xx.py).
+    subsdk1 loads after main and MHXX's own subsdk0, as after GU's (GU: 0x2147000 + 0x5ce000 = the gap above)"""
+    global MAIN_IMG, MAIN_BUILD_ID, MAIN_IMAGE_END, MODULE_BASE, MAIN_GAP
+    info = xx.info()
+    MAIN_IMG = os.path.join(os.path.dirname(xx.INFO), 'mem.bin')
+    MAIN_BUILD_ID = info['build_id'].rstrip('0')
+    MAIN_BUILD_ID += '0' * (len(MAIN_BUILD_ID) % 2)   # whole bytes: Atmosphere's name drops trailing zero bytes only
+    MAIN_IMAGE_END = info['image_end']
+    MODULE_BASE = MAIN_BASE + info['image_end'] + info['subsdk0_image']
+    MAIN_GAP = MODULE_BASE - MAIN_BASE
+    xx.check_plt()
+
+
 HOOKWIN_SPAN = 0x40000      # entry granularity: `add pc, pc, #X << 18` reaches tramp - site - 8 = X * 0x40000
 
 
@@ -1565,16 +1581,16 @@ def map_routes(mp):
     assert routes or not ports, (mp, '[port_routes] name [routes] copies: the map has none')
     if not routes: return []
     img = open(MAIN_IMG, 'rb').read()
-    pairs = dict(struct.unpack_from('<II', img, alloc.GU_PAIRS + 8 * i) for i in range(alloc.GU_COUNT))   # id -> index
+    pairs = dict(struct.unpack_from('<II', img, xx.xx(alloc.GU_PAIRS) + 8 * i) for i in range(alloc.GU_COUNT))   # id -> index
     folder, out = toml['folder'], []
     em_id = lambda em: int(em[2:5]) | int(em[6:8]) << 8                 # 'em021_00' -> 0x15
     for em, kinds in sorted(routes.items()):        # 'em021_00' = [kind, ...]
         assert all(k in alloc.ROUTE_FIELDS for k in kinds), (mp, em, kinds)
         index = pairs[em_id(em)]
-        man = struct.unpack_from('<51I', img, struct.unpack_from('<I', img, FILES_TABLE + 4 * index)[0])
+        man = struct.unpack_from('<51I', img, struct.unpack_from('<I', img, xx.xx(FILES_TABLE) + 4 * index)[0])
         for kind in kinds:
             fid = man[alloc.ROUTE_FIELDS[kind]]
-            gtype = struct.unpack_from('<II', img, FILEID_TABLE + 8 * fid)[1]
+            gtype = struct.unpack_from('<II', img, xx.xx(FILEID_TABLE) + 8 * fid)[1]
             h = zlib.crc32(alloc.route_path(em, kind, folder).encode('ascii')) ^ 0xFFFFFFFF
             out.append((fid, h, gtype, -1, 0, '%s %s' % (em, kind)))
     port = {m['em_id']: k for k, m in enumerate(MONSTERS)}
@@ -1773,8 +1789,37 @@ def check_data_pool():
     print('data files: %d of %d bytes' % (used, alloc.DATA_POOL))
 
 
+# MHXX build: hooks left out for now, each with why (printed by main()): GU code MHXX doesn't share (no twin yet:
+# tools/gu2xx.tsv M rows once found), and the Item Box / Equipment Box expansion and the mod's own save files, which
+# are made for GU's save (notes/item-box.md, notes/equip-box.md, notes/mod-save-format.md)
+MHXX_NO_TWIN_YET = {'size_data', 'stage_path', 'apex_tab_rows', 'apex_tab_pick', 'stage_kobj_more', 'stage_kobj_extra',
+                    'frenzy_tally', 'frenzy_subq_init', 'obtained_clear', 'net_new', 'stage_areas_a', 'stage_areas_b',
+                    'stage_areas_c', 'stage_areas_d'}
+MHXX_GU_SAVE = {'item_box_load', 'item_box_new', 'item_box_sort', 'item_box_total', 'equip_box_empty',
+                'equip_box_first_empty', 'alchemy_skip', 'equip_box_boot', 'equip_box_load', 'myset_count',
+                'save_pack', 'save_parse', 'save_parsed', 'save_write', 'save_read',
+                'obtained_set', 'obtained_test'}   # (with obtained_clear: the three together or none)
+
+
+def mhxx_translate():
+    """GU's sites, exits, literals, words and tables -> MHXX's (tools/xx.py); the left-out hooks dropped, said"""
+    global HOOKS, MID_EXIT, LIT_PATCHES, WORD_PATCHES, REG_TABLES, NOTES_TABLES, EQUIP_SIZE_HOOKS, PLUGIN_CHECKED
+    out = [n for n, _ in HOOKS if n in MHXX_NO_TWIN_YET | MHXX_GU_SAVE]
+    print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
+    HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in MHXX_NO_TWIN_YET | MHXX_GU_SAVE]
+    MID_EXIT = {n: xx.xx(v, n + ' exit') for n, v in MID_EXIT.items()}
+    LIT_PATCHES = [(xx.xx(a, s), xx.xx(u, s), s) for a, u, s in LIT_PATCHES]
+    WORD_PATCHES = [(xx.xx(a, 'word patch'), o, n) for a, o, n in WORD_PATCHES]
+    REG_TABLES = [(s, xx.xx(a, s), *r) for s, a, *r in REG_TABLES]
+    NOTES_TABLES = {k: xx.xx(v, k) for k, v in NOTES_TABLES.items()}
+    EQUIP_SIZE_HOOKS = []
+    PLUGIN_CHECKED = {t: n for t, n in ((xx.twin(f), n) for f, n in PLUGIN_CHECKED.items()) if t is not None}
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    mhxx_layout()
+    mhxx_translate()
     img = open(MAIN_IMG, 'rb').read()
     inc = []
     for name, site in HOOKS:
@@ -1785,23 +1830,22 @@ def main():
             sys.exit('hook %s at %x: inside the first 0x%x bytes of %x, checked by a Forge plugin (PLUGIN_CHECKED)'
                      % (name, site, PLUGIN_CHECKED[f], f))
         inc.append(trampoline(img, name, site))
-    open(os.path.join(OUT, 'hooks.inc'), 'w').write('\n'.join(inc) + '\n' + equip_size_asm())
+    open(os.path.join(OUT, 'hooks.inc'), 'w').write('\n'.join(inc) + '\n')   # (MHXX: no equip_size_asm, MHXX_GU_SAVE)
     open(os.path.join(OUT, 'layout.inc'), 'w').write('    .equ MAIN_GAP, 0x%x\n' % MAIN_GAP)
     open(os.path.join(OUT, 'tables.S'), 'w').write(reg_tables_asm(img))
-    errs = alloc.check()
+    errs = alloc.check(gu_main=None)   # (MHXX: no GU main for the reserved small IDs' check)
     if errs: sys.exit('allocations.toml:\n  ' + '\n  '.join(errs))
-    errs = actions.check()   # each port's AI action list (tools/nextact.py), kept with its AI table
-    if errs: sys.exit('actions.toml:\n  ' + '\n  '.join(errs))
+    # (MHXX: actions.check reads GU's RomFS, left out: the action lists are unchanged upstream data)
     check_data_pool()
     open(os.path.join(OUT, 'alloc.h'), 'w').write(alloc.header())
-    open(os.path.join(OUT, 'frenzy_data.h'), 'w', encoding='utf-8').write(frenzy4u.header())   # 4U numbers, gitignored
-    open(os.path.join(OUT, 'modsave_quests.h'), 'w').write(modsave_quests_h())
+    # MHXX: frenzy's 4U numbers need a 4U dump and the mod save's quest list GU's RomFS: empty for now (as ci_compile)
+    open(os.path.join(OUT, 'frenzy_data.h'), 'w', encoding='utf-8').write(frenzy4u.header(stub=True))
+    open(os.path.join(OUT, 'modsave_quests.h'), 'w').write(modsave_quests_h(stub=True))
     open(os.path.join(OUT, 'port_monsters.c'), 'w').write(monsters_c())
     open(os.path.join(OUT, 'gear_hooks.inc'), 'w').write(           # gear.c: one wrapper per table class hook
         ''.join('GEAR_HOOK(%s)\n' % l.split()[0] for l in open(_GEAR_HOOKS) if l.strip()))
 
     mods = [os.path.join(paths.monster(p), 'module') for p in alloc.packages()]   # once per package
-    xx.use_plt()                                       # MHXX build: GU's offsets in the C code -> MHXX's (xx.h)
     open(os.path.join(OUT, 'xx.h'), 'w').write(xx.header(
         sorted(glob.glob(os.path.join(HERE, '*.[ch]'))) + [f for d in mods for f in sorted(glob.glob(os.path.join(d, '*.[ch]')))]))
     incs = ['-I', OUT, '-I', HERE] + [a for d in mods for a in ('-I', d)]
@@ -1879,9 +1923,12 @@ def main():
         if delta > 0x10: sys.exit('literal %x: expected %s (+small), got target %x' % (lit, sym, use + 8 + old))
         new = (MODULE_BASE + syms[sym] - MAIN_BASE + delta - (use + 8)) & 0xFFFFFFFF
         recs += struct.pack('>IH', lit + 0x100, 4) + struct.pack('<I', new)
-    for site, old, new in WORD_PATCHES + item_patches(img) + item_box_patches(img) + equip_box_patches(img):
-        if struct.unpack_from('<I', img, site)[0] != old: sys.exit('word patch %x: unexpected original' % site)
+    bad = []
+    for site, old, new in WORD_PATCHES:   # (MHXX: item_patches, item_box_patches, equip_box_patches left out, MHXX_GU_SAVE)
+        got = struct.unpack_from('<I', img, site)[0]
+        if got != old: bad.append('word patch at MHXX %x: GU %08x, MHXX %08x' % (site, old, got))
         recs += struct.pack('>IH', site + 0x100, 4) + struct.pack('<I', new)
+    if bad: sys.exit('\n'.join(bad))
     p = 0
     while p < len(recs):                               # every patched byte, hooks or not, off the plugins' checks
         off, size = struct.unpack_from('>IH', recs, p); p += 6 + size
@@ -1895,9 +1942,7 @@ def main():
         for k, v in sorted(syms.items(), key=lambda kv: kv[1]):
             f.write('%08x %08x %s\n' % (MODULE_BASE + v, v, k))
     open(os.path.join(OUT, 'defines.txt'), 'w').write(' '.join(EXTRA_DEFINES) + '\n')   # tools/release.py: none
-    ui_icons.build(OUT)                                # the icon atlases (romfs nativeNX/mhgu_de, icons.c)
-    se4u.build(OUT)                                    # 4U's sounds GU lacks (romfs nativeNX/mhgu_de, se4u.c)
-    title.build(OUT)                                   # the title splash (romfs nativeNX/mhgu_de, title.c)
+    # (MHXX: the icon atlases, 4U's sounds and the title splash are built from GU's RomFS and 4U: not built here)
     print('built', len(data), 'bytes; hooks', ', '.join('%s@%x' % h for h in HOOKS))
     for k in ('g_init_magic', 'g_hook_count'):
         if k in syms: print('  %s = 0x%x' % (k, MODULE_BASE + syms[k]))

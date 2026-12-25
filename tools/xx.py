@@ -66,9 +66,11 @@ def _plt():
     return out
 
 
-def use_plt():
-    """add MHXX's PLT stubs for GU_PLT to the hand rows (needs dump/xx_main/info.json)"""
-    HAND.update(_plt())
+def check_plt():
+    """GU_PLT's M rows against your MHXX's imports (dump/xx_main/info.json)"""
+    for gu, x in _plt().items():
+        if HAND.get(gu) != x: raise SystemExit('tools/gu2xx.tsv: GU PLT stub %x is MHXX %x (%s), the M row says %s' % (
+            gu, x, GU_PLT[gu], hex(HAND[gu]) if gu in HAND else 'nothing'))
 
 
 def range_of(gu):

@@ -7552,3 +7552,33 @@ G 1896b78 1896b9c 18b7e50
 G 1896be0 1896c2c 18b7e78
 G 1896c30 191fe54 18b7ed0
 G 1920000 2146778 1942000
+# quest_group's parser (GU 0x39bb30 = MHXX 0x3983ec, shared) calls these: the gap they sit in is 0x9c bytes in both
+# games (between the shared ranges ending GU 0x37a5ec / MHXX 0x376f4c), so each keeps its place in it (S: to confirm
+# with the parser's calls, tools/xx_query.py)
+M 37a5ec 376f4c
+M 37a628 376f88
+M 37a654 376fb4
+M 37a684 376fe4
+# quest resource record (module/quest.c qres_record): a 0x28-byte gap right after GU 0x39b7a8+0xa0 / MHXX 0x398064+0xa0 (S)
+M 39b848 398104
+# GU's PLT stubs the module calls -> MHXX's for the same import (tools/xx.py GU_PLT; checked against your MHXX by
+# module/build.py, from dump/xx_main/info.json)
+M 13efd70 13e45a8
+M 13efde8 13e4620
+M 13efdf4 13e462c
+M 13f02e0 13e4b18
+M 13f0424 13e4c5c
+M 13f043c 13e4c74
+M 13f0448 13e4c80
+M 13f0454 13e4c8c
+M 13f0460 13e4c98
+M 13f046c 13e4ca4
+M 13f049c 13e4cd4
+M 13f04a8 13e4ce0
+M 13f04b4 13e4cec
+M 13f0508 13e4d40
+M 13f0514 13e4d4c
+M 13f0520 13e4d58
+M 13f0574 13e4dac
+M 13f05a4 13e4ddc
+M 13f0db4 13e55e0
