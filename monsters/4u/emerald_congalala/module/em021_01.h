@@ -8,7 +8,7 @@
 #define EC_WORK      0xcac0     /* the class's work record pointer (4U's twin: fields +0x01 / +0x19 / +0x1a, C) */
 #define EC_ACTREC    0x1428     /* the action record pointer; its +0x1a1 = the action's step byte (C: dd7f9c) */
 #define EC_STEP      0x1a1
-#define EC_SHELL00_FILE 0x10e89u  /* his copy of family 161's def (tools/shots_em021_01.py FID, asserted there) */
+#define EC_SHELL00_FILE PORT_FID(0x10e89u)  /* his copy of family 161's def (tools/shots_em021_01.py FID, asserted there) */
 
 static inline int ec_ours(const void *self)
 {

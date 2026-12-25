@@ -25,13 +25,13 @@ enum { R0, R1, R2, R3, R4, R5, R12, LR };
 
 #define IS_BT(p)      ((p) && FIELD(uint16_t, (p), EN_ID) == BERSERK_TETSUCABRA_EM_ID)
 #define GU_ROCK_ID    0x11au         /* GU's shell00 of the Tetsucabra (0xf5ae60) */
-#define FID_BT_ROCK   0x10ed8u       /* tools/build_berserk_arc.py ROCK_FID (asserted there) */
+#define FID_BT_ROCK   PORT_FID(0x10ed8u)       /* tools/build_berserk_arc.py ROCK_FID (asserted there) */
 
 /* from 0.3.6 also its mud ball's splash (GU's child shell 0x11b, posted by the ball 0x11c and by its landings): its copy has
  * 4U's splash radius 300 (GU 250) in hit group 2, the splash's; the landings' groups and every look are GU's
  * (tools/build_berserk_arc.py SPLASH, asserted) */
 #define GU_SPLASH_ID  0x11bu
-#define FID_BT_SPLASH 0x10edau       /* tools/build_berserk_arc.py SPLASH_FID (asserted there) */
+#define FID_BT_SPLASH PORT_FID(0x10edau)       /* tools/build_berserk_arc.py SPLASH_FID (asserted there) */
 static uint32_t bt_fid(uint32_t id) { return id == GU_ROCK_ID ? FID_BT_ROCK : id == GU_SPLASH_ID ? FID_BT_SPLASH : 0; }
 static int bt_any(uint32_t id) { return id == GU_ROCK_ID || id == GU_SPLASH_ID; }
 const struct shellswap em066_01_shellswap = { BERSERK_TETSUCABRA_EM_ID, "bt", bt_fid, bt_any };

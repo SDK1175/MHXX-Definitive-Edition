@@ -65,7 +65,7 @@
 #include "ems049.h"
 
 /* the family's def (tools/shots_delex.py SHELL_FILE_ID; the arc builder asserts both) and GU's row of its donor */
-#define DLX_SHELL_FILE 0x1105du
+#define DLX_SHELL_FILE PORT_FID(0x1105du)
 #define DLX_SHELL_ROW  175u
 static const struct shell_family dlx_shells = {DLX_SHELL_FILE, DLX_SHELL_ROW, "delex"};
 enum { DLX_HDS_SPIT = 0 };     /* shots_delex.py SHELL_HDS: uShell001 record 78 */

@@ -21,7 +21,7 @@
 #define EM089_F_PHASE2  (SIZE_uFestaEnemy + 0x25)   /* = em089_act.c F_SHAKE [4U work+0xca] */
 /* the arc entry sound\bgm\battle\bgm_em089 (rSoundStreamRequest, tools/snd_bgm.py build_em089_stqr): file ID from
  * build_em089_arc.py (asserted there; IDs only ever grow), served by module/port.c from the data file */
-#define EM089_FILE_BGM_STQR 0x10725u
+#define EM089_FILE_BGM_STQR PORT_FID(0x10725u)
 
 int gog_quest_index(void);     /* stage.c: 1 / 2 = our quests 11491 / 11492, 0 = other */
 

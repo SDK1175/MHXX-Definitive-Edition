@@ -14,7 +14,7 @@
 /* The family shell\em\em092_00_shell00\em092_00_00 (build_em092_arc.py shell_family: Kushala's family 00 copied as
  * Dalamadur's, HDS / HTS from the 4U inline records below). Def file ID = em092_00's manifest extra 'shell00' (the
  * build asserts it equals this); row id param+4 = 175 as Kushala's / Gogmazios' / Dalamadur's family. */
-#define DAH_SHELL_FILE 0x10f3bu
+#define DAH_SHELL_FILE PORT_FID(0x10f3bu)
 #define DAH_SHELL_ROW  175u
 extern const struct shell_family dah_shells;     /* em092_shell.c, log prefix "dahport" */
 

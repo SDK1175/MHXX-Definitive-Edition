@@ -73,12 +73,12 @@ enum { R0, R1, R2, R3, R4, R5, R12, LR };
 
 /* the shell family shell\em\em003_01_shell01\em003_01_01 (tools/shots_em003_01.py shell_family; the arc builder asserts
  * its file ID: the extra 'shell01'); row 102 = GU's em003_00_shell01, param class EmBase01 (DTI 0x188cb88) */
-#define RK_SHELL_FILE 0x10d4cu
+#define RK_SHELL_FILE PORT_FID(0x10d4cu)
 #define RK_SHELL_ROW  102u
 static const struct shell_family rk_shells = {RK_SHELL_FILE, RK_SHELL_ROW, "rkport"};
 /* his copy of GU family 101 shell\em\em003_01_shell00\em003_01_00 (shots_em003_01.py fam00; the builder asserts the
  * file ID: the extra 'shell00', the row and his kinds: RK_K<4U kind> = the copy's kind) */
-#define RK_SHELL00_FILE 0x10d4du
+#define RK_SHELL00_FILE PORT_FID(0x10d4du)
 #define RK_FAM00_ID     101u       /* GU shell id (row 101, cSetupParamEmBase00): uEm003_00 this+0xcac4 */
 #define RK_K18          0u         /* 7/65's shot (GU's kind 0 = 4U 17) */
 #define RK_K106         1u         /* 7/86's shot (GU's kind 1 = 4U 43; kind 1 posts 43's ground child, d247d8) */

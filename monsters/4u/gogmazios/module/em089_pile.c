@@ -325,7 +325,7 @@ typedef void (*shell_mgr_add_t)(void *mgr, void *shell);
 #define SH_DT            28
 #define SH_ATK0_SCALE    0x13bc
 #ifndef EM089_SHELL_FILE
-#define EM089_SHELL_FILE 0x1071du
+#define EM089_SHELL_FILE PORT_FID(0x1071du)
 #endif
 #define EM089_SHELL_ID   175u
 #define HDS_PILE         25u      /* uShell022 kind 10 record (tools/build_em089_arc.py S022_PILE) */

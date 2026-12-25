@@ -54,7 +54,7 @@ typedef void (*mtxQuat_t)(float *quat, const float *m16);
 /* ---- the 27 walk files (manifest "extra" walk_b002_0 .. walk_b144_0 in file-ID order) ---- */
 #define WALK_N     27
 #define WALK_SETS  17
-#define WALK_FILE(i) (DAHREN_MOHRAN_FILE_ID_FIRST + 0x20u + (uint32_t)(i))   /* 0x10f20.. */
+#define WALK_FILE(i) PORT_FID(DAHREN_MOHRAN_FILE_ID_FIRST + 0x20u + (uint32_t)(i))   /* 0x10f20.. */
 static const uint8_t k_joint[WALK_N] = {2, 4, 4, 4, 14, 14, 15, 15, 16, 18, 18, 19, 19, 20, 21, 100, 100, 100, 100,
                                         100, 101, 101, 140, 141, 142, 143, 144};
 /* 4U set -> files (bit i = file i), from the manifest "walk_sets" (4U emd word 10 order, C) */

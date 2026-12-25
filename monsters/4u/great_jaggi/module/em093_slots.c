@@ -220,7 +220,7 @@ int gj_cond2(void *self)
 
 /* ---- his battle theme (4U bgm_mid01, sequence GREAT_JAGGI_BGM_ID0, tools/bgm_em093.py; 4U's selector 0x30e16c gives
  * em 15 request 23 on every stage but 7 / 11 / 12, none of his quests', C there). One theme: no second phase. */
-#define GJ_FILE_BGM_STQR 0x1119fu   /* build_em093_arc.py extra 'bgm_stqr' (tools/em093_00_manifest.json) */
+#define GJ_FILE_BGM_STQR PORT_FID(0x1119fu)   /* build_em093_arc.py extra 'bgm_stqr' (tools/em093_00_manifest.json) */
 static int gj_quest(void) { return port_running_quest(0) == GREAT_JAGGI_PORT; }
 static int gj_phase2(void *unit) { (void)unit; return 0; }
 static const struct port_bgm k_bgm = {

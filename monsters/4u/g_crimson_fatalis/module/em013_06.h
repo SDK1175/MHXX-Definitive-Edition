@@ -14,7 +14,7 @@
 #include "alloc.h"
 #include "em013_06_shell.h"
 
-#define GCF_BGM_STQR 0x10a90u      /* our STQR = the arc's extra 'bgm_stqr' (build_em013_06_arc.py asserts it) */
+#define GCF_BGM_STQR PORT_FID(0x10a90u)      /* our STQR = the arc's extra 'bgm_stqr' (build_em013_06_arc.py asserts it) */
 
 #define GCF_REC(self)    FIELD(uint8_t *, self, EN_RECORD)
 #define GCF_EN_WORK      0xcac0    /* uEm013_00 work block pointer: +0x36 the rage glow state (0 calm, 3 enraged) */

@@ -12,6 +12,12 @@ extern uint32_t g_main_base;
 /* MHXX build: off is GU's main offset (as the notes name it); XX (out/xx.h, tools/xx.py) makes it MHXX's */
 #include "xx.h"
 #define MAIN(off) (MAIN_BASE + XX((uint32_t)(off)))
+/* MHXX build: MHXX's own file IDs go up to 0x165fd (MHXX 0x150b64: id - 1 <= 0x165fc; GU's up to 0x106d0), past the
+ * mod's pool (allocations.toml file_ids 0x10700..0x13fff): a port's file ID id is PORT_FID(id) in the game, 0x6000 on
+ * (0x16700..0x19fff). Without it the stage loaders' requests for MHXX's own 0x10984.. came back as a port's files:
+ * the hunter stood on another area's ground (MHXX Recomp, 2026-12-25). */
+#define PORT_FILE_SHIFT 0x6000u
+#define PORT_FID(id) ((uint32_t)(id) + PORT_FILE_SHIFT)
 #define FN(type, off) ((type)MAIN(off))
 #define FIELD(T, p, off) (*(T *)((uint8_t *)(p) + (off)))
 

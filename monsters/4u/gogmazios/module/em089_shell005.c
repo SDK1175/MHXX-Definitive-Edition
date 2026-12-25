@@ -59,7 +59,7 @@ typedef float (*size_factor_t)(void *self);
 #define REC_GROUND_Y     0x5b4    /* ground height under the monster [4U W+0x624] (C: 0xbc8b0 vs 0x9167ec) */
 
 #ifndef EM089_SHELL_FILE
-#define EM089_SHELL_FILE 0x1071du
+#define EM089_SHELL_FILE PORT_FID(0x1071du)
 #endif
 #define EM089_SHELL_ID   175u
 #define HDS_QUAKE        20u      /* uShell005 record 1 */

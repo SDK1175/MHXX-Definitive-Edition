@@ -55,7 +55,7 @@ enum { SLOT_DEL = 1, SLOT_DTI = 5, SLOT_MOVE = 9, SLOT_KILL = 16, SLOT_SETUP = 7
 
 /* our family shell\em\em057_01_shell01\em057_01_01: def file ID and HDS order (build_em057_01_arc.py
  * SHELL_FILE_ID / SHELL_HDS_NAMES, both asserted there) */
-#define SZ_SHELL_FILE  0x108dbu
+#define SZ_SHELL_FILE  PORT_FID(0x108dbu)
 enum { SZ_HDS_PILLAR = 0, SZ_HDS_BLAST135 = 1, SZ_HDS_BLAST236 = 2, SZ_HDS_ORB = 3 };
 /* PEL u list-2 records of our code posts (build_em057_01_arc.py SHELL_FX) */
 #define SZ_EFX_BLAST   3222u    /* em049_022, k -1, placed once */

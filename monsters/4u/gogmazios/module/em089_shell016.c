@@ -89,7 +89,7 @@ typedef uint32_t (*player_area_t)(void);
 #define REC_MOT_SPEED    0x398    /* owner motion speed multiplier (setMotionSpeed) */
 
 #ifndef EM089_SHELL_FILE
-#define EM089_SHELL_FILE 0x1071du /* shell\em\em089_00_shell00 (HDS entries 4..9 / HTS groups 1..3 = uShell016) */
+#define EM089_SHELL_FILE PORT_FID(0x1071du) /* shell\em\em089_00_shell00 (HDS entries 4..9 / HTS groups 1..3 = uShell016) */
 #endif
 #define EM089_SHELL_ID   175u
 

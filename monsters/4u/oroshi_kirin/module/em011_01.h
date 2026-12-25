@@ -22,7 +22,7 @@
 
 /* its shells' family shell\em\em011_01_shell01\em011_01_01 (the arc's extra 'shell01'); row 126 = GU em011_00_shell01,
  * param class EmBase01 (DTI 0x188cb88, the core request's) */
-#define OK_SHELL_FILE 0x1108au
+#define OK_SHELL_FILE PORT_FID(0x1108au)
 #define OK_SHELL_ROW  126u
 extern const struct shell_family ok_shells;     /* em011_01_shell.c, log prefix "okport" */
 

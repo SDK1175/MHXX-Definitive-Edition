@@ -81,7 +81,7 @@ typedef uint32_t (*map_segment_t)(void *mgr, const float *from, const float *to,
 #define SH_ATK0_F14      0x13bc   /* attack slot 0 + 0x14 (float; EmBase01 passes it in s0 to slot 80) */
 
 #ifndef EM089_SHELL_FILE
-#define EM089_SHELL_FILE 0x1071du /* em089's own family shell\em\em089_00_shell00 (EM089_FILE_SHELL00) */
+#define EM089_SHELL_FILE PORT_FID(0x1071du) /* em089's own family shell\em\em089_00_shell00 (EM089_FILE_SHELL00) */
 #endif
 #define EM089_SHELL_ID   175u     /* that family's row id (param+4, read by base code through 0x4a1b38) */
 

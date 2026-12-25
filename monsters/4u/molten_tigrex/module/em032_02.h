@@ -14,7 +14,7 @@
 /* his shell's family shell\em\em032_02_shell01\em032_02_01 (the arc's extra 'shell01'); row 190 = GU em032_00_shell01,
  * param class EmBase01 (DTI 0x188cb88, the core request's). MT_SHELL_FILE = the file ID build_em032_02_arc.py gives the
  * extra 'shell01' (its check_header call asserts it: keep in step) */
-#define MT_SHELL_FILE 0x1110fu
+#define MT_SHELL_FILE PORT_FID(0x1110fu)
 #define MT_SHELL_ROW  190u
 extern const struct shell_family mt_shells;     /* em032_02_shell.c */
 
@@ -27,7 +27,7 @@ enum {
 /* his rock family shell\em\em032_02_shell00\em032_02_00 (the arc's extra 'shell00'): GU em032_00_shell00 (row 189 =
  * [this+0xcac8] for variants != 4, param class cSetupParamEmBase00) + kind 18 = his 4U uShell001 kind 19
  * (shells_em032_02.rock_family; check_header asserts these three) */
-#define MT_ROCK_FILE 0x11110u
+#define MT_ROCK_FILE PORT_FID(0x11110u)
 #define MT_ROCK_ROW  189u
 #define MT_ROCK_KIND 18u
 /* 4U 0x663c58(mgr, this, 137, &pos, &angles, area, group): his 7/58 burst (uShell003 137, em032_02_shell.c) */

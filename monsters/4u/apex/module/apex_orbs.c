@@ -60,7 +60,7 @@
 #include "em057_01.h"
 
 #define AZ_FAM01_ID     247u        /* GU shell table row em057_00_shell01 (this+0xcafc, variant 0) */
-#define AZ_SHELL01_FILE 0x10b4du    /* his em057_03_shell01 def (the arc builder's EXTRA, after the fields' IDs) */
+#define AZ_SHELL01_FILE PORT_FID(0x10b4du)    /* his em057_03_shell01 def (the arc builder's EXTRA, after the fields' IDs) */
 #define AZ_HDS_ORB      3u          /* HDS entry of 4U uShell044 records 5..9 */
 #define AZ_HDS_BURST    4u          /* HDS entry of 4U uShell003 record 207 */
 #define AZ_EFX_ORB      3300u       /* + k: em114_000 element k, on the shell (4U (84, 26) mask 1 << k) */

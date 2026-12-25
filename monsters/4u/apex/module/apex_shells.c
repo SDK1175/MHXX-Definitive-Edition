@@ -25,9 +25,9 @@
 #include "shellswap.h"
 
 #define AD_FAM04_ID     213u        /* GU shell table row em043_00_shell04 (setup 0xe75948, variant 0) */
-#define AD_SHELL04_FILE 0x10b0au    /* his em043_03_shell04 def (the arc builder's EXTRA, after the fields' IDs) */
+#define AD_SHELL04_FILE PORT_FID(0x10b0au)    /* his em043_03_shell04 def (the arc builder's EXTRA, after the fields' IDs) */
 #define AD_FAM01_ID     212u        /* GU shell table row em043_00_shell01 ([this+0xcac8] for variant 0) */
-#define AD_SHELL01_FILE 0x10b0bu    /* his em043_03_shell01 def */
+#define AD_SHELL01_FILE PORT_FID(0x10b0bu)    /* his em043_03_shell01 def */
 #define AD_KIND_MOUTH   5u          /* his family-01 kind of 4U uShell003 241 */
 #define AD_HDS_LINE     5u          /* his family-01 HDS entry of 4U uShell003 200 */
 
@@ -166,7 +166,7 @@ int apex_breath_line_c(uint32_t *regs)
  * em023 skeleton = 4U em019's, C), offset fitted to GU's smaller rock (S); his base 1/57 keeps GU's family. Multiplayer: every machine
  * runs slot 129 at its action start and posts its own rock, as GU's 1/57 (the swap is local, one request). */
 #define AR_FAM22_ID     170u        /* GU shell table row em023_00_shell22 (0xde55f0, variant 0) */
-#define AR_SHELL22_FILE 0x10ad1u    /* his em023_03_shell22 def (the arc builder's EXTRA_LATE, after bodydata) */
+#define AR_SHELL22_FILE PORT_FID(0x10ad1u)    /* his em023_03_shell22 def (the arc builder's EXTRA_LATE, after bodydata) */
 #define GU_VOLCANO      8u
 
 static uint32_t ar_fid(uint32_t id) { return id == AR_FAM22_ID ? AR_SHELL22_FILE : 0; }

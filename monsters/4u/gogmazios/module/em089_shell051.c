@@ -84,7 +84,7 @@ typedef int (*enemy_drop_t)(void *enemy, const float *pos, uint32_t chance, uint
 #define REC_MOT_SPEED    0x398
 
 #ifndef EM089_SHELL_FILE
-#define EM089_SHELL_FILE 0x1071du
+#define EM089_SHELL_FILE PORT_FID(0x1071du)
 #endif
 #define EM089_SHELL_ID   175u
 

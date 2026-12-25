@@ -6,7 +6,7 @@
 #include "game.h"
 
 #define BT_IS(p)       ((p) && FIELD(uint16_t, (p), EN_ID) == BERSERK_TETSUCABRA_EM_ID)
-#define BT_SHELL_FID   0x10ed9u   /* its shell family em066_01_shell16 (tools/build_berserk_arc.py BLAST_FID, asserted) */
+#define BT_SHELL_FID   PORT_FID(0x10ed9u)   /* its shell family em066_01_shell16 (tools/build_berserk_arc.py BLAST_FID, asserted) */
 /* the family's HDS entries (= HTS groups), tools/build_berserk_arc.py BLAST_ENTRIES in this order */
 enum {
     BT_HDS_003_196, BT_HDS_003_197, BT_HDS_003_198,         /* 4U uShell003 records 196 / 197 / 198 */

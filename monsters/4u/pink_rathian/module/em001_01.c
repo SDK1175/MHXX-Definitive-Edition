@@ -197,7 +197,7 @@ int em001_01_cond2_c(uint32_t *regs)
  * PR_SHELL01_FILE (tools/build_em001_01_arc.py asserts it and the row). Log: "mhgu-de: shell swap pr". */
 #include "shellswap.h"
 #define PR_FAM01_ID     90u         /* GU shell table row em001_00_shell01 (slot 86 d0cad0.., variant 0 of em 1) */
-#define PR_SHELL01_FILE 0x10dd4u    /* her em001_01_shell01 def (the arc builder's EXTRA_ORDER 'shell01') */
+#define PR_SHELL01_FILE PORT_FID(0x10dd4u)    /* her em001_01_shell01 def (the arc builder's EXTRA_ORDER 'shell01') */
 
 static uint32_t pr_fid(uint32_t id) { return id == PR_FAM01_ID ? PR_SHELL01_FILE : 0; }
 static int pr_any(uint32_t id) { return id == PR_FAM01_ID; }

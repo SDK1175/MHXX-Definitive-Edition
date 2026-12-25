@@ -18,7 +18,7 @@
 int dala_arena_broken(uint32_t mid);   /* dala_stage.c: 4U 0x6c3b94(stage, area 1, mId) */
 
 /* build_dalamadur_arc.py EXTRA_ORDER[0] = 'bgm_stqr' (tools/em090_00_manifest.json "bgm_stqr"; IDs only ever grow) */
-#define DALA_FILE_BGM_STQR 0x107a0u
+#define DALA_FILE_BGM_STQR PORT_FID(0x107a0u)
 
 static int dala_quest(void)
 {

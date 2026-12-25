@@ -50,12 +50,12 @@ enum { R0, R1, R2, R3, R4, R5, R12, LR };
 #define IS_PG(p)   ((p) && FIELD(uint16_t, (p), EN_ID) == PURPLE_GYPCEROS_EM_ID)
 
 /* ---- 1. the swap: his family copies by GU shell id (tools/shots_em009_01.py FAMILIES; the build asserts the IDs) */
-#define FID_00  0x10d8au    /* 118 em009_00_shell00: the spit (4U uShell001) */
-#define FID_01  0x10d8bu    /* 119 em009_00_shell01: kind 0 the residue (uShell003), 1..4 the flash */
-#define FID_13  0x10d8cu    /* 120 em009_00_shell13: 7/23's shot (uShell012) */
-#define FID_44  0x10d8du    /* 121 em009_00_shell44: the gas cloud (uShell037 kinds 1 / 3) */
-#define FID_52  0x10d8eu    /* 122 em009_00_shell52: the G-rank cloud (kind 5) */
-#define FID_53  0x10d8fu    /* 123 em009_00_shell53: the cloud it leaves (kind 7) */
+#define FID_00  PORT_FID(0x10d8au)    /* 118 em009_00_shell00: the spit (4U uShell001) */
+#define FID_01  PORT_FID(0x10d8bu)    /* 119 em009_00_shell01: kind 0 the residue (uShell003), 1..4 the flash */
+#define FID_13  PORT_FID(0x10d8cu)    /* 120 em009_00_shell13: 7/23's shot (uShell012) */
+#define FID_44  PORT_FID(0x10d8du)    /* 121 em009_00_shell44: the gas cloud (uShell037 kinds 1 / 3) */
+#define FID_52  PORT_FID(0x10d8eu)    /* 122 em009_00_shell52: the G-rank cloud (kind 5) */
+#define FID_53  PORT_FID(0x10d8fu)    /* 123 em009_00_shell53: the cloud it leaves (kind 7) */
 
 static uint32_t pg_fid(uint32_t id)
 {

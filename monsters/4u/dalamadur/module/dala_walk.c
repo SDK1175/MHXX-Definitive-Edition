@@ -64,9 +64,9 @@ typedef void (*mtxQuat_t)(float *quat, const float *m16);
 /* walk SBC file IDs (monsters/4u/dalamadur/tools/em090_00 / em091_00 manifests, extras walk_bNNN; Shah's arcs carry the
  * same files); joints = 4U joint IDs = our model's */
 #define WALK_MAX 5
-static const uint32_t k_head_ids[5] = {0x107a1, 0x107a2, 0x107a3, 0x107a4, 0x107a5};
+static const uint32_t k_head_ids[5] = {PORT_FID(0x107a1), PORT_FID(0x107a2), PORT_FID(0x107a3), PORT_FID(0x107a4), PORT_FID(0x107a5)};
 static const uint8_t k_head_joints[5] = {1, 2, 3, 4, 5};
-static const uint32_t k_tail_ids[3] = {0x10888, 0x10889, 0x1088a};
+static const uint32_t k_tail_ids[3] = {PORT_FID(0x10888), PORT_FID(0x10889), PORT_FID(0x1088a)};
 static const uint8_t k_tail_joints[3] = {140, 141, 142};
 
 static void *s_obj[2];        /* this machine's live halves with walk pieces: [0] head, [1] tail */

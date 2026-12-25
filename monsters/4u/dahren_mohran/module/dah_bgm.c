@@ -15,7 +15,7 @@
 #include "em092.h"
 
 /* build_em092_arc.py extras: 'bgm_stqr' = 0x10f1f (tools/em092_00_manifest.json; IDs only ever grow) */
-#define DAH_FILE_BGM_STQR 0x10f1fu
+#define DAH_FILE_BGM_STQR PORT_FID(0x10f1fu)
 #define playerArea FN(uint32_t (*)(void), 0x4971c)
 
 static uint8_t s_eiyu;

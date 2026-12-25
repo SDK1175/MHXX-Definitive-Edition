@@ -54,10 +54,10 @@ static void note(const char *fmt, uint32_t a, uint32_t b)
 static uint32_t ak_fid(uint32_t id)
 {
     switch (id) {
-    case 0x116: return 0x10fd0u;    /* em065_01_shell00: the 7/72 / 7/73 ball (4U uShell012 32, record 27) */
-    case 0x117: return 0x10fd1u;    /* em065_01_shell01: kind 1 the splash (uShell003 154), 2 / 3 the hit (155) */
-    case 0x118: return 0x10fd2u;    /* em065_01_shell13: the ball (uShell012 31, record 26) */
-    case 0x119: return 0x10fd3u;    /* em065_01_shell23: the ball (uShell012 31, record 26) */
+    case 0x116: return PORT_FID(0x10fd0u);    /* em065_01_shell00: the 7/72 / 7/73 ball (4U uShell012 32, record 27) */
+    case 0x117: return PORT_FID(0x10fd1u);    /* em065_01_shell01: kind 1 the splash (uShell003 154), 2 / 3 the hit (155) */
+    case 0x118: return PORT_FID(0x10fd2u);    /* em065_01_shell13: the ball (uShell012 31, record 26) */
+    case 0x119: return PORT_FID(0x10fd3u);    /* em065_01_shell23: the ball (uShell012 31, record 26) */
     default: return 0;
     }
 }

@@ -44,11 +44,11 @@ enum { R0, R1, R2, R3, R4, R5, R12, LR };
 #define IS_DSQ(p)  ((p) && FIELD(uint16_t, (p), EN_ID) == DESERT_SELTAS_QUEEN_EM_ID)
 
 /* our family copies (tools/shots_seltas.py FAMILIES; the build asserts these file IDs) */
-#define FID_DS_37   0x10a1cu   /* GU shell 0x13b, em076_00_shell37 */
-#define FID_DS_00   0x10a1du   /* GU shell 0x139, em076_00_shell00 */
-#define FID_DS_01   0x10a1eu   /* GU shell 0x13a, em076_00_shell01: the volley's ground splash (0.1.8) */
-#define FID_DSQ_00  0x10a59u   /* GU shell 0x127, em069_00_shell00 */
-#define FID_DSQ_01  0x10a5au   /* GU shell 0x128, em069_00_shell01: her shots' ground splash (0.1.10) */
+#define FID_DS_37   PORT_FID(0x10a1cu)   /* GU shell 0x13b, em076_00_shell37 */
+#define FID_DS_00   PORT_FID(0x10a1du)   /* GU shell 0x139, em076_00_shell00 */
+#define FID_DS_01   PORT_FID(0x10a1eu)   /* GU shell 0x13a, em076_00_shell01: the volley's ground splash (0.1.8) */
+#define FID_DSQ_00  PORT_FID(0x10a59u)   /* GU shell 0x127, em069_00_shell00 */
+#define FID_DSQ_01  PORT_FID(0x10a5au)   /* GU shell 0x128, em069_00_shell01: her shots' ground splash (0.1.10) */
 
 typedef void *(*shell_owner_t)(void *shell);
 #define shellOwner FN(shell_owner_t, 0x4a1b6c)   /* the unit that posted a shell (GU's own getter; 0 = none) */

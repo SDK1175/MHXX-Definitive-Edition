@@ -146,7 +146,12 @@ static int load(int m)
     const uint8_t *fs = m < PORT_N ? section_of(s_data[m], "FILE", 0, &fsz) : 0;
     if (fs && fsz >= 8 + 51 * 4) {
 #ifndef NATIVE_DONOR
-        for (int k = 0; k < 51; k++) port_manifests[m][k] = PORT_U32(fs, 8 + 4 * k);
+        /* MHXX build: a port's own file ID is PORT_FID's; any other is GU's numbering of the donor's file: MHXX's
+         * number for it is the donor's MHXX manifest's, already here (module_init) */
+        for (int k = 0; k < 51; k++) {
+            uint32_t id = PORT_U32(fs, 8 + 4 * k);
+            if (id >= PORT_FILE_ID_MIN) port_manifests[m][k] = PORT_FID(id);
+        }
 #endif
     }
     return 1;
@@ -466,13 +471,13 @@ static int route_c(uint32_t *regs)
  * takes one; below it, a map's routes. */
 int file_id_c(uint32_t *regs)
 {
-    if (regs[R1] < PORT_FILE_ID_MIN) return route_c(regs);
+    if (regs[R1] < PORT_FID(PORT_FILE_ID_MIN)) return route_c(regs);   /* (MHXX's own, game.h PORT_FID) */
     if (route_c(regs)) return 1;                              /* a map's port route: the map's copy */
     for (int m = 0; m < PORT_N; m++) {
         uint32_t size;
         const uint8_t *fs = port_section(m, "FILE", 0, &size);
         if (!fs) continue;
-        uint32_t k = regs[R1] - PORT_U32(fs, 0), n = PORT_U32(fs, 4);
+        uint32_t k = regs[R1] - PORT_FID(PORT_U32(fs, 0)), n = PORT_U32(fs, 4);
         if (k >= n || 212 + 8 * n > size) continue;
         uint32_t hash = PORT_U32(fs, 212 + 8 * k), type = PORT_U32(fs, 216 + 8 * k);
         void *mgr = *(void **)MAIN(0x2126a64);                /* behind GOT 0x1839450 */

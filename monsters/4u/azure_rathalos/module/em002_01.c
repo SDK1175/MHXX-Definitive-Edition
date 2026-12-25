@@ -26,8 +26,8 @@
 
 #define AR_FAM00_ID     87u         /* GU shell table row em002_00_shell00 (slot 86 d0cb0c, variant 0 of em 2) */
 #define AR_FAM01_ID     93u         /* em002_00_shell01 */
-#define AR_SHELL00_FILE 0x10e0cu    /* his em002_01_shell00 def (the arc builder's EXTRA_ORDER 'shell00') */
-#define AR_SHELL01_FILE 0x10e0du    /* his em002_01_shell01 def ('shell01') */
+#define AR_SHELL00_FILE PORT_FID(0x10e0cu)    /* his em002_01_shell00 def (the arc builder's EXTRA_ORDER 'shell00') */
+#define AR_SHELL01_FILE PORT_FID(0x10e0du)    /* his em002_01_shell01 def ('shell01') */
 
 static uint32_t ar_fid(uint32_t id)
 {

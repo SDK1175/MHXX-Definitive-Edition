@@ -23,7 +23,7 @@
 /* Dalamadur's shell family shell\em\em090_00_shell00\em090_00_00 (build_dalamadur_arc.py shell_family: a copy of
  * Kushala's family 00 with HDS / HTS from the 4U inline records). Def file ID = em090_00's extra 'shell00' (the
  * build asserts it); row id param+4 = 175 as Kushala's and Gogmazios' family. */
-#define DALA_SHELL_FILE 0x107a6u
+#define DALA_SHELL_FILE PORT_FID(0x107a6u)
 #define DALA_SHELL_ID   175u
 extern const struct shell_family dala_shells;       /* dala_shell.c: the family above, log prefix "dalaport" */
 #define DALA_SH_FIELDS  SHELL_FIELDS
