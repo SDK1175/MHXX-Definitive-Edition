@@ -1817,9 +1817,11 @@ def same_branch(gu_site, gu_word, site, word):
 def mhxx_translate():
     """GU's sites, exits, literals, words and tables -> MHXX's (tools/xx.py); the left-out hooks dropped, said"""
     global HOOKS, MID_EXIT, LIT_PATCHES, WORD_PATCHES, WORD_PATCHES_GU, REG_TABLES, NOTES_TABLES, EQUIP_SIZE_HOOKS, PLUGIN_CHECKED
-    out = [n for n, _ in HOOKS if n in MHXX_NO_TWIN_YET | MHXX_GU_SAVE]
+    # (test: MHXX_SKIP_HOOKS="name ..." leaves those out too, to find a hook that breaks MHXX; off when unset)
+    skip = MHXX_NO_TWIN_YET | MHXX_GU_SAVE | set(os.environ.get('MHXX_SKIP_HOOKS', '').split())
+    out = [n for n, _ in HOOKS if n in skip]
     print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
-    HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in MHXX_NO_TWIN_YET | MHXX_GU_SAVE]
+    HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in skip]
     MID_EXIT = {n: xx.xx(v, n + ' exit') for n, v in MID_EXIT.items()}
     LIT_PATCHES = [(xx.xx(a, s), xx.xx(u, s), s) for a, u, s in LIT_PATCHES]
     WORD_PATCHES_GU = [a for a, _, _ in WORD_PATCHES]
