@@ -5,6 +5,7 @@
   python3 tools/xx_query.py words LO HI     the words at [LO, HI) (at most 0x100 bytes), for a disassembler
   python3 tools/xx_query.py strings TEXT    main's ASCII strings holding TEXT (at most 40), with their offsets
   python3 tools/xx_query.py table AT STRIDE the number of STRIDE-byte records from AT up to the first all-zero one
+  python3 tools/xx_query.py value V         the movw / movt pairs and literal words of main's code making V (at most 40)
 """
 import os, struct, sys
 
@@ -45,6 +46,21 @@ def main():
         at, stride, n = int(sys.argv[2], 16), int(sys.argv[3], 16), 0
         while at + stride <= len(m) and any(m[at:at + stride]): at, n = at + stride, n + 1
         print('%d (0x%x) records, the first zero one at %x' % (n, n, at))
+    elif sys.argv[1:2] == ['value'] and len(sys.argv) == 3:
+        v, k = int(sys.argv[2], 16), 0
+        imm16 = lambda w: (w >> 4) & 0xF000 | w & 0xFFF
+        for a in range(0, min(len(m), 0x13f0000) - 4, 4):
+            w = struct.unpack_from('<I', m, a)[0]
+            hit = w == v
+            if (w & 0x0FF00000) == 0x03000000 and imm16(w) == v & 0xFFFF:      # movw rd, #lo
+                if v >> 16 == 0: hit = True
+                else:
+                    for b in range(a + 4, a + 0x20, 4):                     # its movt rd, #hi a few words on
+                        u = struct.unpack_from('<I', m, b)[0]
+                        if (u & 0x0FF0F000) == (0x03400000 | (w & 0xF000)) and imm16(u) == v >> 16: hit = True
+            if hit and k < 40:
+                print('%x: %08x' % (a, w))
+                k += 1
     else:
         sys.exit(__doc__)
 
