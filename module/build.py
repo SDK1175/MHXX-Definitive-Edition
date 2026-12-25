@@ -1804,6 +1804,13 @@ MHXX_GU_SAVE = {'item_box_load', 'item_box_new', 'item_box_sort', 'item_box_tota
                 'equip_box_first_empty', 'alchemy_skip', 'equip_box_boot', 'equip_box_load', 'myset_count',
                 'save_pack', 'save_parse', 'save_parsed', 'save_write', 'save_read',
                 'obtained_set', 'obtained_test'}   # (with obtained_clear: the three together or none)
+# the Wystone menu entries (wystone_ui.c): gui_patch rebuilds GU's menu_left.gui by its instance numbers, and MHXX's
+# layout is another: opening the Start menu overflowed the stack in the GUI tree walk (MHXX 0xc2b4f0 / GU 0xc36c8c
+# calling itself, MHXX Recomp 2026-12-25). gui_new also carries title.c's splash and melody_hud.c's row strip.
+MHXX_GU_UI = {'gui_new', 'wui_me_cursor', 'wui_me_list', 'wui_me_entry', 'wui_me_open', 'wui_subtext', 'wui_subpos',
+              'wui_sub', 'wbd_cursor', 'wbd_list', 'wbd_relist', 'wbd_pick', 'wbd_help', 'wbd_sub', 'wbd_draw',
+              'wbd_pos', 'wyb_classify', 'wyb_slot', 'wyb_sel', 'wyb_hud', 'wyb_form', 'wyb_next', 'wyb_window',
+              'wyb_near', 'wyb_form_near'}
 
 
 def same_branch(gu_site, gu_word, site, word):
@@ -1821,7 +1828,7 @@ def mhxx_translate():
     # MHXX; off when unset)
     import fnmatch
     pats = os.environ.get('MHXX_SKIP_HOOKS', '').split()
-    skip = MHXX_NO_TWIN_YET | MHXX_GU_SAVE | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
+    skip = MHXX_NO_TWIN_YET | MHXX_GU_SAVE | MHXX_GU_UI | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
     out = [n for n, _ in HOOKS if n in skip]
     print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
     HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in skip]
