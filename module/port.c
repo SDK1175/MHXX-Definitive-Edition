@@ -155,6 +155,13 @@ static int load(int m)
              * find the file of ours MHXX can't use (fields: notes/registry.md) */
             if ((uint64_t)(NATIVE_DONOR_FIELDS) >> k & 1) continue;
 #endif
+#ifdef NATIVE_DONOR_EMPTY
+            /* test: a field ours leaves empty keeps the donor's MHXX file (one GU never used may be MHXX's need) */
+            if (id == 0xffffffffu) {
+                logf("mhgu-de: %s field %d empty: donor's %x kept", name, k, port_manifests[m][k]);
+                continue;
+            }
+#endif
             if (id == 0xffffffffu) port_manifests[m][k] = id;   /* none, as on GU (shifted it named a game file) */
             else if (id >= PORT_FILE_ID_MIN) port_manifests[m][k] = PORT_FID(id);
         }
