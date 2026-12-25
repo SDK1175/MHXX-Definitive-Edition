@@ -4,7 +4,8 @@ The code keeps GU's offsets (they are what the notes and the upstream mod name);
   xx(gu)            MHXX's offset of GU's main + gu, or SystemExit naming it
   header(srcs)      module/out/xx.h: XX(o) for the C side (game.h MAIN): a constant o becomes MHXX's at compile
                     time, through the ranges the sources' constants fall in; a constant with no twin stops the
-                    compile at its use (xx_bad_const); a value known only at run time goes through xx_rt (xx.c)
+                    compile at its use (xx_bad_const); a value known only at run time (a variable, or a GU offset
+                    a data file carries) goes through xx_rt (xx.c), over every row
 """
 import bisect, os, re
 
@@ -122,9 +123,10 @@ def header(srcs):
     out += ['    + (XX_IN_(o, 0x%xu, 0x%xu) ? (uint32_t)(o) - 0x%xu + 0x%xu : 0) \\' % (g, n, g, x) for g, n, x in rows]
     out += ['    )',
             '#define XX(o) (__builtin_constant_p(o) ? (XX_HIT_(o) ? XX_SUM_(o) : xx_bad_const(o)) : xx_rt(o))',
-            '#define XX_ROWS %d' % len(rows),
-            '#ifdef XX_TABLE   /* xx.c */',
-            'static const uint32_t xx_rows[XX_ROWS][3] = {']
-    out += ['    {0x%x, 0x%x, 0x%x},' % r for r in rows]
+            '#ifdef XX_TABLE   /* xx.c: every row, for GU offsets the data files carry (gear tables\' element ctors) */']
+    every = sorted({(g, n, x) for g, x, n in CODE} | {(g, l + GLOBAL_SLACK + 1 - g, x) for g, l, x in GLOBAL} |
+                   {(g, 1, x) for g, x in HAND.items()})
+    out += ['#define XX_ROWS %d' % len(every), 'static const uint32_t xx_rows[XX_ROWS][3] = {']
+    out += ['    {0x%x, 0x%x, 0x%x},' % r for r in every]
     out += ['};', '#endif', '']
     return '\n'.join(out)

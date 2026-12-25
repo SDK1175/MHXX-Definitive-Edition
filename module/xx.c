@@ -1,5 +1,5 @@
-/* MHXX build: GU main offsets known only at run time (MAIN(v) of a variable) -> MHXX's, by the rows tools/xx.py put
- * in xx.h for the sources' constants. A constant is turned at compile time (xx.h XX). */
+/* MHXX build: GU main offsets known only at run time (MAIN(v) of a variable, a GU offset a data file carries) ->
+ * MHXX's, by every row of tools/gu2xx.tsv (xx.h). A constant is turned at compile time (xx.h XX). */
 #define XX_TABLE
 #include "xx.h"
 
