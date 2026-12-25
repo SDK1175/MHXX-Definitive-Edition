@@ -1442,8 +1442,9 @@ def monsters_c(stub=False):
     out.append('    {0}' if not pq else '')
     out.append('};')
     import board_order                       # tools/board_order.py: each ported quest's anchor on its board (C10)
-    rows = [] if stub else board_order.plan()[1]   # stub: no board rows, for a compile without GU's files (it reads
-                                                   # GU's quest boards: tools/ci_compile.py)
+    # stub: no board rows, for a compile without GU's files (it reads GU's quest boards: tools/ci_compile.py). MHXX:
+    # none either for now (MHXX's boards are another game's: the ported quests get their places by hand later)
+    rows = [] if stub or True else board_order.plan()[1]
     out.append('const struct port_board port_boards[] = {')
     pqi = [t['quest'] for t in alloc.pkg_quests()]
     for m, q, a, why in rows:                # a shared package's quest: monster 255, k = its port_tours index
