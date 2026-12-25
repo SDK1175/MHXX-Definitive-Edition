@@ -1794,7 +1794,9 @@ def check_data_pool():
 # are made for GU's save (notes/item-box.md, notes/equip-box.md, notes/mod-save-format.md)
 MHXX_NO_TWIN_YET = {'size_data', 'stage_path', 'apex_tab_rows', 'apex_tab_pick', 'stage_kobj_more', 'stage_kobj_extra',
                     'frenzy_tally', 'frenzy_subq_init', 'obtained_clear', 'net_new', 'stage_areas_a', 'stage_areas_b',
-                    'stage_areas_c', 'stage_areas_d'}
+                    'stage_areas_c', 'stage_areas_d',
+                    # (with them, the rest of the stage-area hooks: stage_areas_e's MHXX twin starts with an add from pc)
+                    'stage_areas_e', 'stage_areas_f', 'stage_maprec_load'}
 MHXX_GU_SAVE = {'item_box_load', 'item_box_new', 'item_box_sort', 'item_box_total', 'equip_box_empty',
                 'equip_box_first_empty', 'alchemy_skip', 'equip_box_boot', 'equip_box_load', 'myset_count',
                 'save_pack', 'save_parse', 'save_parsed', 'save_write', 'save_read',
@@ -1821,15 +1823,19 @@ def main():
     mhxx_layout()
     mhxx_translate()
     img = open(MAIN_IMG, 'rb').read()
-    inc = []
-    for name, site in HOOKS:
-        hit = branch_into(img, site)
-        if hit is not None: sys.exit('hook %s: branch at %x targets %x (inside the patch)' % (name, hit, site + 4))
-        f = plugin_checked(site, 4)
-        if f is not None:
-            sys.exit('hook %s at %x: inside the first 0x%x bytes of %x, checked by a Forge plugin (PLUGIN_CHECKED)'
-                     % (name, site, PLUGIN_CHECKED[f], f))
-        inc.append(trampoline(img, name, site))
+    inc, bad = [], []
+    for name, site in HOOKS:   # (MHXX: every hook checked, the ones that fail named together)
+        try:
+            hit = branch_into(img, site)
+            if hit is not None: sys.exit('hook %s: branch at %x targets %x (inside the patch)' % (name, hit, site + 4))
+            f = plugin_checked(site, 4)
+            if f is not None:
+                sys.exit('hook %s at %x: inside the first 0x%x bytes of %x, checked by a Forge plugin (PLUGIN_CHECKED)'
+                         % (name, site, PLUGIN_CHECKED[f], f))
+            inc.append(trampoline(img, name, site))
+        except SystemExit as e:
+            bad.append(str(e))
+    if bad: sys.exit('%d hook(s) fail on MHXX:\n  ' % len(bad) + '\n  '.join(bad))
     open(os.path.join(OUT, 'hooks.inc'), 'w').write('\n'.join(inc) + '\n')   # (MHXX: no equip_size_asm, MHXX_GU_SAVE)
     open(os.path.join(OUT, 'layout.inc'), 'w').write('    .equ MAIN_GAP, 0x%x\n' % MAIN_GAP)
     open(os.path.join(OUT, 'tables.S'), 'w').write(reg_tables_asm(img))
