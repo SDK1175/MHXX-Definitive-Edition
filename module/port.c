@@ -150,6 +150,11 @@ static int load(int m)
          * number for it is the donor's MHXX manifest's, already here (module_init) */
         for (int k = 0; k < 51; k++) {
             uint32_t id = PORT_U32(fs, 8 + 4 * k);
+#ifdef NATIVE_DONOR_FIELDS
+            /* test (GOG_DEFINES="NATIVE_DONOR_FIELDS=<mask>"): fields whose bit is set keep the donor's file, to
+             * find the file of ours MHXX can't use (fields: notes/registry.md) */
+            if ((uint64_t)(NATIVE_DONOR_FIELDS) >> k & 1) continue;
+#endif
             if (id >= PORT_FILE_ID_MIN) port_manifests[m][k] = PORT_FID(id);
         }
 #endif
