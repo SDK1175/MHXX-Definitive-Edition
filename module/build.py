@@ -1640,6 +1640,8 @@ CFLAGS = ['--target=armv7a-none-eabihf', '-mcpu=cortex-a57', '-marm', '-mfloat-a
 
 
 def run(*a):
+    # Windows' CreateProcess adds .exe only to a name with no dot: ld.lld goes by its full path (shutil.which)
+    a = (shutil.which(a[0]) or a[0],) + a[1:]
     r = subprocess.run(a, capture_output=True, text=True)
     if r.returncode:
         sys.exit('FAILED: %s\n%s%s' % (' '.join(a), r.stdout, r.stderr))
