@@ -3,6 +3,7 @@
   python3 tools/xx_query.py calls LO HI     the b / bl targets of the code at MHXX offsets [LO, HI)
   python3 tools/xx_query.py callers T       the b / bl at any offset of main's code that reach T
   python3 tools/xx_query.py words LO HI     the words at [LO, HI) (at most 0x100 bytes), for a disassembler
+  python3 tools/xx_query.py strings TEXT    main's ASCII strings holding TEXT (at most 40), with their offsets
 """
 import os, struct, sys
 
@@ -32,6 +33,13 @@ def main():
         if not 0 < hi - lo <= 0x100: sys.exit('words: at most 0x100 bytes')
         for a in range(lo & ~3, hi, 16):
             print('%x: %s' % (a, ' '.join('%08x' % struct.unpack_from('<I', m, b)[0] for b in range(a, min(a + 16, hi), 4))))
+    elif sys.argv[1:2] == ['strings'] and len(sys.argv) == 3:
+        import re
+        want, k = sys.argv[2].encode(), 0
+        for mm in re.finditer(rb'[\x20-\x7e]{4,}', m):
+            if want in mm.group(0) and k < 40:
+                print('%x %s' % (mm.start(), mm.group(0).decode()))
+                k += 1
     else:
         sys.exit(__doc__)
 
