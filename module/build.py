@@ -1879,7 +1879,7 @@ def main():
         """write the entry window (entries: [(window offset, hook name)]) and link; returns the symbols"""
         open(win_src, 'w').write(hookwin_asm(entries, windows))
         run('clang', *CFLAGS, *incs, '-c', win_src, '-o', win_obj)
-        run('ld.lld', '-shared', '-T', os.path.join(HERE, 'link.ld'), '--hash-style=sysv', '-z', 'norelro',
+        run('ld.lld', '-flavor', 'gnu', '-shared', '-T', os.path.join(HERE, 'link.ld'), '--hash-style=sysv', '-z', 'norelro',
             '-z', 'max-page-size=0x1000', '-init=module_init', '--no-undefined', '-o', elf, *objs, win_obj)
         syms = {}
         for line in run('llvm-nm', elf).splitlines():
