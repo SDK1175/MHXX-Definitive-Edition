@@ -155,7 +155,8 @@ static int load(int m)
              * find the file of ours MHXX can't use (fields: notes/registry.md) */
             if ((uint64_t)(NATIVE_DONOR_FIELDS) >> k & 1) continue;
 #endif
-            if (id >= PORT_FILE_ID_MIN) port_manifests[m][k] = PORT_FID(id);
+            if (id == 0xffffffffu) port_manifests[m][k] = id;   /* none, as on GU (shifted it named a game file) */
+            else if (id >= PORT_FILE_ID_MIN) port_manifests[m][k] = PORT_FID(id);
         }
 #endif
     }
