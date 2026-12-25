@@ -1806,14 +1806,23 @@ MHXX_GU_SAVE = {'item_box_load', 'item_box_new', 'item_box_sort', 'item_box_tota
                 'obtained_set', 'obtained_test'}   # (with obtained_clear: the three together or none)
 
 
+def same_branch(gu_site, gu_word, site, word):
+    """a b / bl at GU's site and one at MHXX's with the same condition and link, to the twins of each other's targets
+    (gu2xx's ranges match code with calls' distances aside)"""
+    if (gu_word & 0x0E000000) != 0x0A000000 or (gu_word ^ word) & 0xFF000000: return False
+    tgt = lambda a, w: a + 8 + 4 * ((w & 0xFFFFFF) - ((w & 0x800000) << 1))
+    return xx.twin(tgt(gu_site, gu_word)) == tgt(site, word)
+
+
 def mhxx_translate():
     """GU's sites, exits, literals, words and tables -> MHXX's (tools/xx.py); the left-out hooks dropped, said"""
-    global HOOKS, MID_EXIT, LIT_PATCHES, WORD_PATCHES, REG_TABLES, NOTES_TABLES, EQUIP_SIZE_HOOKS, PLUGIN_CHECKED
+    global HOOKS, MID_EXIT, LIT_PATCHES, WORD_PATCHES, WORD_PATCHES_GU, REG_TABLES, NOTES_TABLES, EQUIP_SIZE_HOOKS, PLUGIN_CHECKED
     out = [n for n, _ in HOOKS if n in MHXX_NO_TWIN_YET | MHXX_GU_SAVE]
     print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
     HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in MHXX_NO_TWIN_YET | MHXX_GU_SAVE]
     MID_EXIT = {n: xx.xx(v, n + ' exit') for n, v in MID_EXIT.items()}
     LIT_PATCHES = [(xx.xx(a, s), xx.xx(u, s), s) for a, u, s in LIT_PATCHES]
+    WORD_PATCHES_GU = [a for a, _, _ in WORD_PATCHES]
     WORD_PATCHES = [(xx.xx(a, 'word patch'), o, n) for a, o, n in WORD_PATCHES]
     REG_TABLES = [(s, xx.xx(a, s), *r) for s, a, *r in REG_TABLES]
     NOTES_TABLES = {k: xx.xx(v, k) for k, v in NOTES_TABLES.items()}
@@ -1933,9 +1942,11 @@ def main():
         new = (MODULE_BASE + syms[sym] - MAIN_BASE + delta - (use + 8)) & 0xFFFFFFFF
         recs += struct.pack('>IH', lit + 0x100, 4) + struct.pack('<I', new)
     bad = []
-    for site, old, new in WORD_PATCHES:   # (MHXX: item_patches, item_box_patches, equip_box_patches left out, MHXX_GU_SAVE)
+    for (site, old, new), gu_site in zip(WORD_PATCHES, WORD_PATCHES_GU):   # (MHXX: item_patches, item_box_patches,
+                                                                            # equip_box_patches left out, MHXX_GU_SAVE)
         got = struct.unpack_from('<I', img, site)[0]
-        if got != old: bad.append('word patch at MHXX %x: GU %08x, MHXX %08x' % (site, old, got))
+        if got != old and not same_branch(gu_site, old, site, got):
+            bad.append('word patch at MHXX %x: GU %08x, MHXX %08x' % (site, old, got))
         recs += struct.pack('>IH', site + 0x100, 4) + struct.pack('<I', new)
     if bad: sys.exit('\n'.join(bad))
     p = 0
