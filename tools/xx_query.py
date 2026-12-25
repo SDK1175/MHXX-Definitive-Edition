@@ -4,6 +4,7 @@
   python3 tools/xx_query.py callers T       the b / bl at any offset of main's code that reach T
   python3 tools/xx_query.py words LO HI     the words at [LO, HI) (at most 0x100 bytes), for a disassembler
   python3 tools/xx_query.py strings TEXT    main's ASCII strings holding TEXT (at most 40), with their offsets
+  python3 tools/xx_query.py table AT STRIDE the number of STRIDE-byte records from AT up to the first all-zero one
 """
 import os, struct, sys
 
@@ -40,6 +41,10 @@ def main():
             if want in mm.group(0) and k < 40:
                 print('%x %s' % (mm.start(), mm.group(0).decode()))
                 k += 1
+    elif sys.argv[1:2] == ['table'] and len(sys.argv) == 4:
+        at, stride, n = int(sys.argv[2], 16), int(sys.argv[3], 16), 0
+        while at + stride <= len(m) and any(m[at:at + stride]): at, n = at + stride, n + 1
+        print('%d (0x%x) records, the first zero one at %x' % (n, n, at))
     else:
         sys.exit(__doc__)
 
