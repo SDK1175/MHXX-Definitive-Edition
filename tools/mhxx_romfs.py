@@ -1,4 +1,4 @@
-"""mhxx_romfs.py : the mod's quests the way MHXX keeps them, in an installed mod's romfs folder.
+"""mhxx_romfs.py : the mod's quests and maps the way MHXX keeps them, in an installed mod's romfs folder.
 
   python3 tools/mhxx_romfs.py ROMFS      ROMFS = the mod's romfs folder (MHXX Recomp: build/mods/<mod>/romfs)
 
@@ -12,8 +12,13 @@ questLink at [count-3], questData_<ID>_jpn, questData at [count-1]), its loose n
 questData: GU's layout up to its 7 GMD refs (+0xDF, 7 x {u32 type, char[16] "<ID>_<lang>"}), then 4 bytes and the
 u16 flags (+0x16F); MHXX's is the same with one ref ("<ID>_jpn"): 0xDF + 20 + 4 + 2 = 249. The quest's text stays the
 mod's English (no GU or MHXX text is touched). The release's files stay as they are.
+
+A map's common arc: GU nativeNX/loc/arc/stage/map_com/m<NN>.arc, MHXX nativeNX/arc/stage/map_com/m<NN>.arc (MHXX main
+0x154bf32 "stage\\map_com\\m%02d", no loc\\). Its entries' paths have no loc\\ in GU either (stage\\m18d\\..., table\\stage\\
+...: tools/xx_archeads.py names, Speartip Crag's m29.arc, 2026-12-27), so the arc is copied as it is. Without it MHXX
+finds none of an alias map's collision, area exits or SIS: a hunter runs through the walls and the camp's box.
 """
-import os, re, struct, sys
+import os, re, shutil, struct, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcpack
@@ -67,6 +72,11 @@ def main():
         open(os.path.join(loose, 'questData_%s_jpn.gmd' % sid), 'wb').write(eng)
         n += 1
     print('%d quest(s) into %s (arcs) and %s (loose)' % (n, arcs, loose))
+    src, dst = os.path.join(nx, 'loc', 'arc', 'stage', 'map_com'), os.path.join(nx, 'arc', 'stage', 'map_com')
+    maps = sorted(f for f in os.listdir(src) if re.fullmatch(r'm\d{2}\.arc', f)) if os.path.isdir(src) else []
+    os.makedirs(dst, exist_ok=True)
+    for f in maps: shutil.copyfile(os.path.join(src, f), os.path.join(dst, f))
+    print('%d map common arc(s) into %s' % (len(maps), dst))
 
 
 if __name__ == '__main__':
