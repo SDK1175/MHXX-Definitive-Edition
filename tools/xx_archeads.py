@@ -3,7 +3,8 @@ whether a GU-made file's format is MHXX's (headers only).
 
   python3 tools/xx_archeads.py TYPE[,TYPE...] ARC ...      TYPE = hex DTI hash (e.g. 33a84e14 for hagi)
   python3 tools/xx_archeads.py types ARC ...               each type once per arc: count, first 8 bytes of one entry
-                                                           (`*` in front: the type is in only some of the arcs)"""
+                                                           (`*` in front: the type is in only some of the arcs)
+  python3 tools/xx_archeads.py names ARC ...               each entry's path and type, arc by arc"""
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +22,10 @@ if sys.argv[1] == 'types':
         for t in sorted(kinds):
             mark = ' ' if all(t in k for _, k in seen) else '*'
             print('%s%s %08x %3d  %s' % (mark, name, t, kinds[t][0], kinds[t][1]))
+    sys.exit()
+if sys.argv[1] == 'names':
+    for p in sys.argv[2:]:
+        for path, t, d in arcpack.read(open(p, 'rb').read())[1]: print('%s %08x %s' % (os.path.basename(p), t, path))
     sys.exit()
 want = {int(t, 16) for t in sys.argv[1].split(',')}
 for p in sys.argv[2:]:
