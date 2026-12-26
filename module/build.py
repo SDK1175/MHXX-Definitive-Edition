@@ -1296,13 +1296,13 @@ def equip_size_asm():
     return '\n'.join(out) + '\n'
 
 
-def item_patches(img):
-    """(site, old, new) words for ITEMS_APPENDED items past 2991 (none without)"""
+def item_patches(img, at=lambda a: a):
+    """(site, old, new) words for ITEMS_APPENDED items past 2991 (none without); at(GU site) = the site in img"""
     if not ITEMS_APPENDED: return []
     n, out = ITEMS_APPENDED, []
     word = lambda a: struct.unpack_from('<I', img, a)[0]
     imm16 = lambda w: (w >> 4) & 0xF000 | w & 0xFFF
-    for site in ITEM_BOUND_SITES:
+    for site in map(at, ITEM_BOUND_SITES):
         w = word(site)
         assert imm16(w) in (0xBAD, 0xBAE, 0xBAF), 'item bound %x: %x' % (site, w)
         out.append((site, w, movw_imm(w, imm16(w) + n)))
@@ -1954,8 +1954,11 @@ def main():
         new = (MODULE_BASE + syms[sym] - MAIN_BASE + delta - (use + 8)) & 0xFFFFFFFF
         recs += struct.pack('>IH', lit + 0x100, 4) + struct.pack('<I', new)
     bad = []
-    for (site, old, new), gu_site in zip(WORD_PATCHES, WORD_PATCHES_GU):   # (MHXX: item_patches, item_box_patches,
-                                                                            # equip_box_patches left out, MHXX_GU_SAVE)
+    # (MHXX: item_box_patches and equip_box_patches left out, MHXX_GU_SAVE.) item_patches: without them the smithy
+    # showed appended items as empty material rows (MHXX Recomp 2026-12-26); their sites translate and are checked
+    items = item_patches(img, lambda a: xx.xx(a, 'item bound'))
+    for (site, old, new), gu_site in zip(WORD_PATCHES + items,
+                                          WORD_PATCHES_GU + (ITEM_BOUND_SITES if items else [])):
         got = struct.unpack_from('<I', img, site)[0]
         if got != old and not same_branch(gu_site, old, site, got):
             bad.append('word patch at MHXX %x: GU %08x, MHXX %08x' % (site, old, got))
