@@ -1248,6 +1248,14 @@ static struct frz *state_of(void *self)
     uint8_t type;
     if (f) return f;
     quest = port_quest_id();
+#ifdef FRENZY_STATE_LOG
+    {   /* test builds (GOG_DEFINES=FRENZY_STATE_LOG): what each monster's first updates find (no state: why) */
+        static uint32_t s_n;
+        if (++s_n <= 12)
+            logf("frenzy test: quest %u monster %x boss slot %d: state %u, Deviant row %s", quest, id, boss_slot(self),
+                 quest_state(quest, id, boss_slot(self)), dev_row_of(id) ? "yes" : "no");
+    }
+#endif
     if (!(type = quest_state(quest, id, boss_slot(self))) || type == FRENZY_ARC_ONLY) return 0;
     dv = dev_row_of(id);                                /* a Deviant: its donors' tables, its own rows by its ID */
     sid = dv ? dv->frenzy : species_id(id);
