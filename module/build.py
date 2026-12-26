@@ -1835,7 +1835,9 @@ def mhxx_translate():
     # MHXX; off when unset)
     import fnmatch
     pats = os.environ.get('MHXX_SKIP_HOOKS', '').split()
-    skip = MHXX_NO_TWIN_YET | MHXX_NO_CLEAR | MHXX_GU_UI | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
+    # (test: MHXX_WITH_UI=1 keeps MHXX_GU_UI in, to find what of it breaks MHXX's Start menu; off when unset)
+    ui = set() if os.environ.get('MHXX_WITH_UI') == '1' else MHXX_GU_UI
+    skip = MHXX_NO_TWIN_YET | MHXX_NO_CLEAR | ui | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
     out = [n for n, _ in HOOKS if n in skip]
     print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
     HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in skip]
