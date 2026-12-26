@@ -6,6 +6,7 @@
   python3 tools/xx_query.py strings TEXT    main's ASCII strings holding TEXT (at most 40), with their offsets
   python3 tools/xx_query.py table AT STRIDE the number of STRIDE-byte records from AT up to the first all-zero one
   python3 tools/xx_query.py value V         the movw / movt pairs and literal words of main's code making V (at most 40)
+  python3 tools/xx_query.py rtti F          the vtables holding function F: slot and class name (RTTI, vtable[-1])
 """
 import os, struct, sys
 
@@ -61,6 +62,22 @@ def main():
             if hit and k < 40:
                 print('%x: %08x' % (a, w))
                 k += 1
+    elif sys.argv[1:2] == ['rtti'] and len(sys.argv) == 3:
+        f, code = int(sys.argv[2], 16), lambda v: 0 < v < 0x13f0000 and not v & 3
+        def name(ti):                    # typeinfo = [vptr][name pointer]
+            if not 0 < ti <= len(m) - 8: return None
+            n = struct.unpack_from('<I', m, ti + 4)[0]
+            e = m.find(b'\0', n) if 0 < n < len(m) else -1
+            s = m[n:e] if e > 0 else b''
+            return s.decode() if 2 < len(s) < 200 and all(32 < c < 127 for c in s) else None
+        i = m.find(struct.pack('<I', f), 0x13f0000)
+        while i != -1:
+            if not i & 3:                # back over the slots to the typeinfo pointer
+                j = i - 4
+                while j > i - 4 * 600 and code(struct.unpack_from('<I', m, j)[0]): j -= 4
+                print('%x: slot %d of a vtable at %x, class %s' % (i, (i - j - 4) // 4, j + 4,
+                                                                  name(struct.unpack_from('<I', m, j)[0])))
+            i = m.find(struct.pack('<I', f), i + 1)
     else:
         sys.exit(__doc__)
 
