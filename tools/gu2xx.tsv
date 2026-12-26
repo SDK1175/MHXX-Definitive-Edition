@@ -7567,6 +7567,11 @@ M 39b848 398104
 # row's `mla` (r0 = the row, r4 = the menu), before its store to +0x11b2 and the kind read at +0x11ad
 M 78381c 77832c
 M 782018 776cb0
+# the resource list's arc path builder (GU 0x15339c, 0x17fc bytes; MHXX 0x1515a0, 0xc20: fewer paths), not shared:
+# MHXX's starts right where the shared code before it ends, as GU's, takes (_, String *out, kind in r2 (a switch
+# over kinds 0..0x42), p1 in r3, p2 at [sp]) and is called by 0x1529a8's twin 0x150bac (at 0x150c54) and six others
+# (C, MHXX disassembly 2026-12-27): stage_alias.c's stage_path at its entry
+M 15339c 1515a0
 # GU's PLT stubs the module calls -> MHXX's for the same import (tools/xx.py GU_PLT; checked against your MHXX by
 # module/build.py, from dump/xx_main/info.json)
 M 13efd70 13e45a8
