@@ -44,7 +44,7 @@ void *equipbox_alloc(uint32_t n) { return g_heap_fail || n > sizeof g_heap ? 0 :
 MAINB = 0x40000000
 FS = {0x13f04b4: 'open', 0x13f04a8: 'create', 0x13f043c: 'size', 0x13f0448: 'read', 0x13f0454: 'write',
       0x13f0460: 'flush', 0x13f046c: 'close', 0x13f0424: 'delete', 0x13f0db4: 'commit'}   # savefile.c's nn::fs imports
-IMAGE_SIZE = 0x4EB898
+IMAGE_SIZE = 0x481D88   # MHXX (module/savefile.c)
 IMG, MGR, ST, REGS = 0x30000000, 0x2F000000, 0x2F010000, 0x2F020000
 SLOT_OFF = [0x1000 + k * 0x120000 for k in range(3)]
 Z = bytes(M.EXT_BYTES)

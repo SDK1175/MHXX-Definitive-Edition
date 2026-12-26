@@ -23,7 +23,7 @@ ROOT = os.path.dirname(HERE)
 CONTAINER = 0x24                # GU's file header {u32 0, version, 4, 0}, u32, one blob entry {key, type 0xc, size, 0}
 SLOT_PTR = 0x10                 # in the blob: u32 offset of slot k at +0x10 + 4k (relative to the blob)
 SLOT_USED = 0x04                # in the blob: u8 used per slot
-SLOT_SIZE = 0x11F8C4            # one character's bytes
+SLOT_SIZE = 0x11E7C0            # one character's bytes (MHXX; GU 0x11F8C4)
 SLOTS = 3
 
 # a character's fields (offsets from its base)

@@ -3,7 +3,8 @@
 #pragma once
 #include <stdint.h>
 
-#define MS_SLOT_SIZE 0x11F8C4u      /* one character's bytes in GU's image */
+#define MS_SLOT_SIZE 0x11E7C0u      /* one character's bytes in MHXX's image (its slots 0x11e7c0 apart; GU: 0x11f8c4,
+                                       the same layout up to past every offset split here) */
 #define MS_FILE_SIZE 0x8000u        /* each file's fixed size, the budget */
 #define MS_HEADER 32u
 #define MS_RESERVED 0x50BEu         /* the reserved block (sUserInfo +0x3684) in the slot; the link record at its start */

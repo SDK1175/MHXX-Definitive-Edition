@@ -63,7 +63,7 @@ typedef uint32_t (*fs_commit_t)(const char *mount);
 #define fs_delete FN(fs_delete_t, 0x13f0424)   /* nn::fs::DeleteFile (GU's own import table, as the six above) */
 #define fs_commit FN(fs_commit_t, 0x13f0db4)   /* nn::fs::CommitSaveData(mount) (its PLT slot's import, C) */
 
-#define IMAGE_SIZE 0x4EB898u
+#define IMAGE_SIZE 0x481D88u        /* MHXX's save image (its file header's blob size; GU: 0x4eb898) */
 #define SLOTS 3
 #define JOURNAL (96u * 1024u)
 #define ASIDE_CAP 2048u

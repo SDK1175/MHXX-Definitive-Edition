@@ -1800,9 +1800,11 @@ MHXX_NO_TWIN_YET = {'size_data', 'stage_path', 'apex_tab_rows', 'apex_tab_pick',
                     'stage_areas_c', 'stage_areas_d',
                     # (with them, the rest of the stage-area hooks: stage_areas_e's MHXX twin starts with an add from pc)
                     'stage_areas_e', 'stage_areas_f', 'stage_maprec_load'}
-MHXX_GU_SAVE = {'item_box_load', 'item_box_new', 'item_box_sort', 'item_box_total', 'equip_box_empty',
-                'equip_box_first_empty', 'alchemy_skip', 'equip_box_boot', 'equip_box_load', 'myset_count',
-                'save_pack', 'save_parse', 'save_parsed', 'save_write', 'save_read'}
+# The boxes' expansion (notes/item-box.md, notes/equip-box.md) goes in through tools/xx.py like the rest, but for the
+# sites in GU's save-area strip 0x3e8254 (its loops over the box and the equipment), which MHXX has no counterpart of
+# (no gu2xx row; MHXX's own code that reaches the boxes only calls their methods: tools/xx_boxscan.py, 2026-12-26).
+# MHXX's character layout is GU's at every offset the mod save splits (module/modsave.h).
+GU_ONLY_BOX_SITES = {0x3E8A10, 0x3E8768, 0x3E9054, 0x3E905C, 0x3E9088}
 # GU's items-obtained clear 0x194408 has no MHXX counterpart: MHXX's set 0x191994 (13 instructions, as GU's 0x1943d4)
 # is followed straight by its test 0x1919c8 (GU 0x19443c), and nothing can clear a bit (C, MHXX disassembly), so
 # obtained_set / obtained_test are enough there
@@ -1827,11 +1829,13 @@ def same_branch(gu_site, gu_word, site, word):
 def mhxx_translate():
     """GU's sites, exits, literals, words and tables -> MHXX's (tools/xx.py); the left-out hooks dropped, said"""
     global HOOKS, MID_EXIT, LIT_PATCHES, WORD_PATCHES, WORD_PATCHES_GU, REG_TABLES, NOTES_TABLES, EQUIP_SIZE_HOOKS, PLUGIN_CHECKED
+    global ITEM_BOX_WORDS, ITEM_BOX_METHODS, ITEM_BOX_SORT, EQUIP_BOX_PAIRS, EQUIP_BOX_BOUNDS, MYSET_BOUNDS, MYSET_BLO
+    global MYSET_CLEAR, EQUIP_SIZE_FN, EQUIP_SIZE_CALLS
     # (test: MHXX_SKIP_HOOKS="name gui_* ..." leaves those out too, shell patterns allowed, to find a hook that breaks
     # MHXX; off when unset)
     import fnmatch
     pats = os.environ.get('MHXX_SKIP_HOOKS', '').split()
-    skip = MHXX_NO_TWIN_YET | MHXX_NO_CLEAR | MHXX_GU_SAVE | MHXX_GU_UI | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
+    skip = MHXX_NO_TWIN_YET | MHXX_NO_CLEAR | MHXX_GU_UI | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
     out = [n for n, _ in HOOKS if n in skip]
     print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
     HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in skip]
@@ -1841,7 +1845,23 @@ def mhxx_translate():
     WORD_PATCHES = [(xx.xx(a, 'word patch'), o, n) for a, o, n in WORD_PATCHES]
     REG_TABLES = [(s, xx.xx(a, s), *r) for s, a, *r in REG_TABLES]
     NOTES_TABLES = {k: xx.xx(v, k) for k, v in NOTES_TABLES.items()}
-    EQUIP_SIZE_HOOKS = []
+    for site in GU_ONLY_BOX_SITES:
+        if xx.twin(site) is not None: sys.exit('box site %x: has an MHXX twin %x, not GU-only' % (site, xx.twin(site)))
+
+    def span(r, name):                                 # a GU range -> MHXX's, one stretch of shared code
+        lo, hi = xx.xx(r[0], name), xx.xx(r[1] - 4, name) + 4
+        if hi - lo != r[1] - r[0]: sys.exit('%s: GU %x..%x is not one MHXX stretch (%x..%x)' % (name, r[0], r[1], lo, hi))
+        return lo, hi
+    ITEM_BOX_WORDS = [(xx.xx(a, 'item box word'), w, v) for a, w, v in ITEM_BOX_WORDS if a not in GU_ONLY_BOX_SITES]
+    ITEM_BOX_METHODS, ITEM_BOX_SORT = span(ITEM_BOX_METHODS, 'item box methods'), span(ITEM_BOX_SORT, 'item box sort')
+    EQUIP_BOX_PAIRS = [(xx.xx(a, 'equip box pair'), xx.xx(b, 'equip box pair'), gu, v) for a, b, gu, v in EQUIP_BOX_PAIRS]
+    EQUIP_BOX_BOUNDS = [(xx.xx(a, 'equip box bound'), gu, v) for a, gu, v in EQUIP_BOX_BOUNDS if a not in GU_ONLY_BOX_SITES]
+    MYSET_BOUNDS = [(xx.xx(a, 'my sets bound'), gu, v) for a, gu, v in MYSET_BOUNDS]
+    MYSET_BLO = tuple(xx.xx(a, 'my sets bne') for a in MYSET_BLO)
+    MYSET_CLEAR = (xx.xx(MYSET_CLEAR[0], 'my sets clear'), MYSET_CLEAR[1])
+    EQUIP_SIZE_FN = xx.xx(EQUIP_SIZE_FN, 'equip box size')
+    EQUIP_SIZE_CALLS = [(xx.xx(a, 'equip box size call'), r) for a, r in EQUIP_SIZE_CALLS]
+    EQUIP_SIZE_HOOKS = [('eqsize_%x' % a, a) for a, _ in EQUIP_SIZE_CALLS]
     PLUGIN_CHECKED = {t: n for t, n in ((xx.twin(f), n) for f, n in PLUGIN_CHECKED.items()) if t is not None}
 
 
@@ -1863,7 +1883,7 @@ def main():
         except SystemExit as e:
             bad.append(str(e))
     if bad: sys.exit('%d hook(s) fail on MHXX:\n  ' % len(bad) + '\n  '.join(bad))
-    open(os.path.join(OUT, 'hooks.inc'), 'w').write('\n'.join(inc) + '\n')   # (MHXX: no equip_size_asm, MHXX_GU_SAVE)
+    open(os.path.join(OUT, 'hooks.inc'), 'w').write('\n'.join(inc) + '\n' + equip_size_asm())
     open(os.path.join(OUT, 'layout.inc'), 'w').write('    .equ MAIN_GAP, 0x%x\n' % MAIN_GAP)
     open(os.path.join(OUT, 'tables.S'), 'w').write(reg_tables_asm(img))
     errs = alloc.check(gu_main=None)   # (MHXX: no GU main for the reserved small IDs' check)
@@ -1957,11 +1977,12 @@ def main():
         new = (MODULE_BASE + syms[sym] - MAIN_BASE + delta - (use + 8)) & 0xFFFFFFFF
         recs += struct.pack('>IH', lit + 0x100, 4) + struct.pack('<I', new)
     bad = []
-    # (MHXX: item_box_patches and equip_box_patches left out, MHXX_GU_SAVE.) item_patches: without them the smithy
-    # showed appended items as empty material rows (MHXX Recomp 2026-12-26); their sites translate and are checked
+    # item_patches: without them the smithy showed appended items as empty material rows (MHXX Recomp 2026-12-26);
+    # their sites translate and are checked. The box patches assert each word against MHXX's image themselves.
     items = item_patches(img, lambda a: xx.xx(a, 'item bound'))
-    for (site, old, new), gu_site in zip(WORD_PATCHES + items,
-                                          WORD_PATCHES_GU + (ITEM_BOUND_SITES if items else [])):
+    boxes = item_box_patches(img) + equip_box_patches(img)
+    for (site, old, new), gu_site in zip(WORD_PATCHES + items + boxes,
+                                          WORD_PATCHES_GU + (ITEM_BOUND_SITES if items else []) + [a for a, _, _ in boxes]):
         got = struct.unpack_from('<I', img, site)[0]
         if got != old and not same_branch(gu_site, old, site, got):
             bad.append('word patch at MHXX %x: GU %08x, MHXX %08x' % (site, old, got))
