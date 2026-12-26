@@ -21,6 +21,13 @@ whole map (GUI\\01_quest\\map\\m<NN>\\map<NN>dn, map_icon and three textures) ap
 nativeNX/<lang>/arc/stage/map_com/m<NN>_<lang>.arc under eng\\ ...; MHXX has no such arc and keeps those entries in the
 common one without the language folder (its own m18.arc: xx_archeads.py names), so the English arc's entries go in
 there with eng\\ cut off.
+
+A map's area maps: GU nativeNX/<lang>/arc/stage/mapUI/m<NN>d/a<NN>_ui_<lang>.arc, MHXX nativeNX/arc/stage/mapUI/
+m<NN>d/a<NN>_ui.arc (main 0x154bec9 "stage\\mapUI\\m%02dd\\a%02d_ui"), the English one with eng\\ cut off as above.
+A GUI names its textures and its icon GUI by path in its string pool (header u32 [65]): GU's say eng\\GUI\\..., MHXX's
+GUI\\... (xx_archeads.py paths on MHXX's m18d a00_ui.arc and the release's m29 ones). Each such string is rewritten in
+place, shorter, its end padded with zeros, so no offset in the file moves. With GU's names MHXX finds neither the
+arcs nor the textures, and the game stops when the area map is torn down (log: no function at 0, 2026-12-27).
 """
 import os, re, struct, sys
 
@@ -28,6 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcpack
 
 T_LINK, T_GMD, T_QD = 0x00e0bb1c, 0x242bb29a, 0x1bbfd18e     # tools/quest4u.py
+T_GUI = 0x22948394
 GU_QD, XX_QD, REFS = 369, 249, 0xDF
 
 
@@ -58,6 +66,18 @@ def xx_quest_arc(d, sid):
     return arcpack.build(out), eng, out[-1][2]
 
 
+def xx_entries(arc):
+    """a GU English arc's entries the way MHXX names them: eng\\ cut off, a GUI's eng\\GUI\\ paths too (docstring)"""
+    out = []
+    for p, t, x in arcpack.read(open(arc, 'rb').read())[1]:
+        if not p.startswith('eng\\'): raise SystemExit('%s: entry %s is not under eng\\' % (arc, p))
+        if t == T_GUI:
+            pool = struct.unpack_from('<I', x, 65 * 4)[0]
+            x = x[:pool] + re.sub(rb'eng\\(GUI\\[\x21-\x7e]+)\0', lambda m: m.group(1) + b'\0' * 5, x[pool:])
+        out.append((p[4:], t, x))
+    return out
+
+
 def main():
     if len(sys.argv) != 2: sys.exit(__doc__)
     nx = os.path.join(sys.argv[1], 'nativeNX')
@@ -83,11 +103,17 @@ def main():
         _, ents = arcpack.read(open(os.path.join(src, f), 'rb').read())
         eng = os.path.join(nx, 'eng', 'arc', 'stage', 'map_com', f[:-4] + '_eng.arc')
         if not os.path.isfile(eng): raise SystemExit('%s: missing (%s\'s whole map)' % (eng, f))
-        for p, t, x in arcpack.read(open(eng, 'rb').read())[1]:
-            if not p.startswith('eng\\'): raise SystemExit('%s: entry %s is not under eng\\' % (eng, p))
-            ents.append((p[4:], t, x))
-        open(os.path.join(dst, f), 'wb').write(arcpack.build(ents))
+        open(os.path.join(dst, f), 'wb').write(arcpack.build(ents + xx_entries(eng)))
     print('%d map common arc(s) into %s, each with its English whole map' % (len(maps), dst))
+    src, n = os.path.join(nx, 'eng', 'arc', 'stage', 'mapUI'), 0
+    for d in sorted(os.listdir(src)) if os.path.isdir(src) else []:
+        os.makedirs(os.path.join(nx, 'arc', 'stage', 'mapUI', d), exist_ok=True)
+        for f in sorted(os.listdir(os.path.join(src, d))):
+            if not re.fullmatch(r'a\d{2}_ui_eng\.arc', f): continue
+            out = os.path.join(nx, 'arc', 'stage', 'mapUI', d, f[:-8] + '.arc')
+            open(out, 'wb').write(arcpack.build(xx_entries(os.path.join(src, d, f))))
+            n += 1
+    print('%d area map arc(s) into %s' % (n, os.path.join(nx, 'arc', 'stage', 'mapUI')))
 
 
 if __name__ == '__main__':
