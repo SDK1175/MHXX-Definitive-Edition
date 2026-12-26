@@ -90,8 +90,8 @@ uint32_t frenzy_find_loop(uint32_t key);
 /* 1 = every frenzy arc the quest's rows need is installed (port.c: a quest without them stays unavailable) */
 int frenzy_quest_ready(uint32_t quest);
 
-/* stage_alias.c's arc path hook passes kind-48 (enemy arc) requests here */
-void frenzy_arc_path(uint32_t *regs);
+/* stage_alias.c's arc path hook passes its requests here, kind = GU's numbering (48: enemy arc) */
+void frenzy_arc_path(uint32_t *regs, uint32_t kind);
 
 /* a hook whose C side needs the hooked function's r6..r11 (the trampoline passes r0..r5 only): name_c keeps them in
  * a stack copy (hi[0] = r6 .. hi[5] = r11, before any C code can clobber them) for name_hi; r3 pads the push to 8

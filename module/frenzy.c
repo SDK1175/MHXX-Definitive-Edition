@@ -2631,11 +2631,11 @@ int frenzy_dtor_c(uint32_t *regs)
     return 0;
 }
 
-void frenzy_arc_path(uint32_t *regs)
+void frenzy_arc_path(uint32_t *regs, uint32_t kind)
 {
     static uint32_t s_quest;
     uint32_t id = regs[R3] & 0xffff, quest = port_quest_id();
-    if (regs[R2] != 48 || !quest_state(quest, (uint16_t)id, -1) || port_by_em(id) >= 0 || !arc_installed((uint16_t)id))
+    if (kind != 48 || !quest_state(quest, (uint16_t)id, -1) || port_by_em(id) >= 0 || !arc_installed((uint16_t)id))
         return;
     uint32_t v = (id >> 8 & 15) == 4 ? 14 : 15;        /* a Deviant: its Apex Deviant arc (arc_installed) */
     regs[R3] = (regs[R3] & ~0xf00u) | v << 8;

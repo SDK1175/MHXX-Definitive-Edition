@@ -30,11 +30,20 @@ enum { R0, R1, R2, R3, R4, R5, R12, LR, SP0 };   /* SP0 = first stack argument (
 #define KOBJ_AREA 0x182u                         /* uKowareObj u8 mAreaNo (0x516b34) */
 #define KOBJ_ID   0x188u                         /* u8 mId */
 
+/* MHXX's builder (0x1515a0) numbers its kinds its own way: by the path each formats (C, its jump table and strings,
+ * 2026-12-27), its 41..47 are GU's 48..54 (41 the enemy arcs, 42 "stage\mapUI\m%02dd\a%02d_ui", 47
+ * "stage\map_com\m%02d") and 48..51 GU's 56..59 ("stage\m%02dd\m%02dd" .. "stage\m%02dn\a%02d"); MHXX has no GU 55
+ * ("stage\map_com\m%02d_%s"). Any other kind: 0, none of ours */
+static uint32_t gu_kind(uint32_t k)
+{
+    return k >= 41 && k <= 47 ? k + 7 : k >= 48 && k <= 51 ? k + 8 : 0;
+}
+
 int stage_path_c(uint32_t *regs)
 {
-    uint32_t kind = regs[R2];
+    uint32_t kind = gu_kind(regs[R2]);
     const struct port_stage *s = port_running_stage();
-    frenzy_arc_path(regs);                       /* the same builder serves the enemy arcs (frenzy.c) */
+    frenzy_arc_path(regs, kind);                 /* the same builder serves the enemy arcs (frenzy.c) */
     if (!s || regs[R3] != s->from || kind < 48 || kind >= 80 || !(s->kinds >> (kind - 48) & 1)) return 0;
     regs[R3] = s->folder;
     logf("port: %s stage path kind %u area %u -> m%u (quest %u)", s->name, kind, regs[SP0], regs[R3], port_quest_id());
