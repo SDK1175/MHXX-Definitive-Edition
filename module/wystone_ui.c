@@ -442,8 +442,18 @@ static void gui_patch(uint8_t *res)
     uint8_t *f = FIELD(uint8_t *, res, 0x64), *out, *trk[ADD_N];
     uint32_t n = GU_INSTS, size, nid, P, K, T, np = 0, at, first[ADD_N];
     int pp[ADD_N], p13, p31, ok;
-    if (!f || G32(f, 0) != GUI_MAGIC || G32(f, GUI_N_INST) != n) return;
-    if (!str_eq(gui_name(f, G32(gui_inst(f, n - 1), 20)), "Anm_mesM_08")) return;     /* not menu_left */
+    if (!f || G32(f, 0) != GUI_MAGIC) return;
+    if (G32(f, GUI_N_INST) != n || !str_eq(gui_name(f, G32(gui_inst(f, n - 1), 20)), "Anm_mesM_08")) {
+        /* not menu_left, or a language mod's with another layout: said for the latter (its resource path, res +0x8
+         * as in gear.c), so a log tells what to match (on MHXX, 2026-12-26, one load was left alone unsaid) */
+        const char *p = (const char *)res + 0x8;
+        uint32_t lp = 0;
+        while (lp < 64 && p[lp]) lp++;
+        if (lp >= 9 && str_eq(p + lp - 9, "menu_left"))
+            logf("wystone ui: menu_left has another layout (%u instances): left alone, no Wystone entry",
+                 G32(f, GUI_N_INST));
+        return;
+    }
     if (!frenzy_installed()) return;
     /* one instance track per instance, the last tracks of the file */
     ok = G32(f, GUI_N_ITRACK) == n && G32(f, GUI_IDX_TRACK) + n == G32(f, GUI_N_TRACK) &&

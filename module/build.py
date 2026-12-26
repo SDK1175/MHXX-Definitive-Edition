@@ -1809,13 +1809,6 @@ GU_ONLY_BOX_SITES = {0x3E8A10, 0x3E8768, 0x3E9054, 0x3E905C, 0x3E9088}
 # is followed straight by its test 0x1919c8 (GU 0x19443c), and nothing can clear a bit (C, MHXX disassembly), so
 # obtained_set / obtained_test are enough there
 MHXX_NO_CLEAR = {'obtained_clear'}
-# the Wystone menu entries (wystone_ui.c): gui_patch rebuilds GU's menu_left.gui by its instance numbers, and MHXX's
-# layout is another: opening the Start menu overflowed the stack in the GUI tree walk (MHXX 0xc2b4f0 / GU 0xc36c8c
-# calling itself, MHXX Recomp 2026-12-25). gui_new also carries title.c's splash and melody_hud.c's row strip.
-MHXX_GU_UI = {'gui_new', 'wui_me_cursor', 'wui_me_list', 'wui_me_entry', 'wui_me_open', 'wui_subtext', 'wui_subpos',
-              'wui_sub', 'wbd_cursor', 'wbd_list', 'wbd_relist', 'wbd_pick', 'wbd_help', 'wbd_sub', 'wbd_draw',
-              'wbd_pos', 'wyb_classify', 'wyb_slot', 'wyb_sel', 'wyb_hud', 'wyb_form', 'wyb_next', 'wyb_window',
-              'wyb_near', 'wyb_form_near'}
 
 
 def same_branch(gu_site, gu_word, site, word):
@@ -1835,9 +1828,7 @@ def mhxx_translate():
     # MHXX; off when unset)
     import fnmatch
     pats = os.environ.get('MHXX_SKIP_HOOKS', '').split()
-    # (test: MHXX_WITH_UI=1 keeps MHXX_GU_UI in, to find what of it breaks MHXX's Start menu; off when unset)
-    ui = set() if os.environ.get('MHXX_WITH_UI') == '1' else MHXX_GU_UI
-    skip = MHXX_NO_TWIN_YET | MHXX_NO_CLEAR | ui | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
+    skip = MHXX_NO_TWIN_YET | MHXX_NO_CLEAR | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
     out = [n for n, _ in HOOKS if n in skip]
     print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
     HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in skip]
