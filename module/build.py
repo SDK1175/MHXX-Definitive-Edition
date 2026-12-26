@@ -1796,14 +1796,17 @@ def check_data_pool():
 # tools/gu2xx.tsv M rows once found), and the Item Box / Equipment Box expansion and the mod's own save files, which
 # are made for GU's save (notes/item-box.md, notes/equip-box.md, notes/mod-save-format.md)
 MHXX_NO_TWIN_YET = {'size_data', 'stage_path', 'apex_tab_rows', 'apex_tab_pick', 'stage_kobj_more', 'stage_kobj_extra',
-                    'frenzy_tally', 'frenzy_subq_init', 'obtained_clear', 'net_new', 'stage_areas_a', 'stage_areas_b',
+                    'frenzy_tally', 'frenzy_subq_init', 'net_new', 'stage_areas_a', 'stage_areas_b',
                     'stage_areas_c', 'stage_areas_d',
                     # (with them, the rest of the stage-area hooks: stage_areas_e's MHXX twin starts with an add from pc)
                     'stage_areas_e', 'stage_areas_f', 'stage_maprec_load'}
 MHXX_GU_SAVE = {'item_box_load', 'item_box_new', 'item_box_sort', 'item_box_total', 'equip_box_empty',
                 'equip_box_first_empty', 'alchemy_skip', 'equip_box_boot', 'equip_box_load', 'myset_count',
-                'save_pack', 'save_parse', 'save_parsed', 'save_write', 'save_read',
-                'obtained_set', 'obtained_test'}   # (with obtained_clear: the three together or none)
+                'save_pack', 'save_parse', 'save_parsed', 'save_write', 'save_read'}
+# GU's items-obtained clear 0x194408 has no MHXX counterpart: MHXX's set 0x191994 (13 instructions, as GU's 0x1943d4)
+# is followed straight by its test 0x1919c8 (GU 0x19443c), and nothing can clear a bit (C, MHXX disassembly), so
+# obtained_set / obtained_test are enough there
+MHXX_NO_CLEAR = {'obtained_clear'}
 # the Wystone menu entries (wystone_ui.c): gui_patch rebuilds GU's menu_left.gui by its instance numbers, and MHXX's
 # layout is another: opening the Start menu overflowed the stack in the GUI tree walk (MHXX 0xc2b4f0 / GU 0xc36c8c
 # calling itself, MHXX Recomp 2026-12-25). gui_new also carries title.c's splash and melody_hud.c's row strip.
@@ -1828,7 +1831,7 @@ def mhxx_translate():
     # MHXX; off when unset)
     import fnmatch
     pats = os.environ.get('MHXX_SKIP_HOOKS', '').split()
-    skip = MHXX_NO_TWIN_YET | MHXX_GU_SAVE | MHXX_GU_UI | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
+    skip = MHXX_NO_TWIN_YET | MHXX_NO_CLEAR | MHXX_GU_SAVE | MHXX_GU_UI | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
     out = [n for n, _ in HOOKS if n in skip]
     print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
     HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in skip]
