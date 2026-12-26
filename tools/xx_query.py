@@ -2,7 +2,7 @@
 
   python3 tools/xx_query.py calls LO HI     the b / bl targets of the code at MHXX offsets [LO, HI)
   python3 tools/xx_query.py callers T       the b / bl at any offset of main's code that reach T
-  python3 tools/xx_query.py words LO HI     the words at [LO, HI) (at most 0x100 bytes), for a disassembler
+  python3 tools/xx_query.py words LO HI     the words at [LO, HI) (at most 0x1000 bytes: a function), for a disassembler
   python3 tools/xx_query.py strings TEXT    main's ASCII strings holding TEXT (at most 40), with their offsets
   python3 tools/xx_query.py table AT STRIDE the number of STRIDE-byte records from AT up to the first all-zero one
   python3 tools/xx_query.py value V         the movw / movt pairs and literal words of main's code making V (at most 40)
@@ -32,7 +32,7 @@ def main():
             if tt == t: print('%x %s %x' % (a, k, t))
     elif sys.argv[1:2] == ['words'] and len(sys.argv) == 4:
         lo, hi = int(sys.argv[2], 16), int(sys.argv[3], 16)
-        if not 0 < hi - lo <= 0x100: sys.exit('words: at most 0x100 bytes')
+        if not 0 < hi - lo <= 0x1000: sys.exit("words: at most 0x1000 bytes")
         for a in range(lo & ~3, hi, 16):
             print('%x: %s' % (a, ' '.join('%08x' % struct.unpack_from('<I', m, b)[0] for b in range(a, min(a + 16, hi), 4))))
     elif sys.argv[1:2] == ['strings'] and len(sys.argv) == 3:
