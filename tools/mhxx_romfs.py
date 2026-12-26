@@ -15,10 +15,14 @@ mod's English (no GU or MHXX text is touched). The release's files stay as they 
 
 A map's common arc: GU nativeNX/loc/arc/stage/map_com/m<NN>.arc, MHXX nativeNX/arc/stage/map_com/m<NN>.arc (MHXX main
 0x154bf32 "stage\\map_com\\m%02d", no loc\\). Its entries' paths have no loc\\ in GU either (stage\\m18d\\..., table\\stage\\
-...: tools/xx_archeads.py names, Speartip Crag's m29.arc, 2026-12-27), so the arc is copied as it is. Without it MHXX
-finds none of an alias map's collision, area exits or SIS: a hunter runs through the walls and the camp's box.
+...: tools/xx_archeads.py names, Speartip Crag's m29.arc, 2026-12-27), so its entries are kept as they are. Without it
+MHXX finds none of an alias map's collision or SIS: a hunter runs through the walls and the camp's box. GU keeps the
+whole map (GUI\\01_quest\\map\\m<NN>\\map<NN>dn, map_icon and three textures) apart, in each language's
+nativeNX/<lang>/arc/stage/map_com/m<NN>_<lang>.arc under eng\\ ...; MHXX has no such arc and keeps those entries in the
+common one without the language folder (its own m18.arc: xx_archeads.py names), so the English arc's entries go in
+there with eng\\ cut off.
 """
-import os, re, shutil, struct, sys
+import os, re, struct, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcpack
@@ -75,8 +79,15 @@ def main():
     src, dst = os.path.join(nx, 'loc', 'arc', 'stage', 'map_com'), os.path.join(nx, 'arc', 'stage', 'map_com')
     maps = sorted(f for f in os.listdir(src) if re.fullmatch(r'm\d{2}\.arc', f)) if os.path.isdir(src) else []
     os.makedirs(dst, exist_ok=True)
-    for f in maps: shutil.copyfile(os.path.join(src, f), os.path.join(dst, f))
-    print('%d map common arc(s) into %s' % (len(maps), dst))
+    for f in maps:
+        _, ents = arcpack.read(open(os.path.join(src, f), 'rb').read())
+        eng = os.path.join(nx, 'eng', 'arc', 'stage', 'map_com', f[:-4] + '_eng.arc')
+        if not os.path.isfile(eng): raise SystemExit('%s: missing (%s\'s whole map)' % (eng, f))
+        for p, t, x in arcpack.read(open(eng, 'rb').read())[1]:
+            if not p.startswith('eng\\'): raise SystemExit('%s: entry %s is not under eng\\' % (eng, p))
+            ents.append((p[4:], t, x))
+        open(os.path.join(dst, f), 'wb').write(arcpack.build(ents))
+    print('%d map common arc(s) into %s, each with its English whole map' % (len(maps), dst))
 
 
 if __name__ == '__main__':
