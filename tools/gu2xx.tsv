@@ -7561,6 +7561,12 @@ M 37a654 376fb4
 M 37a684 376fe4
 # quest resource record (module/quest.c qres_record): a 0x28-byte gap right after GU 0x39b7a8+0xa0 / MHXX 0x398064+0xa0 (S)
 M 39b848 398104
+# the Hub counter's category builder (GU 0x783074 / MHXX 0x777ba4) and confirm (GU 0x781ffc, inside MHXX 0x776af8) are
+# not shared (MHXX's own categories): apex_tab.c's two sites in them, by their code (C, MHXX disassembly 2026-12-27):
+# the builder's cursor setup call 0x54edec(menu + 0x134c, rows, 1, 0), and in the confirm the instruction after the
+# row's `mla` (r0 = the row, r4 = the menu), before its store to +0x11b2 and the kind read at +0x11ad
+M 78381c 77832c
+M 782018 776cb0
 # GU's PLT stubs the module calls -> MHXX's for the same import (tools/xx.py GU_PLT; checked against your MHXX by
 # module/build.py, from dump/xx_main/info.json)
 M 13efd70 13e45a8
