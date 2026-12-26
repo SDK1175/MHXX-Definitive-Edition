@@ -7572,6 +7572,22 @@ M 782018 776cb0
 # over kinds 0..0x42), p1 in r3, p2 at [sp]) and is called by 0x1529a8's twin 0x150bac (at 0x150c54) and six others
 # (C, MHXX disassembly 2026-12-27): stage_alias.c's stage_path at its entry
 M 15339c 1515a0
+# hook sites in code MHXX does not share, by their code (C, MHXX disassembly of the gaps 2026-12-27, tools/xx_query.py
+# words): the net manager's ctor vptr store `str r0, [r4]` (gap at the same place, 0x4ac bytes in both)
+M 2259c4 222f9c
+# 0x687b0's twin 0x676d4 (the enemy resident tables, MHXX file IDs 0x1400c..: size data = base + 4 at mgr+0x2584):
+# the `movw r1, #0x2584` after that load, r0 = the size data
+M 6880c 67738
+# the quest's kill / capture report, entry (r0 quest, r1 monster, r2 = 0 a kill; the gap starts there in both)
+M 3a6108 3a29b8
+# objective init 0x3abc00's twin 0x3a84ac: the subquest's state load `ldr r0, [r4, #0x104]` (r4 the quest), after the
+# record's type (+0x26) table read, as GU's
+M 3ac044 3a88e8
+# the stage loader's stage-object part: after the KowareObj creator (MHXX 0x4f985c) and the broadcast 0x500cbc, the
+# first instructions that are neither pc-relative nor a branch (`ldr r0, [r4]; ldrb r0, [r0, #0x48]`)
+M 4fdf7c 4f8df0
+# the KowareObj creator 0x4f985c: its `add sp, sp, #0x24` after the area loop (r4 = manager + 0x1a2 here: [sp + 0x1c])
+M 4feb28 4f9a10
 # GU's PLT stubs the module calls -> MHXX's for the same import (tools/xx.py GU_PLT; checked against your MHXX by
 # module/build.py, from dump/xx_main/info.json)
 M 13efd70 13e45a8

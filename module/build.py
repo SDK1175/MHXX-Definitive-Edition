@@ -1795,9 +1795,7 @@ def check_data_pool():
 # MHXX build: hooks left out for now, each with why (printed by main()): GU code MHXX doesn't share (no twin yet:
 # tools/gu2xx.tsv M rows once found), and the Item Box / Equipment Box expansion and the mod's own save files, which
 # are made for GU's save (notes/item-box.md, notes/equip-box.md, notes/mod-save-format.md)
-MHXX_NO_TWIN_YET = {'size_data', 'stage_kobj_more', 'stage_kobj_extra',
-                    'frenzy_tally', 'frenzy_subq_init', 'net_new', 'stage_areas_a', 'stage_areas_b',
-                    'stage_areas_c', 'stage_areas_d',
+MHXX_NO_TWIN_YET = {'stage_areas_a', 'stage_areas_b', 'stage_areas_c', 'stage_areas_d',
                     # (with them, the rest of the stage-area hooks: stage_areas_e's MHXX twin starts with an add from pc)
                     'stage_areas_e', 'stage_areas_f', 'stage_maprec_load'}
 # The boxes' expansion (notes/item-box.md, notes/equip-box.md) goes in through tools/xx.py like the rest, but for the

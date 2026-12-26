@@ -77,7 +77,8 @@ int stage_gimmick_camera(void *mgr, float *rec, float frames);   /* stage_gimmic
 #define ARENA_AREA        2u
 #define KOBJ_TYPE         0x189u      /* u8 mType */
 #define GATE_TYPE         22u         /* 4U's Demolisher gate type; mId 6 in our k02 (tools/stage4u2gu.py GATE_MID) */
-#define GATE_FILE_ID      0xc134u     /* stage\m26d\m26a03d\sdl\m26a03d-k02 = converted 4U m19a03d-a00 */
+#define GATE_FILE_ID      0x1281bu    /* stage\m26d\m26a03d\sdl\m26a03d-k02 = converted 4U m19a03d-a00 (MHXX's
+                                      * ID: stage_cannon.c S04_FILE_ID + 1; GU 0xc134) */
 #define GATE_SLOT         6u          /* mgr+0x1bc + 4 * slot (0x4fe9c0: 1..4, s04: 5), freed by 0x4ff074 */
 #define ACT_RAISE         53u
 #define ACT_FIRE          54u

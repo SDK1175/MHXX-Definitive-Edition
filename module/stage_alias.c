@@ -71,6 +71,8 @@ int stage_kobj_bcast_c(uint32_t *regs)
  * scheduler's area at +0x59 (the KowareObj's mAreaNo +0x182), stores it in mgr+0x1bc + 4 * slot (24 slots, killed by
  * the stage cleanup 0x4ff074) and refuses past 25 schedulers (mgr+0x27c; the KowareObj list mgr+0x21c holds 24).
  * Gogmazios' Battlequarters makes its cannon / gate the same way (stage_cannon.c: slots 5 / 6, file m26a03d-k01 / k02).
+ * MHXX (its creator 0x4f985c, C): the same calls with its own file ID bases 0x122c6 / 0x12876 (movw / movt; 0x12876 =
+ * 0x122c6 + 0x5b0, GU's 0xc18f - 0xbbdf), and at the hook (0x4f9a10) r4 holds the manager + 0x1a2 (the flags it tests).
  * Hook stage_kobj_more @0x4feb28 (0x4fe9c0's `add sp, sp, #20` after its area loop; r4 = the manager): for an alias
  * with kobj_extra, each entry's scheduler for its area from the file of a file area >= the host's area count (one
  * 0x4fe9c0 never asks), slots 7.. (past Gogmazios' 5 / 6), the file ID base chosen as 0x4fe9c0 chooses it. The
@@ -85,9 +87,9 @@ typedef void *(*kobj_sched_t)(void *mgr, uint32_t area, uint32_t slot, uint32_t 
 int stage_kobj_more_c(uint32_t *regs)
 {
     const struct port_stage *s = port_running_alias();
-    void *mgr = (void *)(uintptr_t)regs[R4];
+    void *mgr = (void *)(uintptr_t)(regs[R4] - 0x1a2u);     /* MHXX: r4 = manager + 0x1a2 (above) */
     uint32_t i, n;
-    if (!s || !s->kobj_n || !mgr || s->from >= 28) return 0;
+    if (!s || !s->kobj_n || !regs[R4] || s->from >= 28) return 0;
     n = ((const uint8_t *)(uintptr_t)MAIN(KOBJ_HOST_AREAS))[s->from];
     for (i = 0; i < s->kobj_n && i < PORT_STAGE_KOBJ; i++) {
         uint32_t area = s->kobj_area[i], file = s->kobj_file[i], id;
@@ -97,7 +99,7 @@ int stage_kobj_more_c(uint32_t *regs)
                  file, n);
             continue;
         }
-        id = ((FIELD(uint16_t, mgr, 0x1a2) & 1u) ? 0xc18fu : 0xbbdfu) + (uint32_t)s->from * 52u + file;
+        id = ((FIELD(uint16_t, mgr, 0x1a2) & 1u) ? 0x12876u : 0x122c6u) + (uint32_t)s->from * 52u + file;
         sc = kobj_sched(mgr, area, KOBJ_EXTRA_SLOT + i, id, 1, 0);
         logf("port: %s stage: KowareObj extra %u for area %u (file %x, slot %u) -> %x", s->name, i, area, id,
              KOBJ_EXTRA_SLOT + i, (uint32_t)(uintptr_t)sc);

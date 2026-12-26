@@ -81,7 +81,8 @@ typedef void (*kobj_play_t)(void *kobj, uint32_t id, uint32_t a, uint32_t b, uin
 #define kobj_play FN(kobj_play_t, 0x515328)
 typedef void *(*sched_create_t)(void *mgr, uint32_t area, uint32_t slot, uint32_t file_id, uint32_t play, uint32_t z);
 #define sched_create FN(sched_create_t, 0x500bb4)
-#define S04_FILE_ID       0xc133u     /* stage\m26d\m26a03d\sdl\m26a03d-k01 = converted 4U m19a03d-s04 */
+#define S04_FILE_ID       0x1281au    /* stage\m26d\m26a03d\sdl\m26a03d-k01 = converted 4U m19a03d-s04: MHXX's
+                                      * KowareObj base 0x122c6 (its creator 0x4f985c) + 26 * 52 + 3 * 4 (GU 0xc133) */
 #define S04_SLOT          5u          /* mgr+0x1bc + 4 * slot (0x4fe9c0 uses 1..4), freed by 0x4ff074 */
 
 #define INTER_MGR         0x1889ec0u
