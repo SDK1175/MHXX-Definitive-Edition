@@ -60,18 +60,16 @@ links = [[1, 2], [1, 3], [2, 3]]
 ceiling_areas = []         # no ceiling area (4U: no no-take-off ledge on stage 19 in the four classes' emd word
                            # 16, C). REQUIRED too: GU's move setup reads the resident record's mask at 0x8f3a4
                            # (null on map 26, C); module/stage_alias.c stage_ceiling hands it this empty mask
-# GU file IDs the engine asks for area 3 of stage 26 that GU's file table gives to the next stage (27, its area 0):
+# File IDs the engine asks for area 3 of stage 26 that the file table gives to the next stage (27, its area 0):
 # while the alias runs they resolve to the alias's own files, as a [routes] file does (module/port.c route_c).
-# [file ID, path, type]: the monsters' point and way-point files (per-stage ID runs without a free slot: 0xd4f0.. /
-# 0xd5b2.. + area), and the area-map GUI of each language (record IDs = area 1's + 2).
+# [file ID, path, type], MHXX's numbers (GU's: 0xd4f3, 0xd5b5, 0xd8fa + 197 per language): the monsters' point and
+# way-point files (per-stage ID runs without a free slot: MHXX tables 0x164fc24 / 0x164fbb4, stage 26 0x13bd7 /
+# 0x13c99 + area = stage 27's first), and the area-map GUI (MHXX's records have one GUI ID, no language: stage 26's
+# 0x13f03..0x13f05, + 3 = stage 27 area 0's record 0x13f06; the GUI as tools/mhxx_romfs.py names it, without eng\).
 extra_files = [
-    [0xd4f3, 'stage\_point_pos\map26\m26a03', 0x450a16e3],
-    [0xd5b5, 'stage\_way_point\map26\m26a03', 0x5f36b659],
-    [0xd8fa, 'eng\GUI\01_quest\map\m26\m26a03dn', 0x22948394],
-    [0xd9bf, 'fre\GUI\01_quest\map\m26\m26a03dn', 0x22948394],
-    [0xda84, 'spa\GUI\01_quest\map\m26\m26a03dn', 0x22948394],
-    [0xdb49, 'ger\GUI\01_quest\map\m26\m26a03dn', 0x22948394],
-    [0xdc0e, 'ita\GUI\01_quest\map\m26\m26a03dn', 0x22948394],
+    [0x13bda, 'stage\_point_pos\map26\m26a03', 0x450a16e3],
+    [0x13c9c, 'stage\_way_point\map26\m26a03', 0x5f36b659],
+    [0x13f06, 'GUI\01_quest\map\m26\m26a03dn', 0x22948394],
 ]
 
 # The monsters' moves between the arena (alias 2) and the new area (alias 3), 2026-12-13, notes/README.md "The

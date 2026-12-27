@@ -1792,12 +1792,6 @@ def check_data_pool():
     print('data files: %d of %d bytes' % (used, alloc.DATA_POOL))
 
 
-# MHXX build: hooks left out for now, each with why (printed by main()): GU code MHXX doesn't share (no twin yet:
-# tools/gu2xx.tsv M rows once found), and the Item Box / Equipment Box expansion and the mod's own save files, which
-# are made for GU's save (notes/item-box.md, notes/equip-box.md, notes/mod-save-format.md)
-MHXX_NO_TWIN_YET = {'stage_areas_a', 'stage_areas_b', 'stage_areas_c', 'stage_areas_d',
-                    # (with them, the rest of the stage-area hooks: stage_areas_e's MHXX twin starts with an add from pc)
-                    'stage_areas_e', 'stage_areas_f', 'stage_maprec_load'}
 # The boxes' expansion (notes/item-box.md, notes/equip-box.md) goes in through tools/xx.py like the rest, but for the
 # sites in GU's save-area strip 0x3e8254 (its loops over the box and the equipment), which MHXX has no counterpart of
 # (no gu2xx row; MHXX's own code that reaches the boxes only calls their methods: tools/xx_boxscan.py, 2026-12-26).
@@ -1826,7 +1820,7 @@ def mhxx_translate():
     # MHXX; off when unset)
     import fnmatch
     pats = os.environ.get('MHXX_SKIP_HOOKS', '').split()
-    skip = MHXX_NO_TWIN_YET | MHXX_NO_CLEAR | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
+    skip = MHXX_NO_CLEAR | {n for n, _ in HOOKS if any(fnmatch.fnmatchcase(n, p) for p in pats)}
     out = [n for n, _ in HOOKS if n in skip]
     print('MHXX: %d hook(s) left out: %s' % (len(out), ', '.join(sorted(out))))
     HOOKS = [(n, xx.xx(s, n)) for n, s in HOOKS if n not in skip]

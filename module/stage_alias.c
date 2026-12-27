@@ -847,8 +847,12 @@ int stage_name_board_c(uint32_t *regs)
  * +0x1c / +0x24 / +0x28 GUI object ids, +0x2c f32 k, +0x30 / +0x32 s16 offset; icons 0x61cacc: map = world x / z *
  * (k * 128 / 10000) + 2 * offset, HD px from the map texture centre (scale stored at 0x61c5f4). Same formula as 4U
  * (0x5a5f14 + 0xb82e38: u = off + (x * k + 10000) / 20000 * 128), so the alias record = GU's copy with the 4U stage's
- * k / offset (4U table 0xeebe0c + 0x18 * stage, package.toml [stage] maprec) over the 2x 4U map picture. C */
-#define MAPREC_SIZE 0x34u
+ * k / offset (4U table 0xeebe0c + 0x18 * stage, package.toml [stage] maprec) over the 2x 4U map picture. C
+ * MHXX's records are 0x1c B: +0 the one GUI file ID (no language: its loader 0x6135c8 reads [rec]), +0x14 f32 k (read at
+ * 0x613904), +0x18 / +0x1a s16 offset (0x613e10 / 0x613e28); stage 26's at 0x165a524, 0x1c apart (C, 2026-12-27). */
+#define MAPREC_SIZE 0x1cu
+#define MAPREC_K    0x14u
+#define MAPREC_OFF  0x18u
 static uint32_t s_maprec[PORT_STAGE_AREAS][MAPREC_SIZE / 4];
 
 /* More areas than the host (the Battlequarters' fourth area on the 3-area Fortress, package.toml [stage_area3]; every
@@ -959,7 +963,7 @@ static const uint32_t *maprec_new(const struct port_stage *s, uint32_t stage, ui
     from = ((const uint32_t *const *)MAIN(MAPREC_TABLE))[14 * stage + s->maprec_from];
     if (!from) return 0;
     for (i = 0; i < MAPREC_SIZE / 4; i++) s_new[area][i] = from[i];
-    for (i = 0; i < 5; i++) s_new[area][i] = from[i] + area - s->maprec_from;
+    s_new[area][0] = from[0] + area - s->maprec_from;        /* MHXX: one GUI file ID (above) */
     return s_new[area];
 }
 
@@ -985,9 +989,9 @@ int stage_maprec_c(uint32_t *regs)
         regs[R0] = (uint32_t)(uintptr_t)src;
     if (!s || stage != s->from || area >= s->map_n || area >= PORT_STAGE_AREAS || !src) return 0;
     for (i = 0; i < MAPREC_SIZE / 4; i++) s_maprec[area][i] = src[i];
-    FIELD(float, s_maprec[area], 0x2c) = s->map_k[area];
-    FIELD(int16_t, s_maprec[area], 0x30) = s->map_x[area];
-    FIELD(int16_t, s_maprec[area], 0x32) = s->map_y[area];
+    FIELD(float, s_maprec[area], MAPREC_K) = s->map_k[area];
+    FIELD(int16_t, s_maprec[area], MAPREC_OFF) = s->map_x[area];
+    FIELD(int16_t, s_maprec[area], MAPREC_OFF + 2) = s->map_y[area];
     regs[R0] = (uint32_t)(uintptr_t)s_maprec[area];
     logf("port: %s area map record area %u -> k %d/100 off (%d, %d)", s->name, area,
          (int)(s->map_k[area] * 100.0f + 0.5f), s->map_x[area], s->map_y[area]);
@@ -1001,8 +1005,11 @@ int stage_maprec_c(uint32_t *regs)
  * of the stage's map_com stage\mNNd\mNNd) * 256 * k / dims[stage].w + 2 * offset, HD px from the texture centre
  * (dims: 0x5058d0, stage 18 = 40000, 26 = 60000; scale stored at 0x61b964). 4U: u = (world + offset + W / 2) / W * 128
  * (0xb832ac, W from the stage class: m08 30000, m19 40000) -> k = dims / W (package.toml [stage] wholemap_k) over the
- * 2x 4U picture: map = 2 * (u - 64). C */
-#define WHOLEREC_SIZE 0x44u
+ * 2x 4U picture: map = 2 * (u - 64). C
+ * MHXX's records are 0x2c B: +0 the one GUI file ID, +0x1c / +0x20 f32 k (its scale code 0x612cac / 0x612ca8 reads them
+ * from this+0xe0), +0x24 / +0x28 f32 offset (icons 0x61319c / 0x6131ac); 0x2c apart from 0x1658b88 (C, 2026-12-27). */
+#define WHOLEREC_SIZE 0x2cu
+#define WHOLEREC_K    0x1cu
 static uint32_t s_wholerec[WHOLEREC_SIZE / 4];
 
 int stage_wholerec_c(uint32_t *regs)
@@ -1013,10 +1020,10 @@ int stage_wholerec_c(uint32_t *regs)
     if (!s || FIELD(uint32_t, regs[R4], 0x94) != s->from || !s->whole_k || !src)
         return 0;
     for (i = 0; i < WHOLEREC_SIZE / 4; i++) s_wholerec[i] = src[i];
-    FIELD(float, s_wholerec, 0x34) = s->whole_k;
-    FIELD(float, s_wholerec, 0x38) = s->whole_k;
-    FIELD(float, s_wholerec, 0x3c) = 0.0f;
-    FIELD(float, s_wholerec, 0x40) = 0.0f;
+    FIELD(float, s_wholerec, WHOLEREC_K) = s->whole_k;
+    FIELD(float, s_wholerec, WHOLEREC_K + 4) = s->whole_k;
+    FIELD(float, s_wholerec, WHOLEREC_K + 8) = 0.0f;
+    FIELD(float, s_wholerec, WHOLEREC_K + 12) = 0.0f;
     regs[R0] = (uint32_t)(uintptr_t)s_wholerec;
     logf("port: %s whole map record -> k %d/1000", s->name, (int)(s->whole_k * 1000.0f + 0.5f));
     return 0;

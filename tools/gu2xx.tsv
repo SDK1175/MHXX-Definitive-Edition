@@ -7588,6 +7588,15 @@ M 3ac044 3a88e8
 M 4fdf7c 4f8df0
 # the KowareObj creator 0x4f985c: its `add sp, sp, #0x24` after the area loop (r4 = manager + 0x1a2 here: [sp + 0x1c])
 M 4feb28 4f9a10
+# the stage loader's area-count reads (module/stage_alias.c stage_areas_*; MHXX's table 0x164fb98): area info SIS and
+# relation `ldrb rN, [r1, r0]`, the way-point loop's `add r5, r5, #1` after its ldrb, the point_pos loop's resGet call
+M 4fde34 4f8c90
+M 4fded8 4f8d3c
+M 4fe154 4f8fbc
+M 4fe1c8 4f9030
+# the area-map GUI loader 0x6135c8: its GUI ID read `ldr r1, [r0]` right after the record load (r0 = the record, 0 for
+# an area the host lacks; MHXX reads the one ID, GU per language, so the shared range's offset does not carry over)
+M 61c2e4 61361c
 # GU's PLT stubs the module calls -> MHXX's for the same import (tools/xx.py GU_PLT; checked against your MHXX by
 # module/build.py, from dump/xx_main/info.json)
 M 13efd70 13e45a8
