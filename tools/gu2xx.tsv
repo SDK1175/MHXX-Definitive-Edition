@@ -7594,6 +7594,9 @@ M 4fde34 4f8c90
 M 4fded8 4f8d3c
 M 4fe154 4f8fbc
 M 4fe1c8 4f9030
+# the collision loader's area-count read: GU's site maps onto MHXX's `add r0, pc, r0` (main 0x4fa90c, the build refuses
+# to move it); the read `ldrb rN, [r0, stage]` it feeds is the next instruction
+M 4ffa24 4fa910
 # the area-map GUI loader 0x6135c8: its GUI ID read `ldr r1, [r0]` right after the record load (r0 = the record, 0 for
 # an area the host lacks; MHXX reads the one ID, GU per language, so the shared range's offset does not carry over)
 M 61c2e4 61361c
