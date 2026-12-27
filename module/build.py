@@ -1882,9 +1882,12 @@ def main():
     # (MHXX: actions.check reads GU's RomFS, left out: the action lists are unchanged upstream data)
     check_data_pool()
     open(os.path.join(OUT, 'alloc.h'), 'w').write(alloc.header())
-    # MHXX: frenzy's 4U numbers need a 4U dump and the mod save's quest list GU's RomFS: empty for now (as ci_compile)
+    # MHXX: frenzy's 4U numbers need a 4U dump: empty for now (as ci_compile). The mod save's quest list needs no GU file
+    # (tools/modsave.py quest_bits: the appended block from 1509); MHXX's quest_group has 1509 entries as GU's (log
+    # "quest_group: 1509 entries + 439 appended", quest 2040116 at list index 1652 both there and in quest_bits), and its
+    # quest maps are where GU's are (modsave.py check on an MHXX save: 2040116, left unfinished, in the failed map)
     open(os.path.join(OUT, 'frenzy_data.h'), 'w', encoding='utf-8').write(frenzy4u.header(stub=True))
-    open(os.path.join(OUT, 'modsave_quests.h'), 'w').write(modsave_quests_h(stub=True))
+    open(os.path.join(OUT, 'modsave_quests.h'), 'w').write(modsave_quests_h())
     open(os.path.join(OUT, 'port_monsters.c'), 'w').write(monsters_c())
     open(os.path.join(OUT, 'gear_hooks.inc'), 'w').write(           # gear.c: one wrapper per table class hook
         ''.join('GEAR_HOOK(%s)\n' % l.split()[0] for l in open(_GEAR_HOOKS) if l.strip()))
