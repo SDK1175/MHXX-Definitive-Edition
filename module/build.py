@@ -1880,7 +1880,10 @@ def main():
     # (tools/modsave.py quest_bits: the appended block from 1509); MHXX's quest_group has 1509 entries as GU's (log
     # "quest_group: 1509 entries + 439 appended", quest 2040116 at list index 1652 both there and in quest_bits), and its
     # quest maps are where GU's are (modsave.py check on an MHXX save: 2040116, left unfinished, in the failed map)
-    open(os.path.join(OUT, 'frenzy_data.h'), 'w', encoding='utf-8').write(frenzy4u.header(stub=True))
+    # (test: GOG_DEFINES=FRENZY_TEST_DATA fills the tables with made-up numbers so frenzy.c runs on MHXX; never ship it)
+    test = 'FRENZY_TEST_DATA' in os.environ.get('GOG_DEFINES', '').split()
+    open(os.path.join(OUT, 'frenzy_data.h'), 'w', encoding='utf-8').write(
+        frenzy4u.header_test() if test else frenzy4u.header(stub=True))
     open(os.path.join(OUT, 'modsave_quests.h'), 'w').write(modsave_quests_h())
     open(os.path.join(OUT, 'port_monsters.c'), 'w').write(monsters_c())
     open(os.path.join(OUT, 'gear_hooks.inc'), 'w').write(           # gear.c: one wrapper per table class hook

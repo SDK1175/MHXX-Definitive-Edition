@@ -159,6 +159,25 @@ def crystals(mem, em):
     return '{ %s }' % ', '.join(ranks)
 
 
+def header_test():
+    """frenzy_data.h of made-up numbers, NOT 4U's (a build without 4U inputs, GOG_DEFINES=FRENZY_TEST_DATA): a row per
+    species and Apex species with round placeholder values, no overcome script and no crystals, so frenzy.c's paths run
+    and its MHXX sites can be checked in game; never a release build"""
+    out = ['/* made-up frenzy numbers (tools/frenzy4u.py header_test, FRENZY_TEST_DATA): not 4U\'s, never ship */',
+           '#pragma once', '#include "frenzy.h"', 'static const struct frenzy_species frenzy_species[] = {']
+    flags = 0x1 | 0x8 | 0x40 | 0x80
+    out += ['    { 0x%02x, %d, 0x%x, 0, 0, 1.5f, 1.0f, 1.2f, 1.2f, 600, 900, 1, 1, { { 1, 110 } }, { { 1, 110 } }, 0, '
+            '{ { { 255, 0, 0 } }, { { 255, 0, 0 } }, { { 255, 0, 0 } } } },' % (gu, em, flags)
+            for gu, (em, _) in sorted(SPECIES.items())]
+    out += ['};', '#define FRENZY_SPECIES_N %d' % len(SPECIES), 'static const struct frenzy_apex frenzy_apex[] = {']
+    out += ['    { 0x%02x, %d, 1000, 1500, 130, { { { 255, 0, 0 } }, { { 255, 0, 0 } }, { { 255, 0, 0 } } } },' % (gu, em)
+            for gu, em in sorted(APEX.items())]
+    out += ['};', '#define FRENZY_APEX_N %d' % len(APEX)]
+    for name in ('frenzy_timer_a', 'frenzy_timer_b'):        # {step_s, chance, after_s, max_s, hp_pct}
+        out.append('static const struct frenzy_timer %s[4] = { %s };' % (name, ', '.join(['{ 60, 50, 60, 300, 75 }'] * 4)))
+    return '\n'.join(out) + '\n'
+
+
 def header(stub=False):
     """frenzy_data.h; stub: no species, zero timers (tools/ci_compile.py: CI has no 4U inputs)"""
     if stub:
