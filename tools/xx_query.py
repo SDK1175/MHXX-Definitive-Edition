@@ -7,6 +7,7 @@
   python3 tools/xx_query.py table AT STRIDE the number of STRIDE-byte records from AT up to the first all-zero one
   python3 tools/xx_query.py value V         the movw / movt pairs and literal words of main's code making V (at most 40)
   python3 tools/xx_query.py rtti F          the vtables holding function F: slot and class name (RTTI, vtable[-1])
+  python3 tools/xx_query.py refs T          the code that makes address T pc-relative (add rD, pc, rY / ldr rD, [pc, rY])
   python3 tools/xx_query.py vtables NAME    the classes whose RTTI name holds NAME: each vtable and its slots' functions
 """
 import os, struct, sys
@@ -79,6 +80,41 @@ def main():
                 print('%x: slot %d of a vtable at %x, class %s' % (i, (i - j - 4) // 4, j + 4,
                                                                   name(struct.unpack_from('<I', m, j)[0])))
             i = m.find(struct.pack('<I', f), i + 1)
+    elif sys.argv[1:2] == ['refs'] and len(sys.argv) == 3:
+        # MHXX's code makes addresses pc-relative (value can't see them): `add rD, pc, rY` (the address) and
+        # `ldr rD, [pc, rY]` (a word loaded from it), rY loaded a few instructions before by `ldr rY, [pc, #imm]` or a
+        # movw / movt pair. Prints each instruction whose address (or loaded slot) is T
+        import numpy as np
+        t, k = int(sys.argv[2], 16), 0
+        w = np.frombuffer(m, dtype='<u4', count=min(len(m), 0x13f0000) // 4)
+        hits = np.nonzero(((w & 0x0FFF0FF0) == 0x008F0000) | ((w & 0x0FFF0FF0) == 0x079F0000))[0]
+        for i in hits:
+            b, ins = int(i) * 4, int(w[i])
+            if ins >> 28 == 0xF: continue
+            ry, lit = ins & 0xF, None
+            for j in range(1, 13):           # back to what loaded rY
+                a = b - 4 * j
+                if a < 0: break
+                u = int(w[a // 4])
+                if (u & 0x0F7F0000) == 0x051F0000 and (u >> 12) & 0xF == ry:          # ldr rY, [pc, #imm]
+                    at = a + 8 + ((u & 0xFFF) if u & 0x00800000 else -(u & 0xFFF))
+                    lit = struct.unpack_from('<I', m, at)[0] if 0 <= at < len(m) - 4 else None
+                    break
+                if (u & 0x0FF00000) == 0x03400000 and (u >> 12) & 0xF == ry:          # movt rY, #hi: its movw before
+                    for jj in range(1, 8):
+                        v = int(w[(a - 4 * jj) // 4])
+                        if (v & 0x0FF00000) == 0x03000000 and (v >> 12) & 0xF == ry:
+                            lit = ((u >> 4) & 0xF000 | u & 0xFFF) << 16 | (v >> 4) & 0xF000 | v & 0xFFF
+                            break
+                    break
+                if (u & 0x0FF00000) == 0x03000000 and (u >> 12) & 0xF == ry:          # movw rY alone
+                    lit = (u >> 4) & 0xF000 | u & 0xFFF
+                    break
+            if lit is None: continue
+            addr = (b + 8 + lit) & 0xFFFFFFFF
+            if addr == t and k < 60:
+                print('%x: %s %x' % (b, 'add (address)' if (ins & 0x0FFF0FF0) == 0x008F0000 else 'ldr (word from)', t))
+                k += 1
     elif sys.argv[1:2] == ['vtables'] and len(sys.argv) == 3:
         # the other way round from rtti: the classes whose RTTI name holds NAME, each vtable with its slots' functions
         want, code = sys.argv[2].encode(), lambda v: 0 < v < 0x13f0000 and not v & 3
