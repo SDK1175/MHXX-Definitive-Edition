@@ -7,6 +7,7 @@
   python3 tools/xx_query.py table AT STRIDE the number of STRIDE-byte records from AT up to the first all-zero one
   python3 tools/xx_query.py value V         the movw / movt pairs and literal words of main's code making V (at most 40)
   python3 tools/xx_query.py rtti F          the vtables holding function F: slot and class name (RTTI, vtable[-1])
+  python3 tools/xx_query.py vtables NAME    the classes whose RTTI name holds NAME: each vtable and its slots' functions
 """
 import os, struct, sys
 
@@ -78,6 +79,33 @@ def main():
                 print('%x: slot %d of a vtable at %x, class %s' % (i, (i - j - 4) // 4, j + 4,
                                                                   name(struct.unpack_from('<I', m, j)[0])))
             i = m.find(struct.pack('<I', f), i + 1)
+    elif sys.argv[1:2] == ['vtables'] and len(sys.argv) == 3:
+        # the other way round from rtti: the classes whose RTTI name holds NAME, each vtable with its slots' functions
+        want, code = sys.argv[2].encode(), lambda v: 0 < v < 0x13f0000 and not v & 3
+        seen, k = set(), 0
+        at = m.find(want, 0x13f0000)
+        while at != -1 and k < 20:
+            s = m.rfind(b'\0', 0, at) + 1          # the name's first byte (a mangled name: 21cMonNyanProcResultBox)
+            e = m.find(b'\0', at)
+            if s not in seen and all(32 < c < 127 for c in m[s:e]):
+                seen.add(s)
+                p = m.find(struct.pack('<I', s), 0x13f0000)
+                while p != -1:                     # typeinfo = [vptr][name pointer]: the pointer to the name is +4
+                    if not p & 3:
+                        ti = p - 4
+                        q = m.find(struct.pack('<I', ti), 0x13f0000)
+                        while q != -1:             # vtable[-1] is the typeinfo; slot 0 follows it
+                            if not q & 3 and code(struct.unpack_from('<I', m, q + 4)[0]):
+                                slots = []
+                                for j in range(q + 4, q + 4 + 4 * 80, 4):
+                                    v = struct.unpack_from('<I', m, j)[0]
+                                    if not code(v): break
+                                    slots.append('%x' % v)
+                                print('%s: vtable at %x, %d slots: %s' % (m[s:e].decode(), q + 4, len(slots), ' '.join(slots)))
+                                k += 1
+                            q = m.find(struct.pack('<I', ti), q + 1)
+                    p = m.find(struct.pack('<I', s), p + 1)
+            at = m.find(want, at + 1)
     else:
         sys.exit(__doc__)
 
